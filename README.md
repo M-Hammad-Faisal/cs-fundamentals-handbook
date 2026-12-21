@@ -1,6 +1,6 @@
 # CS Fundamentals Handbook
 
-A detailed, example-driven guide to the computer science and engineering fundamentals every software engineer needs: complexity, data structures, algorithms, object-oriented design, databases, operating systems, networking, professional Python, security and distributed systems.
+A detailed, example-driven guide to the computer science and engineering fundamentals every software engineer needs: complexity, data structures, algorithms, object-oriented design, databases, operating systems, networking, professional Python, security, distributed systems and AI and machine learning.
 
 It serves three readers at once:
 
@@ -9,7 +9,7 @@ It serves three readers at once:
 - **An experienced engineer revising**: every topic has a one-page summary and runnable exercises, so you can skim, test yourself and fill gaps fast.
 
 <!-- stats:start -->
-**418 pages, about 84,000 lines, 2,507 Python code blocks and 332 glossary terms.**
+**432 pages, about 86,000 lines, 2,567 Python code blocks and 353 glossary terms.**
 <!-- stats:end -->
 The code in the lessons was run and the output comments were compared with real output when each lesson was written; `tools/check_code_blocks.py` re-runs the code in CI (see [ROADMAP.md](ROADMAP.md) for open items and what is not verified).
 
@@ -48,6 +48,7 @@ The [index](INDEX.md) is the full map: every topic, every lesson, with its exerc
 | [09 Interview playbook](09-interview-playbook/README.md) | [Problem-Solving Patterns for Coding Interviews](09-interview-playbook/problem-solving-patterns/README.md), [Worked Problems](09-interview-playbook/worked-problems/README.md), [System Design Basics](09-interview-playbook/system-design-basics/README.md), [Rapid-Fire Python and CS Questions](09-interview-playbook/python-and-cs-rapid-fire/README.md), [Behavioral Interviews, the Hiring Process and Your Preparation Plan](09-interview-playbook/behavioral-and-process/README.md) |
 | [10 Security](10-security/README.md) | [Threat Modeling and Secure Python](10-security/threat-modeling/README.md), [Authentication and Authorization](10-security/authentication/README.md), [Web Vulnerabilities](10-security/web-vulnerabilities/README.md), [Secrets and Supply Chain](10-security/secrets-and-supply-chain/README.md) |
 | [11 Distributed systems](11-distributed-systems/README.md) | [Foundations of Distributed Systems](11-distributed-systems/foundations/README.md), [Replication and Sharding](11-distributed-systems/replication-sharding/README.md), [Consensus](11-distributed-systems/consensus/README.md), [Distributed Transactions and Reliability Patterns](11-distributed-systems/transactions/README.md), [Messaging and Storage](11-distributed-systems/messaging-storage/README.md), [Observability](11-distributed-systems/observability/README.md) |
+| [12 AI and machine learning](12-ai-ml/README.md) | [Machine Learning Foundations](12-ai-ml/ml-foundations/README.md), [Neural Networks](12-ai-ml/neural-networks/README.md), [Large Language Models and Retrieval](12-ai-ml/llms-and-retrieval/README.md) |
 <!-- contents:end -->
 
 Also: the [glossary](GLOSSARY.md), the [revision schedule](revision/schedule.md), the [progress tracker](revision/PROGRESS.md), the [roadmap](ROADMAP.md) and how to [report a problem or contribute](CONTRIBUTING.md).

@@ -195,6 +195,16 @@ How systems made of many machines stay correct and available. Overview: [11-dist
 | Messaging and Storage | [overview](11-distributed-systems/messaging-storage/README.md)<br>[Logs, Queues and LSM Trees](11-distributed-systems/messaging-storage/01-logs-queues-and-lsm-trees.md) | [ex](11-distributed-systems/messaging-storage/exercises.md) | [sum](11-distributed-systems/messaging-storage/summary.md) | done |
 | Observability | [overview](11-distributed-systems/observability/README.md)<br>[Observability](11-distributed-systems/observability/01-observability-logs-metrics-traces-slos.md) | [ex](11-distributed-systems/observability/exercises.md) | [sum](11-distributed-systems/observability/summary.md) | done |
 
+## 12 AI and machine learning
+
+How models learn from data and how language models work, built from scratch. Overview: [12-ai-ml/README.md](12-ai-ml/README.md).
+
+| Topic | Lessons | Exercises | Summary | Status |
+|-------|---------|-----------|---------|--------|
+| Machine Learning Foundations | [overview](12-ai-ml/ml-foundations/README.md)<br>[Machine Learning from Scratch](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md) | [ex](12-ai-ml/ml-foundations/exercises.md) | [sum](12-ai-ml/ml-foundations/summary.md) | done |
+| Neural Networks | [overview](12-ai-ml/neural-networks/README.md)<br>[Neural Networks from Scratch](12-ai-ml/neural-networks/01-neural-networks-from-scratch.md) | [ex](12-ai-ml/neural-networks/exercises.md) | [sum](12-ai-ml/neural-networks/summary.md) | done |
+| Large Language Models and Retrieval | [overview](12-ai-ml/llms-and-retrieval/README.md)<br>[How Large Language Models Work](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)<br>[Retrieval-Augmented Generation](12-ai-ml/llms-and-retrieval/02-retrieval-augmented-generation.md) | [ex](12-ai-ml/llms-and-retrieval/exercises.md) | [sum](12-ai-ml/llms-and-retrieval/summary.md) | done |
+
 ## Revision tools
 
 | Page | Purpose |

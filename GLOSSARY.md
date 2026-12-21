@@ -20,6 +20,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **ASCII**: An early character encoding of 128 characters; the first part of Unicode. [Learn more](00-foundations/computer-basics/binary-and-data-representation.md)
 - **Async / await**: Syntax for cooperative concurrency on one thread: a task pauses at `await` while others run. [Learn more](08-modern-python/async-concurrency/README.md)
 - **Atomic operation**: An operation that happens completely or not at all, with no visible middle state. [Learn more](06-operating-systems/concurrency-deadlocks/README.md)
+- **Attention**: In a transformer, a learned weighting that lets each position take a mix of earlier positions' values, chosen by how well its query matches their keys. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
 - **Autonomous system (AS)**: A network under one administrative control with its own routing policy, identified by an AS number. [Learn more](07-networking/routing/01-routing-protocols.md)
 - **Avalanche effect**: A tiny change to a hash function's input changes about half the output bits. [Learn more](07-networking/tls-security/01-cryptography-and-tls-lab.md)
 - **Aware datetime**: A datetime that carries its time zone, so it denotes an unambiguous instant. [Learn more](08-modern-python/stdlib-toolbox/01-regex-datetime-subprocess-argparse.md)
@@ -28,6 +29,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 
 - **B-tree**: A balanced tree with many keys per node, used by databases and file systems for indexes. [Learn more](05-databases/indexes-query-plans/README.md)
 - **Backpressure**: Pushing overload back to the producer instead of absorbing it in an ever-growing queue. [Learn more](09-interview-playbook/system-design-basics/03-caching-failure-modes-and-reliability.md)
+- **Backpropagation**: Applying the chain rule backwards from the loss to get the gradient of every parameter in a neural network. [Learn more](12-ai-ml/neural-networks/01-neural-networks-from-scratch.md)
 - **Backtracking**: Building a solution step by step and undoing a step when it leads nowhere. [Learn more](03-algorithms/recursion-backtracking/README.md)
 - **Banker's algorithm**: A deadlock-avoidance method that grants a resource request only if the system stays in a safe state. [Learn more](06-operating-systems/concurrency-deadlocks/02-deadlock.md)
 - **Base case**: The simplest case of a recursive function, which stops the recursion. [Learn more](03-algorithms/recursion-backtracking/README.md)
@@ -65,6 +67,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Circuit breaker**: A pattern that stops calling a failing dependency for a while so it can recover and callers fail fast. [Learn more](07-networking/load-balancing-cdn/01-load-balancing-and-resilience-lab.md)
 - **Class / object**: A class is a blueprint; an object is an instance built from it. [Learn more](04-oop/classes-objects/README.md)
 - **Class diagram**: A UML diagram of classes, their attributes and methods, and the relationships between them. [Learn more](04-oop/01-uml-and-class-diagrams.md)
+- **Classification**: Predicting a category (spam or not) rather than a number. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **Closure**: A function that remembers variables from the scope where it was created. [Learn more](08-modern-python/generators-functional/README.md)
 - **Code point**: The number Unicode assigns to a character. [Learn more](00-foundations/computer-basics/binary-and-data-representation.md)
 - **Collision (hash)**: Two different keys that produce the same hash slot; every hash table needs a plan for them. [Learn more](02-data-structures/hash-tables/01-hash-functions-and-collisions.md)
@@ -84,6 +87,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Cookie**: A small piece of data a server asks the browser to store and send back. [Learn more](07-networking/dns-http/README.md)
 - **Coprime**: Two integers whose greatest common divisor is 1. [Learn more](03-algorithms/number-theory/01-number-theory-for-programmers.md)
 - **Copy-on-write**: Sharing memory pages until one side writes, then copying just that page; makes `fork` cheap. [Learn more](06-operating-systems/memory-virtual-memory/01-paging-and-address-translation.md)
+- **Cosine similarity**: A measure of how alike two vectors are (the cosine of the angle between them); for unit-length vectors it is the dot product. [Learn more](12-ai-ml/llms-and-retrieval/02-retrieval-augmented-generation.md)
 - **Count to infinity**: A distance-vector failure where routers keep raising a dead route's cost one step at a time while packets loop. [Learn more](07-networking/routing/01-routing-protocols.md)
 - **Counting sort**: A non-comparison sort that counts occurrences of small integer keys; runs in O(n + k). [Learn more](03-algorithms/sorting/03-linear-time-sorts-and-timsort.md)
 - **Coupling / cohesion**: Coupling is how much modules depend on each other; cohesion is how well a module's parts belong together. [Learn more](04-oop/composition-design/README.md)
@@ -115,9 +119,11 @@ Every important term in the handbook in plain words, with a link to the lesson t
 ## E
 
 - **Edit distance**: The minimum number of insertions, deletions and substitutions that turn one string into another. [Learn more](03-algorithms/dynamic-programming/02-dp-on-two-sequences-and-grids.md)
+- **Embedding**: A vector of numbers representing a token, word or text so that similar meanings are close together. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
 - **Encapsulation**: Bundling data with the code that works on it and controlling access to protect invariants. [Learn more](04-oop/encapsulation-abstraction/README.md)
 - **Encoding (text)**: The rule that maps characters to bytes (UTF-8, ASCII). [Learn more](00-foundations/computer-basics/binary-and-data-representation.md)
 - **Enum**: A fixed set of named constants. [Learn more](08-modern-python/dataclasses-enums/README.md)
+- **Epoch**: One full pass through the training data. [Learn more](12-ai-ml/neural-networks/01-neural-networks-from-scratch.md)
 - **ER diagram**: An entity-relationship diagram: entities, their attributes and the relationships and cardinalities between them. [Learn more](05-databases/00-what-is-a-database-and-er-modeling.md)
 - **Error budget**: The amount of failure an SLO allows, equal to one minus the SLO. [Learn more](11-distributed-systems/observability/01-observability-logs-metrics-traces-slos.md)
 - **Euclid's algorithm**: Computes the GCD with repeated remainders: gcd(a, b) = gcd(b, a mod b). [Learn more](03-algorithms/number-theory/01-number-theory-for-programmers.md)
@@ -152,11 +158,13 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **GIN index**: PostgreSQL index for values that contain many items (jsonb, arrays, full-text), answering 'which rows contain X'. [Learn more](05-databases/postgresql/01-postgresql-specific-features.md)
 - **Git**: The distributed version-control system used to track and share code history. [Learn more](00-foundations/command-line-and-git/git-basics.md)
 - **GPT (GUID Partition Table)**: A modern disk partition scheme with 64-bit addresses, many partitions, checksums and a backup table. [Learn more](06-operating-systems/boot-and-startup/01-boot-process-and-bootloaders.md)
+- **Gradient descent**: Minimising a loss by repeatedly moving the parameters a small step against the gradient. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **Graph**: Nodes connected by edges, modeling networks and relationships. [Learn more](02-data-structures/graphs/README.md)
 - **Greedy algorithm**: Makes the locally best choice at each step, hoping for a global optimum (valid only when provable). [Learn more](03-algorithms/greedy/README.md)
 
 ## H
 
+- **Hallucination**: A fluent but false statement produced by a language model, which generates plausible text rather than verified facts. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
 - **Hard link**: Another directory entry (name) pointing to the same inode as an existing file. [Learn more](06-operating-systems/file-systems-io/01-file-systems-in-depth.md)
 - **Hash function**: Maps data of any size to a fixed-size number; the same input always gives the same output. [Learn more](02-data-structures/hash-tables/README.md)
 - **Hash table**: A structure using a hash function to store key-value pairs with O(1) average access. [Learn more](02-data-structures/hash-tables/README.md)
@@ -197,6 +205,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 
 ## K
 
+- **k-means**: An unsupervised algorithm that groups points into k clusters by repeatedly assigning points to the nearest centre and moving each centre to the mean of its points. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **Karatsuba algorithm**: A divide-and-conquer multiplication using three half-size products instead of four, in O(n^1.585). [Learn more](03-algorithms/divide-and-conquer/01-divide-and-conquer.md)
 - **Kernel**: The always-running core of the operating system, in privileged mode, managing CPU, memory and devices. [Learn more](06-operating-systems/00-what-is-an-operating-system.md)
 
@@ -206,6 +215,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Lamport clock**: A logical counter that respects causality: if event a happened before b, then a's timestamp is smaller. [Learn more](11-distributed-systems/foundations/01-failures-time-and-clocks.md)
 - **LCP array**: For a suffix array, the length of the common prefix of each pair of adjacent sorted suffixes. [Learn more](03-algorithms/string-algorithms/01-string-matching-and-suffix-structures.md)
 - **LCS (longest common subsequence)**: The longest sequence of items appearing in the same order in two sequences (not necessarily adjacent). [Learn more](03-algorithms/dynamic-programming/02-dp-on-two-sequences-and-grids.md)
+- **Learning rate**: The step size of gradient descent: too small is slow, too large overshoots and diverges. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **Link-state routing**: Routers flood descriptions of their own links so each builds the full map and runs Dijkstra (OSPF, IS-IS). [Learn more](07-networking/routing/01-routing-protocols.md)
 - **Linked list**: Nodes each holding a value and a pointer to the next node. [Learn more](02-data-structures/linked-lists/README.md)
 - **Little's law**: L = lambda x W: average items in a system equal arrival rate times average time in the system. [Learn more](09-interview-playbook/system-design-basics/03-caching-failure-modes-and-reliability.md)
@@ -216,6 +226,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Lock / mutex**: A tool that lets only one thread at a time into a critical section. [Learn more](06-operating-systems/concurrency-deadlocks/README.md)
 - **Logarithm**: The inverse of an exponent: how many times a number can be halved (log2). [Learn more](00-foundations/math-for-cs/exponents-and-logarithms.md)
 - **Longest common subsequence**: The longest sequence of characters that appears in both strings in the same order, not necessarily adjacent. [Learn more](09-interview-playbook/worked-problems/02-graph-string-dp-and-design-rounds.md)
+- **Loss function**: A single number measuring how wrong a model's predictions are; training tries to minimise it. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **Lost update**: Two read-modify-write cycles overwrite each other so one change disappears. [Learn more](05-databases/transactions-acid/01-transactions-lab.md)
 - **LSM tree**: Log-structured merge tree: writes go to memory and a log, are flushed to sorted files and merged by compaction. [Learn more](11-distributed-systems/messaging-storage/01-logs-queues-and-lsm-trees.md)
 
@@ -243,6 +254,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 
 - **N+1 query problem**: Loading N parent rows and then issuing one extra query per parent for a related object. [Learn more](08-modern-python/database-access/01-sqlalchemy-and-database-access.md)
 - **Namespace (Linux)**: A kernel feature giving a group of processes a private view of a resource such as PIDs, network, mounts or hostname. [Learn more](06-operating-systems/containers/01-containers-and-namespaces.md)
+- **Neural network**: A model made of layers of neurons (weighted sums passed through non-linear functions), trained by backpropagation and gradient descent. [Learn more](12-ai-ml/neural-networks/01-neural-networks-from-scratch.md)
 - **Normalization**: Organizing tables so each fact is stored once, avoiding anomalies. [Learn more](05-databases/normalization-schema-design/README.md)
 - **NoSQL**: Databases that do not use the relational table model (key-value, document, wide-column, graph). [Learn more](05-databases/nosql/README.md)
 
@@ -255,6 +267,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Optimistic concurrency**: Proceed without locks and detect conflicts at write time (for example with a version number), then retry. [Learn more](05-databases/transactions-acid/01-transactions-lab.md)
 - **ORM**: Object-relational mapper: a library that maps database tables to classes and generates the SQL. [Learn more](08-modern-python/database-access/01-sqlalchemy-and-database-access.md)
 - **OSPF**: Open Shortest Path First: a link-state interior routing protocol using areas and cost based on bandwidth. [Learn more](07-networking/routing/01-routing-protocols.md)
+- **Overfitting**: A model that fits its training data, noise included, so well that it does badly on new data. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 
 ## P
 
@@ -269,9 +282,11 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Pipe**: A one-way kernel buffer connecting the output of one process to the input of another. [Learn more](06-operating-systems/processes-threads/01-processes-in-practice.md)
 - **PKCE**: Proof Key for Code Exchange: an OAuth 2.0 extension where a one-time verifier makes a stolen authorization code useless. [Learn more](10-security/authentication/01-authn-authz-sessions-jwt.md)
 - **Polymorphism**: The same call doing the right thing for different object types. [Learn more](04-oop/polymorphism-dunder/README.md)
+- **Precision and recall**: Precision: of the items flagged, the share that were right. Recall: of the truly positive items, the share found. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **Primary key**: A column (or set) that uniquely identifies each row in a table. [Learn more](05-databases/relational-sql/README.md)
 - **Priority queue**: A queue where the highest-priority item leaves first (usually a heap). [Learn more](02-data-structures/heaps/README.md)
 - **Process**: A running program with its own address space and resources. [Learn more](06-operating-systems/processes-threads/README.md)
+- **Prompt injection**: Untrusted text in a model's input that contains instructions the model may follow, because instructions and data share one channel. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
 - **Property-based testing**: Testing that a rule holds for many generated inputs and shrinking failures to a minimal example (Hypothesis). [Learn more](08-modern-python/testing-in-depth/01-pytest-mocking-and-property-testing.md)
 - **Protocol (networking)**: An agreed set of rules for communication (TCP, HTTP, DNS). [Learn more](07-networking/tcp-ip-osi/README.md)
 - **Protocol (Python typing)**: A class describing the methods an object must have, checked structurally. [Learn more](08-modern-python/typing-hints/README.md)
@@ -290,6 +305,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Race condition**: A bug whose outcome depends on the timing of concurrent operations. [Learn more](06-operating-systems/concurrency-deadlocks/README.md)
 - **Radix sort**: Sorting numbers digit by digit with a stable sort; effectively linear for fixed-width keys. [Learn more](03-algorithms/sorting/03-linear-time-sorts-and-timsort.md)
 - **Raft**: A consensus algorithm using leader election and a replicated log, designed to be understandable. [Learn more](11-distributed-systems/consensus/01-consensus-and-raft.md)
+- **RAG**: Retrieval-augmented generation: search your documents for relevant passages and put them in the prompt so the model answers from them. [Learn more](12-ai-ml/llms-and-retrieval/02-retrieval-augmented-generation.md)
 - **RAM**: Fast, temporary memory for programs and data in use. [Learn more](00-foundations/computer-basics/how-computers-work.md)
 - **Rate limiter**: A mechanism (token bucket, sliding window) that caps how many requests a client may make over time. [Learn more](07-networking/load-balancing-cdn/01-load-balancing-and-resilience-lab.md)
 - **Recurrence relation**: An equation expressing a quantity (such as an algorithm's running time) in terms of smaller inputs. [Learn more](03-algorithms/divide-and-conquer/01-divide-and-conquer.md)
@@ -299,6 +315,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **ReDoS**: Regular-expression denial of service: a crafted input makes a backtracking regex take exponential time. [Learn more](10-security/web-vulnerabilities/01-owasp-top-ten-in-python.md)
 - **Reference**: A name or pointer that refers to an object in memory. [Learn more](00-foundations/computer-basics/memory-stack-heap.md)
 - **Reference counting**: Memory management that frees an object when its count of references drops to zero (CPython's main scheme). [Learn more](06-operating-systems/processes-threads/02-threads-and-the-gil-lab.md)
+- **Regression**: Predicting a number (a price) rather than a category. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
 - **REPL**: Read-Eval-Print Loop: the interactive Python prompt. [Learn more](00-foundations/setup/README.md)
 - **Replication**: Keeping copies of data on several machines. [Learn more](05-databases/nosql/README.md)
 - **Replication lag**: The delay before a follower applies the leader's changes, which can make reads stale. [Learn more](11-distributed-systems/replication-sharding/01-replication-and-sharding.md)
@@ -350,6 +367,8 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **TCP / UDP**: TCP is reliable and ordered; UDP is fast and best-effort. [Learn more](07-networking/tcp-ip-osi/README.md)
 - **tcpdump**: Command-line packet capture and analysis tool; reads and writes pcap files. [Learn more](07-networking/debugging/01-network-debugging-and-packet-capture.md)
 - **Technical debt**: The future cost of shortcuts taken today, which charges interest by slowing later work. [Learn more](00-career-path/engineering-practice.md)
+- **Temperature**: A sampling setting that divides the logits before softmax: low is predictable, high is varied. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
+- **TF-IDF**: A text vector in which each word's weight is how often it occurs in the text times how rare it is across all texts. [Learn more](12-ai-ml/llms-and-retrieval/02-retrieval-augmented-generation.md)
 - **Thrashing**: A system spending most of its time moving pages between disk and memory because working sets exceed RAM. [Learn more](06-operating-systems/memory-virtual-memory/02-page-replacement-algorithms.md)
 - **Thread**: A unit of execution inside a process sharing its memory. [Learn more](06-operating-systems/processes-threads/README.md)
 - **Thread-local storage**: Data that each thread sees as its own private copy (`threading.local`). [Learn more](06-operating-systems/processes-threads/02-threads-and-the-gil-lab.md)
@@ -357,11 +376,13 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Timsort**: Python's stable hybrid sort (merge sort plus insertion sort) that is O(n) on already-sorted runs. [Learn more](03-algorithms/sorting/03-linear-time-sorts-and-timsort.md)
 - **TLB (translation lookaside buffer)**: A small fast cache of recent virtual-to-physical page translations. [Learn more](06-operating-systems/memory-virtual-memory/01-paging-and-address-translation.md)
 - **TLS**: Transport Layer Security: encrypts and authenticates connections (HTTPS). [Learn more](07-networking/tls-security/README.md)
+- **Token (language model)**: A word or word fragment mapped to a number; model cost and the context window are counted in tokens. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
 - **Token bucket**: A rate limiter that refills tokens at a steady rate and spends one per request, allowing short bursts. [Learn more](07-networking/load-balancing-cdn/01-load-balancing-and-resilience-lab.md)
 - **Tombstone**: A deletion marker that shadows older versions of a key until compaction removes both. [Learn more](11-distributed-systems/messaging-storage/01-logs-queues-and-lsm-trees.md)
 - **Topological sort**: An ordering of a directed acyclic graph's vertices in which every edge points forward. [Learn more](02-data-structures/graphs/02-graph-algorithms.md)
 - **Transaction**: A group of database operations that succeed or fail as one unit. [Learn more](05-databases/transactions-acid/README.md)
 - **Transactional outbox**: Writing an outgoing event into a table in the same database transaction as the business data, then relaying it. [Learn more](11-distributed-systems/transactions/01-idempotency-retries-and-sagas.md)
+- **Transformer**: A neural network architecture of stacked attention and feed-forward blocks that processes all positions in parallel; the basis of modern language models. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
 - **Tree**: A hierarchy of nodes with one root and child nodes. [Learn more](02-data-structures/trees/README.md)
 - **Trie**: A tree storing strings by shared prefixes. [Learn more](02-data-structures/tries/README.md)
 - **Trust boundary**: A point where data moves from a less-trusted zone to a more-trusted one, where input must be validated. [Learn more](10-security/threat-modeling/01-threat-modeling-and-secure-python.md)

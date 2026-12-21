@@ -26,7 +26,6 @@ A keyword scan of every lesson against the standard computer science curriculum 
 
 | Priority | Area | Missing or thin |
 |----------|------|-----------------|
-| 1 | AI and machine learning foundations | what machine learning is, linear and logistic regression, overfitting and evaluation, neural networks and gradient descent, embeddings, transformers and large language models, retrieval (RAG, vector search). The career path says AI changes the field, but no lesson explains how it works |
 | 1 | Theory of computation | finite automata, regular and context-free languages, Turing machines, decidability and the halting problem, P versus NP, NP-completeness and reductions (currently one-line mentions) |
 | 1 | Computer architecture | digital logic, instruction sets and assembly, pipelining, branch prediction, cache coherence, SIMD, IEEE 754 in depth |
 | 2 | Math for CS | linear algebra, probability depth (Bayes, distributions, Markov chains), statistics, calculus and gradients, formal graph theory |

@@ -165,6 +165,14 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Messaging and Storage](../11-distributed-systems/messaging-storage/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Observability](../11-distributed-systems/observability/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+## 12 AI and machine learning
+
+| Topic | Read | Ex | R1 | R2 | R3 | R4 | R5 |
+|-------|------|----|----|----|----|----|----|
+| [Machine Learning Foundations](../12-ai-ml/ml-foundations/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Neural Networks](../12-ai-ml/neural-networks/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Large Language Models and Retrieval](../12-ai-ml/llms-and-retrieval/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
 ## Mistake log
 Write down anything you got wrong and the fix. Review weekly.
 

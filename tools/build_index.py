@@ -46,6 +46,8 @@ PARTS = [
      ["threat-modeling", "authentication", "web-vulnerabilities", "secrets-and-supply-chain"]),
     ("11", "11 Distributed systems", "11-distributed-systems", "How systems made of many machines stay correct and available.",
      ["foundations", "replication-sharding", "consensus", "transactions", "messaging-storage", "observability"]),
+    ("12", "12 AI and machine learning", "12-ai-ml", "How models learn from data and how language models work, built from scratch.",
+     ["ml-foundations", "neural-networks", "llms-and-retrieval"]),
 ]
 
 NOT_LESSONS = {"README.md", "exercises.md", "summary.md"}
