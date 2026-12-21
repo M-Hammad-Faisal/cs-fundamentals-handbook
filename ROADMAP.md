@@ -26,7 +26,6 @@ A keyword scan of every lesson against the standard computer science curriculum 
 
 | Priority | Area | Missing or thin |
 |----------|------|-----------------|
-| 1 | Computer architecture | digital logic, instruction sets and assembly, pipelining, branch prediction, cache coherence, SIMD, IEEE 754 in depth |
 | 2 | Math for CS | linear algebra, probability depth (Bayes, distributions, Markov chains), statistics, calculus and gradients, formal graph theory |
 | 2 | Programming languages and compilers | type systems and inference, programming paradigms (functional, logic), lambda calculus, garbage collection across languages, lexing and parsing theory, memory models |
 | 2 | Data representation and information | compression (Huffman, LZ77), information theory, error detection and correction (CRC, Hamming), serialization formats (Protocol Buffers, Avro) and gRPC |

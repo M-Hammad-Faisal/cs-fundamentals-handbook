@@ -17,6 +17,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 |-------|------|----|----|----|----|----|----|
 | [Setting Up Your Computer for This Handbook](../00-foundations/setup/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Computer Basics](../00-foundations/computer-basics/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Computer Architecture](../00-foundations/computer-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Math for Computer Science](../00-foundations/math-for-cs/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Python Fundamentals](../00-foundations/python-fundamentals/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Command Line and Git](../00-foundations/command-line-and-git/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
