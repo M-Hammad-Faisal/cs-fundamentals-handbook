@@ -20,6 +20,7 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 | Number Theory | [overview](number-theory/README.md)<br>[Number Theory for Programmers](number-theory/01-number-theory-for-programmers.md) | [ex](number-theory/exercises.md) | [sum](number-theory/summary.md) |
 | String Algorithms | [overview](string-algorithms/README.md)<br>[String Algorithms](string-algorithms/01-string-matching-and-suffix-structures.md) | [ex](string-algorithms/exercises.md) | [sum](string-algorithms/summary.md) |
 | Advanced Graph Algorithms | [overview](graph-algorithms/README.md)<br>[Shortest Paths Beyond Dijkstra](graph-algorithms/01-all-pairs-and-heuristic-shortest-paths.md)<br>[Connectivity, Strongly Connected Components, Bridges and Max Flow](graph-algorithms/02-connectivity-scc-and-flow.md) | [ex](graph-algorithms/exercises.md) | [sum](graph-algorithms/summary.md) |
+| Advanced Algorithms | [overview](advanced-algorithms/README.md)<br>[Randomised, Selection and Approximation Algorithms](advanced-algorithms/01-randomized-and-approximation-algorithms.md)<br>[Computational Geometry](advanced-algorithms/02-computational-geometry.md) | [ex](advanced-algorithms/exercises.md) | [sum](advanced-algorithms/summary.md) |
 <!-- topics:end -->
 
 ## Which technique fits my problem?

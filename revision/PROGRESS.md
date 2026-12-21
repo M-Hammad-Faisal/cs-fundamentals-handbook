@@ -18,6 +18,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Setting Up Your Computer for This Handbook](../00-foundations/setup/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Computer Basics](../00-foundations/computer-basics/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Computer Architecture](../00-foundations/computer-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Data Representation](../00-foundations/data-representation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Math for Computer Science](../00-foundations/math-for-cs/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Python Fundamentals](../00-foundations/python-fundamentals/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Command Line and Git](../00-foundations/command-line-and-git/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -49,6 +50,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Heaps and Priority Queues](../02-data-structures/heaps/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Tries](../02-data-structures/tries/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Graphs](../02-data-structures/graphs/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Advanced Data Structures](../02-data-structures/advanced-structures/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 03 Algorithms
 
@@ -63,6 +65,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Number Theory](../03-algorithms/number-theory/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [String Algorithms](../03-algorithms/string-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Advanced Graph Algorithms](../03-algorithms/graph-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Advanced Algorithms](../03-algorithms/advanced-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 04 Object-oriented design
 
@@ -89,6 +92,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Normalization and Schema Design](../05-databases/normalization-schema-design/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [NoSQL and Choosing a Database](../05-databases/nosql/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [PostgreSQL](../05-databases/postgresql/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Database Internals](../05-databases/database-internals/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 06 Operating systems
 
@@ -174,6 +178,14 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Machine Learning Foundations](../12-ai-ml/ml-foundations/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Neural Networks](../12-ai-ml/neural-networks/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Large Language Models and Retrieval](../12-ai-ml/llms-and-retrieval/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+## 13 Languages and compilers
+
+| Topic | Read | Ex | R1 | R2 | R3 | R4 | R5 |
+|-------|------|----|----|----|----|----|----|
+| [Paradigms and Types](../13-languages-compilers/paradigms-and-types/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Compilers](../13-languages-compilers/compilers/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Runtime and Memory](../13-languages-compilers/runtime-and-memory/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Mistake log
 Write down anything you got wrong and the fix. Review weekly.

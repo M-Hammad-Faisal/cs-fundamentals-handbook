@@ -26,10 +26,6 @@ A keyword scan of every lesson against the standard computer science curriculum 
 
 | Priority | Area | Missing or thin |
 |----------|------|-----------------|
-| 2 | Programming languages and compilers | type systems and inference, programming paradigms (functional, logic), lambda calculus, garbage collection across languages, lexing and parsing theory, memory models |
-| 2 | Data representation and information | compression (Huffman, LZ77), information theory, error detection and correction (CRC, Hamming), serialization formats (Protocol Buffers, Avro) and gRPC |
-| 2 | Advanced algorithms and data structures | computational geometry (convex hull, sweep line), meet in the middle, square-root decomposition, branch and bound, approximation algorithms, randomized algorithms (Las Vegas and Monte Carlo), selection (median of medians), k-d trees and quadtrees; skip lists, treaps, sparse tables, Fenwick trees and FFT have a single mention each |
-| 2 | Databases | join algorithms (nested loop, hash, sort-merge), the query optimizer, column stores, OLAP and data warehouses, graph databases, stored procedures |
 | 3 | Software engineering process | agile and Scrum, requirements and UML, domain-driven design, clean and hexagonal architecture, technical debt, monorepos and trunk-based development |
 | 3 | Cloud and DevOps | infrastructure as code (Terraform), serverless, cloud networking (VPC), service mesh, deployment strategies (blue-green, canary), Prometheus-style monitoring |
 | 3 | Distributed systems | gossip protocols, Paxos, leader election and distributed locks in practice, service discovery, stream processing |

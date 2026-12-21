@@ -81,6 +81,7 @@ You do not need to read in order. Skim the **summaries** (one page each) first, 
 |----------------|------------------|
 | Preparing for interviews | [Playbook](../09-interview-playbook/README.md): patterns, worked problems, system design parts 1 to 3, behavioral |
 | Moving towards AI-backed products | [AI and machine learning](../12-ai-ml/README.md), [Python](../08-modern-python/README.md) (typing, async, testing, FastAPI), [databases](../05-databases/README.md), [security](../10-security/README.md), [observability](../11-distributed-systems/observability/01-observability-logs-metrics-traces-slos.md) |
+| Moving towards compilers, languages or tooling | [Languages and compilers](../13-languages-compilers/README.md), [theory of computation](../01-complexity/theory-of-computation/README.md), [computer architecture](../00-foundations/computer-architecture/README.md) |
 | Moving towards platform or SRE | [OS](../06-operating-systems/README.md), [containers](../06-operating-systems/containers/README.md), [networking](../07-networking/README.md), [distributed systems](../11-distributed-systems/README.md) |
 | Moving towards senior or staff | [System design](../09-interview-playbook/system-design-basics/README.md), [distributed systems](../11-distributed-systems/README.md), [engineering practice](engineering-practice.md) |
 | Plugging a gap quickly | The [glossary](../GLOSSARY.md), then the [index](../INDEX.md) to find the topic |

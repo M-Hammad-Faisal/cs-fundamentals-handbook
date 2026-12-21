@@ -19,6 +19,7 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 | Heaps and Priority Queues | [overview](heaps/README.md)<br>[Binary Heaps and Heapsort](heaps/01-binary-heaps-and-heapsort.md)<br>[Priority Queue Applications](heaps/02-priority-queue-applications.md) | [ex](heaps/exercises.md) | [sum](heaps/summary.md) |
 | Tries | [overview](tries/README.md)<br>[Tries](tries/01-tries.md) | [ex](tries/exercises.md) | [sum](tries/summary.md) |
 | Graphs | [overview](graphs/README.md)<br>[Graph Basics](graphs/01-graph-basics-bfs-dfs.md)<br>[Graph Algorithms](graphs/02-graph-algorithms.md)<br>[Union-Find](graphs/03-union-find.md) | [ex](graphs/exercises.md) | [sum](graphs/summary.md) |
+| Advanced Data Structures | [overview](advanced-structures/README.md)<br>[Skip Lists, Treaps and Range-Query Structures](advanced-structures/01-skip-lists-treaps-and-range-query-structures.md)<br>[Spatial Data Structures](advanced-structures/02-spatial-structures-k-d-trees-and-quadtrees.md) | [ex](advanced-structures/exercises.md) | [sum](advanced-structures/summary.md) |
 <!-- topics:end -->
 
 ## Which structure should I use?
