@@ -50,7 +50,7 @@ The [index](INDEX.md) is the full map: every topic, every lesson, with its exerc
 | [11 Distributed systems](11-distributed-systems/README.md) | [Foundations of Distributed Systems](11-distributed-systems/foundations/README.md), [Replication and Sharding](11-distributed-systems/replication-sharding/README.md), [Consensus](11-distributed-systems/consensus/README.md), [Distributed Transactions and Reliability Patterns](11-distributed-systems/transactions/README.md), [Messaging and Storage](11-distributed-systems/messaging-storage/README.md), [Observability](11-distributed-systems/observability/README.md) |
 <!-- contents:end -->
 
-Also: the [glossary](GLOSSARY.md), the [revision schedule](revision/schedule.md), the [progress tracker](revision/PROGRESS.md) the [roadmap](ROADMAP.md) and how to [report a problem or contribute](CONTRIBUTING.md).
+Also: the [glossary](GLOSSARY.md), the [revision schedule](revision/schedule.md), the [progress tracker](revision/PROGRESS.md), the [roadmap](ROADMAP.md) and how to [report a problem or contribute](CONTRIBUTING.md).
 
 ## How to study with this
 
