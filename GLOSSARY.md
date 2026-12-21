@@ -237,6 +237,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Multiplexing**: Interleaving frames of many independent streams on a single connection. [Learn more](07-networking/dns-http/03-http2-and-http3-internals.md)
 - **MVCC**: Multi-version concurrency control: updates create new row versions so readers and writers do not block each other; each transaction sees a consistent snapshot. [Learn more](05-databases/postgresql/01-postgresql-specific-features.md)
 - **MVCC / snapshot isolation**: Each transaction reads its own consistent snapshot of the data, so readers and writers do not block each other. [Learn more](05-databases/transactions-acid/01-transactions-lab.md)
+- **mypy**: A static type checker for Python that reads your type hints and reports mismatches before the program runs. [Learn more](08-modern-python/typing-hints/README.md)
 
 ## N
 

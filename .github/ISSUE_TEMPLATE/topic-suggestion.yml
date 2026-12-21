@@ -1,0 +1,16 @@
+name: Suggest a topic
+description: Something the handbook should cover
+labels: ["topic"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Who would it help, and what should they be able to do afterwards?
+    validations:
+      required: true

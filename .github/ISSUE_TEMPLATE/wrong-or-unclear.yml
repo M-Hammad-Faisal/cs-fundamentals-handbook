@@ -1,0 +1,40 @@
+name: Something is wrong or unclear
+description: A mistake, code that does not run, a confusing explanation or a broken link
+labels: ["feedback"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: A link or a path such as 05-databases/indexes-query-plans/README.md
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - Factual mistake
+        - Code does not run or output differs from the comment
+        - Confusing or hard to follow
+        - Broken link
+        - Out of date
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What did you see, and what did you expect?
+      description: Quote the sentence or paste the error. If you were confused, say which step lost you.
+    validations:
+      required: true
+  - type: dropdown
+    id: reader
+    attributes:
+      label: Where are you in your learning?
+      options:
+        - Student
+        - Early-career engineer
+        - Experienced engineer revising
+        - Other

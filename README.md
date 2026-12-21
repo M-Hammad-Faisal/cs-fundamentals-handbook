@@ -9,7 +9,7 @@ It serves three readers at once:
 - **An experienced engineer revising**: every topic has a one-page summary and runnable exercises, so you can skim, test yourself and fill gaps fast.
 
 <!-- stats:start -->
-**416 pages, about 84,000 lines, 2,506 Python code blocks and 331 glossary terms.**
+**418 pages, about 84,000 lines, 2,507 Python code blocks and 332 glossary terms.**
 <!-- stats:end -->
 The code in the lessons was run and the output comments were compared with real output when each lesson was written; `tools/check_code_blocks.py` re-runs the code in CI (see [ROADMAP.md](ROADMAP.md) for open items and what is not verified).
 
@@ -50,7 +50,7 @@ The [index](INDEX.md) is the full map: every topic, every lesson, with its exerc
 | [11 Distributed systems](11-distributed-systems/README.md) | [Foundations of Distributed Systems](11-distributed-systems/foundations/README.md), [Replication and Sharding](11-distributed-systems/replication-sharding/README.md), [Consensus](11-distributed-systems/consensus/README.md), [Distributed Transactions and Reliability Patterns](11-distributed-systems/transactions/README.md), [Messaging and Storage](11-distributed-systems/messaging-storage/README.md), [Observability](11-distributed-systems/observability/README.md) |
 <!-- contents:end -->
 
-Also: the [glossary](GLOSSARY.md), the [revision schedule](revision/schedule.md), the [progress tracker](revision/PROGRESS.md) and the [roadmap](ROADMAP.md).
+Also: the [glossary](GLOSSARY.md), the [revision schedule](revision/schedule.md), the [progress tracker](revision/PROGRESS.md) the [roadmap](ROADMAP.md) and how to [report a problem or contribute](CONTRIBUTING.md).
 
 ## How to study with this
 
