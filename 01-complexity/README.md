@@ -18,6 +18,7 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 | Complexity of Python's Built-in Operations | [lesson](07-python-operations-cheat-sheet.md) | – | – |
 | Beyond Big-O | [lesson](08-beyond-big-o.md) | – | – |
 | Big-O and Complexity Analysis | [lesson](big-o/README.md) | [ex](big-o/exercises.md) | [sum](big-o/summary.md) |
+| Theory of Computation | [overview](theory-of-computation/README.md)<br>[Automata, Regular Languages and Grammars](theory-of-computation/01-automata-languages-and-grammars.md)<br>[Turing Machines, Decidability and NP-Completeness](theory-of-computation/02-turing-machines-decidability-and-np.md) | [ex](theory-of-computation/exercises.md) | [sum](theory-of-computation/summary.md) |
 <!-- topics:end -->
 
 Back to the [handbook home](../README.md) · [index](../INDEX.md).

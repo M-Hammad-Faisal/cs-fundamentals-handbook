@@ -31,7 +31,7 @@ Everything the rest assumes: setup, how computers work, math, Python, the comman
 
 ## 01 Complexity
 
-Measuring how fast and how big. Overview: [01-complexity/README.md](01-complexity/README.md).
+Measuring how fast and how big, and the limits of computation. Overview: [01-complexity/README.md](01-complexity/README.md).
 
 | Topic | Lessons | Exercises | Summary | Status |
 |-------|---------|-----------|---------|--------|
@@ -44,6 +44,7 @@ Measuring how fast and how big. Overview: [01-complexity/README.md](01-complexit
 | Complexity of Python's Built-in Operations | [lesson](01-complexity/07-python-operations-cheat-sheet.md) | – | – | done |
 | Beyond Big-O | [lesson](01-complexity/08-beyond-big-o.md) | – | – | done |
 | Big-O and Complexity Analysis | [lesson](01-complexity/big-o/README.md) | [ex](01-complexity/big-o/exercises.md) | [sum](01-complexity/big-o/summary.md) | done |
+| Theory of Computation | [overview](01-complexity/theory-of-computation/README.md)<br>[Automata, Regular Languages and Grammars](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)<br>[Turing Machines, Decidability and NP-Completeness](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md) | [ex](01-complexity/theory-of-computation/exercises.md) | [sum](01-complexity/theory-of-computation/summary.md) | done |
 
 ## 02 Data structures
 

@@ -34,6 +34,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Complexity of Python's Built-in Operations](../01-complexity/07-python-operations-cheat-sheet.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Beyond Big-O](../01-complexity/08-beyond-big-o.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Big-O and Complexity Analysis](../01-complexity/big-o/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Theory of Computation](../01-complexity/theory-of-computation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 02 Data structures
 

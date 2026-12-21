@@ -22,7 +22,7 @@ PARTS = [
     ("career", "Career path", "00-career-path", "Where the profession is heading, which roles are growing, and the working habits that matter.", []),
     ("00", "00 Foundations", "00-foundations", "Everything the rest assumes: setup, how computers work, math, Python, the command line and Git.",
      ["setup", "computer-basics", "math-for-cs", "python-fundamentals", "command-line-and-git"]),
-    ("01", "01 Complexity", "01-complexity", "Measuring how fast and how big.", ["big-o"]),
+    ("01", "01 Complexity", "01-complexity", "Measuring how fast and how big, and the limits of computation.", ["big-o", "theory-of-computation"]),
     ("02", "02 Data structures", "02-data-structures", "Storing and organizing data.",
      ["arrays-strings", "linked-lists", "stacks-queues", "hash-tables", "trees", "heaps", "tries", "graphs"]),
     ("03", "03 Algorithms", "03-algorithms", "Solving problems efficiently.",

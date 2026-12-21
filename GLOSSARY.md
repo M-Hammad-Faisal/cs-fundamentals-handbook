@@ -15,6 +15,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Anti-join**: Rows of one table that have no match in another, found with `LEFT JOIN ... WHERE b.id IS NULL` or `NOT EXISTS`. [Learn more](05-databases/relational-sql/02-aggregation-and-joins-lab.md)
 - **Anycast**: Announcing the same address from many places so routing delivers each client to the nearest server. [Learn more](07-networking/routing/01-routing-protocols.md)
 - **API**: Application Programming Interface: the set of operations a piece of software offers to other programs. [Learn more](07-networking/dns-http/README.md)
+- **Approximation algorithm**: A fast algorithm for a hard problem with a proven bound on how far its answer can be from the best one. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 - **Argument / parameter**: A parameter is a name in a function definition; an argument is the value passed when calling it. [Learn more](00-foundations/python-fundamentals/03-functions.md)
 - **Array**: A sequence of items stored contiguously in memory, accessed by index (Python's `list` is a dynamic array). [Learn more](02-data-structures/arrays-strings/README.md)
 - **ASCII**: An early character encoding of 128 characters; the first part of Unicode. [Learn more](00-foundations/computer-basics/binary-and-data-representation.md)
@@ -64,6 +65,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **cgroup (control group)**: A Linux kernel feature that limits and accounts for the resources (memory, CPU, processes, I/O) used by a group of processes. [Learn more](06-operating-systems/containers/01-containers-and-namespaces.md)
 - **Characterization test**: A test that records what existing code does now, so it can be refactored safely. [Learn more](00-career-path/engineering-practice.md)
 - **Chinese remainder theorem**: Remainders modulo pairwise coprime numbers determine a number modulo their product. [Learn more](03-algorithms/number-theory/01-number-theory-for-programmers.md)
+- **Chomsky hierarchy**: The ladder of language classes (regular, context-free, context-sensitive, recursively enumerable) and the machines that recognise them. [Learn more](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)
 - **Circuit breaker**: A pattern that stops calling a failing dependency for a while so it can recover and callers fail fast. [Learn more](07-networking/load-balancing-cdn/01-load-balancing-and-resilience-lab.md)
 - **Class / object**: A class is a blueprint; an object is an instance built from it. [Learn more](04-oop/classes-objects/README.md)
 - **Class diagram**: A UML diagram of classes, their attributes and methods, and the relationships between them. [Learn more](04-oop/01-uml-and-class-diagrams.md)
@@ -82,6 +84,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Container**: An ordinary process given an isolated view (namespaces) and resource limits (cgroups) on the shared host kernel, started from an image. [Learn more](06-operating-systems/containers/01-containers-and-namespaces.md)
 - **Context manager**: An object used with `with` that guarantees setup and cleanup (files, locks). [Learn more](04-oop/polymorphism-dunder/README.md)
 - **Context switch**: The OS saving one task's CPU state and loading another's. [Learn more](06-operating-systems/scheduling/README.md)
+- **Context-free grammar**: A set of recursive rewriting rules describing nested structure, such as the syntax of a programming language. [Learn more](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)
 - **Continuous integration**: Automatically running checks and tests on every push and pull request on a clean machine. [Learn more](08-modern-python/engineering-workflow/01-ci-docker-pre-commit-and-publishing.md)
 - **Convoy effect**: Short jobs stuck waiting behind one long job in a non-preemptive first-come-first-served queue. [Learn more](06-operating-systems/scheduling/01-scheduling-simulator.md)
 - **Cookie**: A small piece of data a server asks the browser to store and send back. [Learn more](07-networking/dns-http/README.md)
@@ -103,10 +106,12 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **DataFrame**: A pandas table with labelled columns of typed values and an index. [Learn more](08-modern-python/data-with-numpy-pandas/01-numpy-and-pandas-essentials.md)
 - **DBMS (database management system)**: Software that stores, queries and protects a database (PostgreSQL, MySQL, SQLite). [Learn more](05-databases/00-what-is-a-database-and-er-modeling.md)
 - **Deadlock**: Tasks waiting on each other forever, none able to proceed. [Learn more](06-operating-systems/concurrency-deadlocks/README.md)
+- **Decidable**: A problem for which some algorithm always answers correctly in finite time. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 - **Decorator**: A function that wraps another to add behavior (`@decorator`); also a structural design pattern. [Learn more](04-oop/design-patterns/structural/decorator.md)
 - **Dependency confusion**: An attack where a public package with the same name as an internal one is preferred by the installer. [Learn more](10-security/secrets-and-supply-chain/01-secrets-dependencies-and-hardening.md)
 - **Dependency injection**: Passing an object the things it needs instead of letting it build them. [Learn more](04-oop/composition-design/README.md)
 - **Descriptor**: An object with __get__, __set__ or __delete__ stored on a class; properties, methods and slots are descriptors. [Learn more](08-modern-python/internals/01-python-data-model-and-internals.md)
+- **DFA**: Deterministic finite automaton: a machine with a fixed set of states and exactly one move per state and symbol; recognises regular languages. [Learn more](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)
 - **DFS (depth-first search)**: Graph traversal that goes as deep as possible before backtracking, using recursion or a stack. [Learn more](02-data-structures/graphs/README.md)
 - **Dictionary**: A mapping from keys to values with O(1) average lookup (a hash table). [Learn more](02-data-structures/hash-tables/README.md)
 - **Diffie-Hellman**: A key-exchange method that lets two parties agree on a shared secret over a public channel. [Learn more](07-networking/tls-security/01-cryptography-and-tls-lab.md)
@@ -165,6 +170,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 ## H
 
 - **Hallucination**: A fluent but false statement produced by a language model, which generates plausible text rather than verified facts. [Learn more](12-ai-ml/llms-and-retrieval/01-how-large-language-models-work.md)
+- **Halting problem**: Deciding whether a program stops on a given input; proved unsolvable for all programs. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 - **Hard link**: Another directory entry (name) pointing to the same inode as an existing file. [Learn more](06-operating-systems/file-systems-io/01-file-systems-in-depth.md)
 - **Hash function**: Maps data of any size to a fixed-size number; the same input always gives the same output. [Learn more](02-data-structures/hash-tables/README.md)
 - **Hash table**: A structure using a hash function to store key-value pairs with O(1) average access. [Learn more](02-data-structures/hash-tables/README.md)
@@ -255,8 +261,11 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **N+1 query problem**: Loading N parent rows and then issuing one extra query per parent for a related object. [Learn more](08-modern-python/database-access/01-sqlalchemy-and-database-access.md)
 - **Namespace (Linux)**: A kernel feature giving a group of processes a private view of a resource such as PIDs, network, mounts or hostname. [Learn more](06-operating-systems/containers/01-containers-and-namespaces.md)
 - **Neural network**: A model made of layers of neurons (weighted sums passed through non-linear functions), trained by backpropagation and gradient descent. [Learn more](12-ai-ml/neural-networks/01-neural-networks-from-scratch.md)
+- **NFA**: Nondeterministic finite automaton: may have several possible moves for a symbol; recognises the same languages as a DFA but can be exponentially smaller. [Learn more](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)
 - **Normalization**: Organizing tables so each fact is stored once, avoiding anomalies. [Learn more](05-databases/normalization-schema-design/README.md)
 - **NoSQL**: Databases that do not use the relational table model (key-value, document, wide-column, graph). [Learn more](05-databases/nosql/README.md)
+- **NP**: Decision problems whose yes-answers can be verified in polynomial time given a certificate. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
+- **NP-complete**: Problems in NP to which every problem in NP reduces; a fast algorithm for one would give a fast algorithm for all. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 
 ## O
 
@@ -271,6 +280,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 
 ## P
 
+- **P (complexity class)**: Decision problems solvable in polynomial time. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 - **Page fault**: The CPU trap when a needed memory page is not currently mapped; the OS loads it. [Learn more](06-operating-systems/memory-virtual-memory/README.md)
 - **Page replacement**: The policy that chooses which in-memory page to evict when a new page is needed (FIFO, LRU, Clock). [Learn more](06-operating-systems/memory-virtual-memory/02-page-replacement-algorithms.md)
 - **Page table**: The structure mapping a process's virtual pages to physical frames. [Learn more](06-operating-systems/memory-virtual-memory/01-paging-and-address-translation.md)
@@ -313,9 +323,11 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Recursive CTE**: A CTE that refers to itself (anchor plus recursive step) to walk hierarchies or generate sequences. [Learn more](05-databases/relational-sql/03-ctes-and-window-functions-lab.md)
 - **Recursive descent parser**: A parser with one function per grammar rule, calling each other to build a syntax tree. [Learn more](08-modern-python/internals/02-build-a-tiny-interpreter.md)
 - **ReDoS**: Regular-expression denial of service: a crafted input makes a backtracking regex take exponential time. [Learn more](10-security/web-vulnerabilities/01-owasp-top-ten-in-python.md)
+- **Reduction**: Translating instances of one problem into instances of another so that solving the second solves the first. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 - **Reference**: A name or pointer that refers to an object in memory. [Learn more](00-foundations/computer-basics/memory-stack-heap.md)
 - **Reference counting**: Memory management that frees an object when its count of references drops to zero (CPython's main scheme). [Learn more](06-operating-systems/processes-threads/02-threads-and-the-gil-lab.md)
 - **Regression**: Predicting a number (a price) rather than a category. [Learn more](12-ai-ml/ml-foundations/01-machine-learning-from-scratch.md)
+- **Regular language**: A set of strings recognised by a finite automaton or described by a regular expression. [Learn more](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)
 - **REPL**: Read-Eval-Print Loop: the interactive Python prompt. [Learn more](00-foundations/setup/README.md)
 - **Replication**: Keeping copies of data on several machines. [Learn more](05-databases/nosql/README.md)
 - **Replication lag**: The delay before a follower applies the leader's changes, which can make reads stale. [Learn more](11-distributed-systems/replication-sharding/01-replication-and-sharding.md)
@@ -389,6 +401,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Trusted publishing**: Publishing a package using short-lived OpenID Connect credentials issued to a specific workflow, with no stored token. [Learn more](08-modern-python/engineering-workflow/01-ci-docker-pre-commit-and-publishing.md)
 - **TTL (time to live)**: How long a cached record (DNS answer, cache entry) may be reused before it expires. [Learn more](07-networking/dns-http/02-dns-in-depth.md)
 - **Tuple**: An immutable ordered collection. [Learn more](00-foundations/python-fundamentals/04-strings-lists-dicts-sets.md)
+- **Turing machine**: A tape, a head and a finite table of rules; the simplest model of everything a computer can compute. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
 - **Two-phase commit**: An atomic commit protocol (prepare, then commit) that can block participants if the coordinator fails. [Learn more](11-distributed-systems/transactions/01-idempotency-retries-and-sagas.md)
 - **Type hint**: An annotation describing intended types, checked by tools but not enforced at runtime. [Learn more](08-modern-python/typing-hints/README.md)
 - **Typosquatting**: Publishing a malicious package with a name close to a popular one, hoping to be installed by mistake. [Learn more](10-security/secrets-and-supply-chain/01-secrets-dependencies-and-hardening.md)
