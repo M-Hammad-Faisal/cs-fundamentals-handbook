@@ -9,7 +9,7 @@ It serves three readers at once:
 - **An experienced engineer revising**: every topic has a one-page summary and runnable exercises, so you can skim, test yourself and fill gaps fast.
 
 <!-- stats:start -->
-**442 pages, about 88,000 lines, 2,627 Python code blocks and 380 glossary terms.**
+**447 pages, about 91,000 lines, 2,708 Python code blocks and 403 glossary terms.**
 <!-- stats:end -->
 The code in the lessons was run and the output comments were compared with real output when each lesson was written; `tools/check_code_blocks.py` re-runs the code in CI (see [ROADMAP.md](ROADMAP.md) for open items and what is not verified).
 
