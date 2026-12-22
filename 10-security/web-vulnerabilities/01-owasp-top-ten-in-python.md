@@ -90,7 +90,7 @@ def is_safe_url(url: str) -> bool:
         return False
     for addr in addresses:
         ip = ipaddress.ip_address(addr)
-        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+        if not ip.is_global or ip.is_multicast or ip.is_reserved:     # only ordinary public addresses
             return False
     return True
 
@@ -150,7 +150,7 @@ except PermissionError as e:
 
 ## 6. Zip-slip: the same bug inside archives
 
-A malicious zip can contain an entry named `../../evil.txt`; naive extraction writes outside the target folder.
+A malicious zip can contain an entry named `../../evil.txt`; code that joins that name to the target folder and writes the file escapes it. (Python's own `zipfile.extractall` strips the `..` parts, but hand-written extraction loops and some other tools do not, and rejecting such an archive is clearer than silently renaming its entries.)
 
 ```python
 import io, zipfile, tempfile
@@ -320,7 +320,7 @@ print(f"(a+)+$ took about {slow*1000:.0f} ms for just 23 characters; each extra 
    print(is_safe_url("http://[::1]/"), is_safe_url("http://0.0.0.0/"))
    # False False
    ```
-   `0.0.0.0` is "this host" on many systems, so a request to it can reach local services; it is flagged as reserved and must be blocked too.
+   `0.0.0.0` is "this host" on many systems, so a request to it can reach local services; Python reports it as not globally reachable, so it is blocked too.
 4. ```python
    def strict_payload(payload: dict) -> dict:
        extra = set(payload) - {"title", "body"}

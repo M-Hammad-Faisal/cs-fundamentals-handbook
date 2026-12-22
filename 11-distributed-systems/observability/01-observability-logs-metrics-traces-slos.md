@@ -276,7 +276,7 @@ Requiring both windows avoids paging on a blip that already ended or a trickle t
    ```
    2,500 failed requests, or about 21.6 minutes of full outage in a 30-day month.
 5. Logging a sensitive or high-cardinality value everywhere is a privacy and cost risk; redacting at the logging call keeps useful fields while preventing leaks. (Apply the rule at the source rather than trusting a downstream filter.)
-6. A percentile depends on the whole distribution and on how many requests each server handled; the 99th percentile of the combined data can be higher or lower than any weighted mix of the individual p99s. Merge the histograms (bucket counts) and compute the percentile from the merged histogram.
+6. A percentile depends on the whole distribution and on how many requests each server handled; the 99th percentile of the combined data can be very different from the average of the individual p99s, even one weighted by request count. Merge the histograms (bucket counts) and compute the percentile from the merged histogram.
 
 </details>
 

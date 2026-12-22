@@ -126,7 +126,7 @@ class Node:
                 if len(self.log) < idx:
                     self.log.append(entry)
             if m["leader_commit"] > self.commit:
-                self.commit = min(m["leader_commit"], pi + len(m["entries"]))
+                self.commit = max(self.commit, min(m["leader_commit"], pi + len(m["entries"])))
             self.cluster.send(self.id, src, {"type": "AppendReply", "term": self.term, "success": True,
                                              "match": pi + len(m["entries"])})
         elif kind == "AppendReply":

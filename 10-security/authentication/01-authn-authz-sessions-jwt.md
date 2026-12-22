@@ -330,12 +330,15 @@ print(t.allowed("ada", 105.0), t.allowed("ada", 170.0))
 <details>
 <summary>Solutions</summary>
 
-1. ```python
-   def needs_rehash(stored: str, current_n: int = 2**14) -> bool:
-       # In real systems you store n, r and p in the string; here the cost is fixed, so the idea is shown with a version tag.
-       return not stored.startswith("scrypt$")
-   print(needs_rehash(stored), needs_rehash("md5$abc"))
-   # False True
+1. The string from `hash_password` records only the algorithm name, so first add the cost parameters to it (`scrypt$n$r$p$salt$digest`), then compare them with today's values.
+   ```python
+   def needs_rehash(stored: str, n: int = 2**14, r: int = 8, p: int = 1) -> bool:
+       parts = stored.split("$")
+       if parts[0] != "scrypt" or len(parts) != 6:
+           return True                                    # other algorithm, or an old format without parameters
+       return int(parts[1]) < n or int(parts[2]) < r or int(parts[3]) < p
+   print(needs_rehash("scrypt$16384$8$1$aa$bb"), needs_rehash("scrypt$4096$8$1$aa$bb"), needs_rehash("md5$abc"))
+   # False True True
    ```
    Storing the algorithm and its parameters lets you raise the cost over time and re-hash a user's password at their next successful login.
 2. ```python

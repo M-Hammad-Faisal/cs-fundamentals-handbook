@@ -169,6 +169,7 @@ A **lock file** fixes exact versions; adding **hashes** makes pip refuse any fil
 requests==2.32.3 \
     --hash=sha256:55365417734eb18255590a9ff9eb97e9e1da868d4ccd6402399eaf68af20a760
 # install with:  pip install --require-hashes -r requirements.txt
+# (excerpt: in hash mode every dependency, including transitive ones, needs a pin and a hash)
 ```
 
 The check pip performs is a SHA-256 of the downloaded file, which you can reproduce:
