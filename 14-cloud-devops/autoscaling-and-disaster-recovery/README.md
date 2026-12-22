@@ -152,4 +152,19 @@ Related: [monitoring and alerting](../monitoring-and-alerting/README.md), [repli
 | Four multi-region strategies? | Backup and restore, pilot light, warm standby, active-active. |
 | What makes chaos testing safe? | Steady state, hypothesis, small blast radius and an abort condition. |
 
+## Sources
+
+- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/): formula, tolerance, stabilisation
+- [EC2 Auto Scaling: predictive scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html): forecasting from history
+- [M/M/1 queue](https://en.wikipedia.org/wiki/M/M/1_queue): response time near full utilisation
+- [NIST glossary: recovery point objective](https://csrc.nist.gov/glossary/term/recovery_point_objective): RPO
+- [NIST glossary: recovery time objective](https://csrc.nist.gov/glossary/term/recovery_time_objective): RTO
+- [AWS: disaster recovery options](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html): the four strategies
+- [PostgreSQL: continuous archiving and PITR](https://www.postgresql.org/docs/current/continuous-archiving.html): write-ahead log recovery
+- [MariaDB: binary log](https://mariadb.com/docs/server/server-management/server-monitoring-logs/binary-log): binary log recovery
+- [PostgreSQL: standby servers](https://www.postgresql.org/docs/current/warm-standby.html): synchronous replication
+- [Backblaze: the 3-2-1 backup strategy](https://www.backblaze.com/blog/the-3-2-1-backup-strategy/): the 3-2-1 rule of thumb
+- [Amazon S3: Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html): locked storage
+- [Principles of Chaos Engineering](https://principlesofchaos.org/): steady state, hypothesis, blast radius
+
 Back to the [part overview](../README.md).

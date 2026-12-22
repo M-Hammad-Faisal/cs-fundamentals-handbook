@@ -12,7 +12,7 @@ We cannot measure nanoseconds reliably in a textbook, so we do what a careful an
 
 ## 2. Early exit: an equality check that talks
 
-Python's `==` on bytes (and the equality loops in most languages) stops at the first difference. Here is a version that also reports how many byte comparisons it made. The count stands in for time.
+An ordinary equality check such as `==` may stop at the first difference, as a hand-written loop with an early `return` does. Here is a version that also reports how many byte comparisons it made. The count stands in for time.
 
 ```python
 import hmac
@@ -347,6 +347,8 @@ Both return the right value (38 for index 5, 123 for index 200). The direct look
 - Returning different error messages or HTTP status codes for "wrong user" and "wrong password" (a logical, not timing, leak, but the same idea).
 
 ## 10. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A webhook signature check.** A service receives webhooks signed with a shared key and verifies the signature with `==` on the hex strings. A malicious sender who can post to the endpoint many thousands of times, from a machine on the same network, may be able to measure small response-time differences and recover the correct signature byte by byte for a payload of their choosing. The fix is one line (`hmac.compare_digest` on the byte or hex strings), plus rejecting requests with old timestamps so signatures cannot be forged at leisure.
 

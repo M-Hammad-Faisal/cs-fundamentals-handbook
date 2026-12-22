@@ -118,7 +118,7 @@ Widely quoted rules of thumb, popularised by Jakob Nielsen from older research:
 | up to about 0.1 s | instant | just the result |
 | up to about 1 s | flow is kept, delay noticed | usually nothing extra, or a small change |
 | up to about 10 s | attention wanders | a progress indicator |
-| longer | people leave | progress, an estimate, a way to cancel |
+| longer | people turn to other tasks | progress, an estimate, a way to cancel |
 
 ```python
 def feedback_for(seconds):
@@ -229,7 +229,7 @@ for n in (4, 16, 64):
 - Signalling errors with colour alone.
 - Assuming users think about the system the way its builders do.
 
-## 11. Two real-world examples
+## 11. Two real-world examples (illustrative)
 
 - **Payment button (illustrative).** A shop's button gives no response for several seconds, and some people press it again. Disabling it at once, showing "Processing", and making the server ignore duplicate requests fixes both the confusion and the double charge.
 - **Phone contact list (illustrative).** Delete sits next to Call with the same size. Moving delete into a separate screen and keeping Call large and near the thumb reduces slips.

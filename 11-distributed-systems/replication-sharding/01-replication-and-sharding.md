@@ -177,7 +177,7 @@ print(f"adding a server moves {moved:.0%} of keys with consistent hashing, {mod_
 # adding a server moves 19% of keys with consistent hashing, 80% with hash % N
 ```
 
-One virtual node per server gives a wildly uneven split (one server holds 55 percent of the keys, another 1 percent); 100 virtual nodes balance it to within about 2 percent. And adding the fifth server moves about `1/5 = 20%` of the keys, the theoretical minimum, instead of 80 percent. Dynamo, Cassandra, memcached clients and many load balancers use this idea. (Alternatives: a **directory** service that maps key ranges to shards, as in HBase and many managed databases, or a fixed large number of **logical partitions** that are reassigned among servers, as in Kafka and Elasticsearch.)
+One virtual node per server gives a wildly uneven split (one server holds 55 percent of the keys, another 1 percent); 100 virtual nodes balance it to within about 2 percent. And adding the fifth server moves about `1/5 = 20%` of the keys, the theoretical minimum, instead of 80 percent. Dynamo and Cassandra use this idea, and so do load balancers such as Envoy (ring hash). (Alternatives: a **directory** service that maps key ranges to shards, or a fixed large number of **logical partitions** that are reassigned among servers, as in Kafka and Elasticsearch.)
 
 ## 6. Operating a sharded system
 
@@ -199,9 +199,9 @@ One virtual node per server gives a wildly uneven split (one server holds 55 per
 
 ## 8. Two real-world examples
 
-**Example 1: The social network's read replicas.** A site had one primary database and ten read replicas. Profile edits appeared to "revert" for users because the next request went to a lagging replica. The team added "read your writes": after a user writes, their reads go to the primary for 10 seconds (or until their replica's log position passes the write's position).
+**Example 1: The social network's read replicas** (an illustrative scenario). A site had one primary database and ten read replicas. Profile edits appeared to "revert" for users because the next request went to a lagging replica. The team added "read your writes": after a user writes, their reads go to the primary for 10 seconds (or until their replica's log position passes the write's position).
 
-**Example 2: The cache that melted.** A cache tier used `key % N`. When one cache node was added, 80 percent of keys moved at once, the cache hit rate collapsed and the database behind it was overwhelmed. Switching to consistent hashing meant adding a node displaced only its share of keys, and the database never noticed.
+**Example 2: The cache that melted** (an illustrative scenario). A cache tier used `key % N`. When one cache node was added, 80 percent of keys moved at once, the cache hit rate collapsed and the database behind it was overwhelmed. Switching to consistent hashing meant adding a node displaced only its share of keys, and the database never noticed.
 
 ## 9. Practice
 

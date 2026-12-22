@@ -1,10 +1,10 @@
-# Learning Levels: What To Learn As A Beginner, Second-Year Student, Engineer And Senior
+# Learning Levels: What To Learn As A Beginner, Second-Year Student, Engineer, Senior And Architect
 
 One page with every course in the handbook, placed at the level where you first need it, with a worked example for each level and the sources behind it.
 
 > **What is sourced and what is judgement.** The list of subjects comes from two published bodies of knowledge, and the idea that levels differ by scope matches a public company ladder (section 4). **Which topic sits at which level is the author's judgement**, not a standard. Titles and expectations differ between companies.
 
-## 1. The four levels at a glance
+## 1. The five levels at a glance
 
 | Level | You can... | Move on when you can, unaided |
 |-------|-----------|-------------------------------|
@@ -12,10 +12,11 @@ One page with every course in the handbook, placed at the level where you first 
 | **Second year** | Choose data structures, reason about cost, use a database | Implement a hash table or tree, state its cost, and test it |
 | **Software engineer** | Deliver a feature from design to rollout | Ship a service with tests, a database, CI and monitoring |
 | **Senior** | Own a system and its trade-offs, and help others grow | Write a design with numbers, failure modes and a rollback plan, and defend it |
+| **Architect** | Make the costly-to-change decisions across systems and teams | State the qualities that matter, record the options and why one won, and plan a migration without a big-bang rewrite |
 
 Levels build on each other. An experienced engineer can jump to any level and use the topics' `summary.md` pages to check for gaps.
 
-## 2. One problem at four levels: a link shortener
+## 2. One problem at five levels: a link shortener
 
 The task never changes: turn a long address into a short code and back. What changes is what you worry about.
 
@@ -135,9 +136,11 @@ What the numbers decide: about one write and a hundred-odd reads a second on ave
 | Engineer | Does it survive real input and retries? | [Database access](../08-modern-python/database-access/README.md) |
 | Senior | What happens at scale and when it breaks? | [System design](../09-interview-playbook/system-design-basics/README.md) |
 
+At **architect** level the same shortener raises different questions: which qualities win if availability and consistency conflict, who owns the link data, whether analytics reads it directly or from published events, and how to change the code format without breaking old links. See [software architecture](../16-software-architecture/README.md).
+
 ## 3. All courses, by level
 
-156 topics. Each appears once, at the level where you first need it. Senior work uses everything above it.
+163 topics. Each appears once, at the level where you first need it. Senior work uses everything above it.
 
 ### 1. Beginner: 13 topics
 
@@ -204,6 +207,12 @@ What the numbers decide: about one write and a hundred-odd reads a second on ave
 | 14 Cloud and DevOps | [Container Orchestration](../14-cloud-devops/container-orchestration/README.md), [Serverless](../14-cloud-devops/serverless/README.md), [Autoscaling And Disaster Recovery](../14-cloud-devops/autoscaling-and-disaster-recovery/README.md), [Cloud Cost Management](../14-cloud-devops/cloud-cost-management/README.md) |
 | 15 Graphics, parallel computing and HCI | [Shading And Colour](../15-graphics-parallel-hci/shading-and-colour/README.md), [Ray Tracing](../15-graphics-parallel-hci/ray-tracing/README.md), [Game Loops](../15-graphics-parallel-hci/game-loops/README.md), [GPU Computing](../15-graphics-parallel-hci/gpu-computing/README.md), [Parallel Algorithms](../15-graphics-parallel-hci/parallel-algorithms/README.md) |
 
+### 5. Architect: 7 topics
+
+| Part | Topics to learn at this level |
+|------|------------------------------|
+| 16 Software architecture | [Quality Attributes and Trade-offs](../16-software-architecture/quality-attributes-and-trade-offs/README.md), [Views and Decision Records](../16-software-architecture/views-and-decision-records/README.md), [Architecture Styles](../16-software-architecture/architecture-styles/README.md), [Event-Driven Architecture](../16-software-architecture/event-driven-architecture/README.md), [Data Architecture](../16-software-architecture/data-architecture/README.md), [Evolution and Migration](../16-software-architecture/evolution-and-migration/README.md), [Teams and Architecture](../16-software-architecture/teams-and-architecture/README.md) |
+
 Alongside these, at every level: [engineering practice](engineering-practice.md) and [professional practice](professional-practice.md).
 
 ## 4. What backs this
@@ -237,7 +246,7 @@ Alongside these, at every level: [engineering practice](engineering-practice.md)
 | SWEBOK area | Where | Coverage |
 |-------------|-------|----------|
 | Requirements | [Agile delivery](../04-oop/agile-delivery-and-flow/README.md) | Introductory |
-| Architecture, design | Part 04, system design | Covered |
+| Architecture, design | Parts 04 and 16, system design | Covered |
 | Construction | Parts 04 and 08 | Covered |
 | Testing | [Testing in depth](../08-modern-python/testing-in-depth/README.md) | Covered |
 | Operations | Part 14 | Covered |
@@ -254,5 +263,11 @@ Alongside these, at every level: [engineering practice](engineering-practice.md)
 ## 5. What this page does not promise
 
 Reading is not the same as doing: hiring and promotion depend on what you have built and how you work with people. The handbook has had no independent review ([roadmap](../ROADMAP.md)).
+
+## Sources
+
+- [Dropbox Engineering Career Framework](https://dropbox.github.io/dbx-career-framework/ic2_software_engineer.html): how scope differs between software levels.
+- [CS2023 knowledge areas](https://csed.acm.org/knowledge-areas/): the 17 areas in the first coverage table.
+- [SWEBOK Guide v4.0 topics](https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics): the 18 areas in the second coverage table.
 
 Back to [Career path](README.md).

@@ -317,6 +317,8 @@ The "integrity check" passes on the forged message. A hash proves nothing about 
 
 ## 10. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: A "secure" message queue that could be edited.** A team encrypts messages with a stream-style cipher so the broker operator cannot read them, and assumes that is enough. A compromised broker cannot read the payload but can flip bytes at known positions: a field such as `"priority":"low"` or an amount can be changed because the format is predictable, and the consumer decrypts it without complaint. The remedy, in the next lesson, is authenticated encryption with the queue name and message id as associated data.
 
 **Example 2: A fixed initial value for every message.** A file-upload service derives one keystream per user and encrypts every file for that user with the same (key, nonce) pair, because "the nonce is not secret anyway". Anyone holding two ciphertexts can XOR them, and the structure of file formats (headers, zero padding) hands over the keystream bytes and then every other file. The fix is a fresh nonce per file, stored beside the ciphertext.

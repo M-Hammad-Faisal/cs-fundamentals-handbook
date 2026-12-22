@@ -173,7 +173,7 @@ Hedged: always check the documentation of the version you run.
 - **Cassandra** gossips membership and node state, and repairs replica differences with Merkle-tree-based anti-entropy.
 - **Consul and Serf** build on a SWIM-style gossip library for membership and failure detection.
 - **Dynamo-style stores** use gossip for membership and Merkle trees plus versioning to repair replicas.
-- **Cluster managers and service meshes** often share health and load summaries by gossip so every node has recent hints without a central database.
+- **Cluster software** can share health and load summaries by gossip so every node has recent hints without a central database.
 - **Peer-to-peer and blockchain networks** use gossip-like flooding to relay transactions and blocks.
 
 ## 12. Common mistakes
@@ -206,5 +206,14 @@ Hedged: always check the documentation of the version you run.
 | What must a gossip merge be? | Commutative, associative and idempotent, such as take-higher-version, max or union |
 | What does last-writer-wins lose? | Concurrent writes; vector clocks can detect them so siblings or a CRDT merge can keep both |
 | Gossip or consensus? | Gossip for fuzzy, large-scale facts (membership, load); consensus for exact ones (leader, lock, ownership) |
+
+## Sources
+
+- [SWIM membership protocol (Das, Gupta, Motivala)](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf): gossip-style dissemination and incarnation numbers
+- [memberlist default configuration](https://raw.githubusercontent.com/hashicorp/memberlist/master/config.go): LAN gossip interval
+- [Serf internals: gossip protocol](https://github.com/hashicorp/serf/blob/master/docs/internals/gossip.html.markdown): Serf gossip is based on SWIM
+- [Apache Cassandra: Dynamo architecture](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html): gossip and Merkle-tree repair
+- [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf): gossip membership, Merkle trees and versioning
+- [Ethereum consensus specs: networking](https://raw.githubusercontent.com/ethereum/consensus-specs/master/specs/phase0/p2p-interface.md?plain=1): a blockchain that spreads blocks by gossip
 
 Back to the [part overview](../README.md).

@@ -153,4 +153,22 @@ To experiment, start with the first lesson, change one triangle vertex at a time
 | Clipping? | Cut geometry to the view; always at the near plane |
 | Aliasing? | Too few samples for the detail; average more samples or prefilter |
 
+## Sources
+
+- [Digital differential analyser](https://en.wikipedia.org/wiki/Digital_differential_analyzer_(graphics_algorithm)): DDA
+- [Bresenham's line algorithm](https://en.wikipedia.org/wiki/Bresenham%27s_line_algorithm): integer line drawing
+- [Direct3D rasterisation rules](https://learn.microsoft.com/en-us/windows/win32/direct3d11/d3d10-graphics-programming-guide-rasterizer-stage-rules): the top-left rule
+- [A trip through the graphics pipeline, part 6](https://fgiesen.wordpress.com/2011/07/06/a-trip-through-the-graphics-pipeline-2011-part-6/): fixed-point snapping, tiles, fill rules, guard band
+- [A trip through the graphics pipeline, part 8](https://fgiesen.wordpress.com/2011/07/10/a-trip-through-the-graphics-pipeline-2011-part-8/): shading in quads
+- [Painter's algorithm](https://en.wikipedia.org/wiki/Painter%27s_algorithm): cyclic and piercing polygons
+- [Back-face culling](https://en.wikipedia.org/wiki/Back-face_culling): when culling is safe
+- [GLSL 4.60 specification](https://registry.khronos.org/OpenGL/specs/gl/GLSLangSpec.4.60.html): perspective-correct interpolation by default
+- [Sutherland-Hodgman algorithm](https://en.wikipedia.org/wiki/Sutherland%E2%80%93Hodgman_algorithm): polygon clipping
+- [Cohen-Sutherland algorithm](https://en.wikipedia.org/wiki/Cohen%E2%80%93Sutherland_algorithm): outcodes
+- [Aliasing](https://en.wikipedia.org/wiki/Aliasing): aliasing and moire patterns
+- [LearnOpenGL: anti-aliasing](https://learnopengl.com/Advanced-OpenGL/Anti-Aliasing): supersampling and multisampling
+- [LearnOpenGL: depth testing](https://learnopengl.com/Advanced-OpenGL/Depth-testing): early depth test, depth precision, z-fighting
+- [Fast approximate anti-aliasing](https://en.wikipedia.org/wiki/Fast_approximate_anti-aliasing): FXAA and blurring
+- [Temporal anti-aliasing](https://en.wikipedia.org/wiki/Temporal_anti-aliasing): jitter and ghosting
+
 Back to the [part overview](../README.md).

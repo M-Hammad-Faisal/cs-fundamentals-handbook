@@ -194,7 +194,7 @@ Report each problem with evidence (what happened, a short quote), why it matters
 
 ## 9. What changes in real systems
 
-- Recruiting is often the slowest part. Keep a panel and a screener (a short questionnaire that selects suitable people).
+- Recruiting can be the slowest part. Keep a panel and a screener (a short questionnaire that selects suitable people).
 - Recordings hold personal data. Get consent, restrict access and delete on schedule.
 - Remote sessions bring the participant's own device and settings, including assistive technology.
 - Invite developers to watch: seeing someone struggle persuades more than a report.
@@ -209,7 +209,7 @@ Report each problem with evidence (what happened, a short quote), why it matters
 - Treating participants' design suggestions as requirements; look for the underlying problem.
 - Counting assisted completions as successes.
 
-## 11. Two real-world examples
+## 11. Two real-world examples (illustrative)
 
 **Example 1: The invisible save.** A form saved automatically. Participants kept searching for a save button and re-entering data. A visible "Saved" status next to the field addressed the first heuristic.
 

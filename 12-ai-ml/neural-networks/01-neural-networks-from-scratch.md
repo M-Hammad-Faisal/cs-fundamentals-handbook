@@ -35,7 +35,7 @@ for name, t in (("AND", [0, 0, 0, 1]), ("OR", [0, 1, 1, 1]), ("XOR", [0, 1, 1, 0
 # XOR [1, 1, 0, 0] False
 ```
 
-It learns AND and OR but never XOR ("exactly one input is on"). No single straight line separates the XOR cases `(0,1), (1,0)` from `(0,0), (1,1)`, so XOR is not **linearly separable**. This limitation (shown by Minsky and Papert in 1969) stalled the field until people stacked neurons into layers.
+It learns AND and OR but never XOR ("exactly one input is on"). No single straight line separates the XOR cases `(0,1), (1,0)` from `(0,0), (1,1)`, so XOR is not **linearly separable**. Minsky and Papert analysed limits like this in their 1969 book *Perceptrons*, which is often (though not without dispute) blamed for cooling interest in neural networks. Stacking neurons into trained layers gets past the limit.
 
 ## 3. A two-layer network, forward and backward
 
@@ -250,7 +250,7 @@ Each operation knows only its **local** derivative, and `backward` multiplies th
 - **Vanishing and exploding gradients:** in deep networks the gradient is a product of many factors; if each is below 1 it shrinks to nothing (early layers stop learning), if above 1 it explodes. ReLU, careful initialisation, normalisation layers and **residual connections** (add the input to the output of a block) are the standard fixes.
 - **Regularisation:** **weight decay** (penalise large weights), **dropout** (randomly switch off neurons during training), early stopping and data augmentation fight overfitting.
 - **Architectures:** layers can be specialised: **convolutional** networks share weights across image positions, **recurrent** networks carry state through a sequence, and **transformers** (next topic) use attention.
-- **Hardware:** matrix multiplication dominates the cost, which is why GPUs and TPUs (built for it) made deep learning practical.
+- **Hardware:** matrix multiplication dominates the cost, which is why GPUs and TPUs, which do it quickly in parallel, matter so much to deep learning.
 
 ## 8. Common mistakes
 
@@ -265,9 +265,9 @@ Each operation knows only its **local** derivative, and `backward` multiplies th
 
 ## 9. Two real-world examples
 
-**Example 1: Reading handwritten digits.** Postal services have sorted mail with neural networks since the 1990s. A convolutional network takes the pixel grid of a digit and passes it through layers that detect edges, then strokes, then whole shapes, ending in a softmax over the ten digits. The same training loop as this lesson, with convolution layers and millions of examples, reaches accuracy comparable to a careful human on clean digits.
+**Example 1: Reading handwritten digits.** In 1989 researchers trained a network to read handwritten ZIP code digits from US mail, and by 1998 a system built on convolutional networks was reading amounts on several million US cheques a day. A convolutional network takes the pixel grid of a digit and passes it through layers that, roughly speaking, respond first to edges and later to larger shapes, ending in ten outputs, one per digit. It learns with the same kind of training loop as this lesson. By 2015 researchers were describing such networks as comparable with people at recognising handwritten digits.
 
-**Example 2: Learning the next song.** A streaming service trains a network to predict which track a listener will play next from their recent history. Each song becomes a learned vector (an **embedding**); the network's hidden layers combine the vectors of recent songs into a prediction. The engineering effort is mostly in data pipelines, evaluation on future (not shuffled) data and monitoring for drift, not in the network itself.
+**Example 2: Learning the next song (a made-up design).** Suppose a streaming service trains a network to predict which track a listener will play next from their recent history. Each song becomes a learned vector (an **embedding**); the network's hidden layers combine the vectors of recent songs into a prediction. The engineering effort is mostly in data pipelines, evaluation on future (not shuffled) data and monitoring for drift, not in the network itself.
 
 ## 10. Practice
 

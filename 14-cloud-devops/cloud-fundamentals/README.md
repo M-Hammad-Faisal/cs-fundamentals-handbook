@@ -168,4 +168,27 @@ A web shop: containers in several zones behind a load balancer, images in object
 | What is least privilege? | Grant only what the task needs and review it. |
 | Is replication a backup? | No: it copies deletions and corruption too. |
 
+## Sources
+
+- [NIST SP 800-145, The NIST Definition of Cloud Computing](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf): IaaS, PaaS and SaaS (FaaS and CaaS are industry terms outside that definition)
+- [AWS shared responsibility model](https://aws.amazon.com/compliance/shared-responsibility-model/): security of the cloud versus in the cloud
+- [AWS: Availability Zones](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html): zones as data centre groups with independent power and networking
+- [AWS: Regions and Availability Zones](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-availability-zones.html): several zones per region
+- [AWS: control planes and data planes](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html): the two planes
+- [AWS: Spot interruption notices](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html): interruptible capacity reclaimed at short notice
+- [Amazon S3: organising objects with prefixes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-folders.html): flat key space and prefixes
+- [Amazon S3: delete markers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeleteMarker.html): versioning makes deletions reversible
+- [AWS IAM: policy evaluation logic](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html): explicit deny, allow, default deny
+- [Azure: deny assignments](https://learn.microsoft.com/en-us/azure/role-based-access-control/deny-assignments): deny overrides grants in Azure
+- [Google Cloud: deny policies](https://docs.cloud.google.com/iam/docs/deny-overview): deny is checked before allow in Google Cloud
+- [AWS IAM: permissions boundaries](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html): boundaries limit but do not grant
+- [AWS IAM: cross-account resource access](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html): access between accounts
+- [AWS IAM: condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html): missing condition keys
+- [AWS IAM: roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html): assumed roles, temporary credentials, trust policy
+- [AWS IAM: security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html): least privilege, temporary credentials, MFA
+- [AWS IAM: root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html): keeping the root user out of everyday work
+- [AWS IAM: policy simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html): testing policies
+- [AWS CloudTrail: data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html): data events are not logged by default
+- [Python: fnmatch](https://docs.python.org/3/library/fnmatch.html): the wildcard behaviour used by the toy evaluator
+
 Back to the [part overview](../README.md).

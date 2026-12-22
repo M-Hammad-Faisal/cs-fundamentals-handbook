@@ -371,7 +371,7 @@ Rewriting everything in a safe language is rarely practical, so roadmaps are gra
 - **Unsafe code is concentrated and reviewed.** Projects that use `unsafe` track and review it separately, and prefer well-tested libraries over hand-written unsafe code.
 - **Sanitisers run in CI and in fuzzing.** The standard recipe is: build with ASan and UBSan, fuzz, keep every crashing input as a regression test.
 - **Mixed systems are the norm.** A Python service calling C libraries, or a Rust service with C dependencies, has a safe core and an unsafe perimeter. Defence in depth (sandboxing, least privilege, mitigations) still applies to the perimeter.
-- **Safe languages move bugs, they do not remove them all.** Teams that migrate typically see fewer memory-safety bugs and more logic, authorisation and dependency bugs as the remaining class, so keep the other controls: input validation, review and [supply-chain hygiene](../secrets-and-supply-chain/01-secrets-dependencies-and-hardening.md).
+- **Safe languages move bugs, they do not remove them all.** Google reported that the memory-safety share of Android vulnerabilities fell from 76% in 2019 to 24% in 2024 as new development moved to memory-safe languages. The other classes (logic, authorisation and dependency bugs) remain, so keep the other controls: input validation, review and [supply-chain hygiene](../secrets-and-supply-chain/01-secrets-dependencies-and-hardening.md).
 
 ## 9. Common mistakes
 
@@ -385,6 +385,8 @@ Rewriting everything in a safe language is rarely practical, so roadmaps are gra
 - Assuming hardware features exist or are enabled on your platform without checking.
 
 ## 10. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A parser rewritten behind an interface.** A product uses a C library to read a complex document format. Fuzzing with sanitisers keeps finding new memory bugs, each fixed and each followed by another. The team puts a narrow interface around the parser (bytes in, a simple data structure out), runs it in a low-privilege child process, and writes a new parser in a memory-safe language behind the same interface. For a period both run and their outputs are compared; the old one is removed once the results match. The migration is incremental, the interface is the safety net, and the sandboxed process limits damage if an old bug is exploited in the meantime.
 

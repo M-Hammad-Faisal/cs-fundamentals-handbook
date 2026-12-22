@@ -151,7 +151,7 @@ Each step catches what the previous one missed, and none is sufficient alone.
 ## 9. Where it appears in real systems
 
 - **Open-source security programmes** run fuzzers continuously against widely used libraries and report new findings automatically.
-- **Browsers, kernels and databases** run large fuzzing farms, usually with sanitisers.
+- **Widely used open source projects** are fuzzed continuously, for example through Google's OSS-Fuzz, with sanitisers.
 - **Language tooling**: Go has fuzzing support in its standard tooling, Rust has `cargo-fuzz`, Python has Hypothesis and Atheris (check current documentation for details).
 - **Safe-language migration**: platform vendors and cloud providers write new components in Rust, Go or similar, and wrap older C and C++ code behind narrow interfaces.
 - **CI pipelines**: a short fuzz run on every change, a long run nightly, and sanitiser-built test suites.
@@ -186,5 +186,19 @@ Each step catches what the previous one missed, and none is sufficient alone.
 | What stays unsafe in Rust and Python? | `unsafe` blocks, FFI, `ctypes`, C extensions, plus logic and injection bugs. |
 | Why use sanitisers only in testing? | They cost time and memory; they are meant to make bugs loud during tests and fuzzing. |
 | How do teams migrate away from unsafe code? | New code in safe languages, wrap and replace the riskiest components, keep old code hardened, audit the unsafe edges. |
+
+## Sources
+
+- [Go fuzzing](https://go.dev/doc/security/fuzz/): fuzzing in the standard toolchain
+- [libFuzzer](https://llvm.org/docs/LibFuzzer.html): coverage guidance, sanitisers, dictionaries
+- [Atheris](https://github.com/google/atheris): coverage-guided fuzzing for Python
+- [OSS-Fuzz](https://google.github.io/oss-fuzz/): continuous fuzzing of open source projects
+- [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html): bug classes detected and slowdown
+- [The Rust Book: references and borrowing](https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html): borrowing rules
+- [The Rustonomicon: races](https://doc.rust-lang.org/nomicon/races.html): data races prevented, deadlocks and race conditions not
+- [CISA: The Case for Memory Safe Roadmaps](https://www.cisa.gov/resources-tools/resources/case-memory-safe-roadmaps): agency guidance
+- [Android memory safety, 2024](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html?m=1): the 76% and 24% figures
+- [CHERI (Cambridge)](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/): capability hardware and its research status
+- [Linux: Arm Memory Tagging Extension](https://docs.kernel.org/arch/arm64/memory-tagging-extension.html): memory tagging
 
 Back to the [part overview](../README.md).

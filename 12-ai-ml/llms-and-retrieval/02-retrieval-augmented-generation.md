@@ -138,9 +138,9 @@ Recall@1 is 0.57 and recall@3 is 0.71: five of seven questions find their docume
 
 ## 6. Fixing vocabulary mismatch: dense embeddings and hybrid search
 
-TF-IDF only matches **words**. A **dense embedding model** (a neural network trained on huge amounts of text, as in the [previous lesson](01-how-large-language-models-work.md)) maps text to vectors where **meaning** decides closeness: "reimbursement" lands near "refund", and "parcel" near "shipping", even with no words in common. The search code does not change at all; only `vectorize` is replaced by a call to the model, and the index vectors have, say, 768 or 1,536 numbers each.
+TF-IDF only matches **words**. A **dense embedding model** (a neural network trained on huge amounts of text, as in the [previous lesson](01-how-large-language-models-work.md)) maps text to vectors where **meaning** decides closeness: "reimbursement" lands near "refund", and "parcel" near "shipping", even with no words in common. The search code does not change at all; only `vectorize` is replaced by a call to the model, and the index vectors have hundreds or thousands of numbers each (1,536, for example).
 
-Neither approach wins everywhere: embeddings blur exact identifiers (product code `X-4471`, an error number, a person's name), while keyword search is exact on those. **Hybrid search** runs both and merges the two rankings (a common method is reciprocal rank fusion), then often a **reranker** (a more accurate, slower model that reads the query and each candidate together) reorders the top 20 or so.
+Neither approach wins everywhere: embeddings blur exact identifiers (product code `X-4471`, an error number, a person's name), while keyword search is exact on those. **Hybrid search** runs both and merges the two rankings (a common method is reciprocal rank fusion), then often a **reranker** (a more accurate, slower model that reads the query and each candidate together) reorders the best candidates (say the top 20).
 
 ## 7. Building the prompt
 
@@ -238,6 +238,8 @@ Searching the single nearest cluster looked at only 6.6 percent of the data and 
 - Switching embedding models without rebuilding the index: vectors from different models are not comparable.
 
 ## 11. Two real-world examples
+
+Both are made-up scenarios chosen to show the problem and the fix.
 
 **Example 1: Internal engineering search.** A company put thousands of design documents and runbooks into a vector index and built a chat assistant on top. The first version retrieved long, mixed documents and gave vague answers. Splitting by headings, adding the document title and date to each chunk, switching to hybrid search (error codes need exact matches) and measuring recall@5 on a set of real questions showed that far more of them now had a correct source in the top five. The answers got better without changing the language model.
 

@@ -305,7 +305,7 @@ The span is the longest path: load, physics, draw. Making `audio` faster would n
 - Letting a map write to shared state.
 - Reading and writing the same array in one round, so some workers see new values and some see old ones.
 
-## 11. Two real-world examples
+## 11. Two real-world examples (illustrative)
 
 - **Image editing (illustrative).** Raising brightness is a map over pixels. Finding the brightest pixel is a reduce with `max`. Building a table of running sums for a fast blur uses scans along rows, then columns.
 - **Log analysis (illustrative).** Each machine maps its log lines to `(page, 1)` pairs, then pairs with the same page are reduced by addition. Because addition is associative, partial totals can be combined early on each machine, which cuts network traffic.

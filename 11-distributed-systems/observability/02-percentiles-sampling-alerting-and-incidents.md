@@ -317,9 +317,9 @@ That one incident used almost a quarter of the month's budget. Detection and res
 
 ## 10. Two real-world examples
 
-**Example 1: The flat p99.** A latency graph sat at exactly 10 seconds for an afternoon. It looked stable; in fact 10 seconds was the highest bucket boundary and real requests were taking far longer. Adding higher buckets showed the true scale.
+**Example 1: The flat p99** (an illustrative scenario). A latency graph sat at exactly 10 seconds for an afternoon. It looked stable; in fact 10 seconds was the highest bucket boundary and real requests were taking far longer. Adding higher buckets showed the true scale.
 
-**Example 2: The missing errors.** A team sampled 1 percent of traces and could not find any example of a rare payment failure. Switching to tail sampling that always kept failed requests produced examples the same day, and the trace showed a retry against a dependency that had already timed out.
+**Example 2: The missing errors** (an illustrative scenario). A team sampled 1 percent of traces and could not find any example of a rare payment failure. Switching to tail sampling that always kept failed requests produced examples the same day, and the trace showed a retry against a dependency that had already timed out.
 
 ## 11. Practice
 

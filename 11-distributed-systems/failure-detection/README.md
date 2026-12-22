@@ -154,7 +154,7 @@ Hedged: confirm details against the documentation of the version you run.
 - **Cassandra** uses a phi-accrual-style detector on top of gossip to decide which nodes to treat as down.
 - **Akka Cluster** documents a phi accrual detector with a configurable threshold.
 - **Consul, Serf and memberlist** use a SWIM-derived protocol with indirect probes and suspicion.
-- **Kubernetes** marks nodes `NotReady` after missed status updates (a heartbeat with a grace period) and delays evicting their pods, a graduated reaction in practice.
+- **Kubernetes** sets an unreachable node's `Ready` condition to `Unknown` after missed heartbeats and then, by default, waits 5 minutes before the first eviction request, a graduated reaction in practice.
 - **Raft and other consensus systems** use randomised election timeouts as a detector for the leader.
 - **Load balancers and service meshes** combine active health checks with passive outlier detection (ejecting a backend after repeated errors), which is application-level detection.
 
@@ -190,5 +190,22 @@ Hedged: confirm details against the documentation of the version you run.
 | Why is SWIM's load constant per node? | Each node probes one random member per period, so a crashed node is first probed after about 1.6 periods at any cluster size |
 | What does "eventually perfect" (◇P) mean? | The detector may err for an unknown time, then never again; this is what real networks can support |
 | How should a system react to suspicion? | Gradually: cheap reversible steps first (stop routing), irreversible ones (re-replicate, elect) only after confirmation, with fencing |
+
+## Sources
+
+- [Impossibility of Distributed Consensus with One Faulty Process (FLP)](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf): the limit on telling slow from crashed
+- [The phi accrual failure detector (Hayashibara et al.)](https://oneofus.la/have-emacs-will-hack/files/HDY04.pdf): the phi definition
+- [Akka: phi accrual failure detector](https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html): configurable threshold
+- [Apache Cassandra: Dynamo architecture](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html): gossip with a phi accrual variant
+- [Failure detector (Wikipedia)](https://en.wikipedia.org/wiki/Failure_detector): the Chandra and Toueg properties and classes
+- [SWIM membership protocol (Das, Gupta, Motivala)](https://www.cs.cornell.edu/projects/Quicksilver/public_pdfs/SWIM.pdf): indirect probes, suspicion and dissemination
+- [Lifeguard: SWIM-ing with Situational Awareness](https://arxiv.org/pdf/1707.00788): nodes that account for their own slowness
+- [HashiCorp memberlist README](https://github.com/hashicorp/memberlist): memberlist is SWIM-based
+- [memberlist default configuration](https://raw.githubusercontent.com/hashicorp/memberlist/master/config.go): default number of indirect checks
+- [Serf internals: gossip protocol](https://github.com/hashicorp/serf/blob/master/docs/internals/gossip.html.markdown): Serf is SWIM-based
+- [Consul gossip](https://developer.hashicorp.com/consul/docs/concept/gossip): Consul uses Serf
+- [Kubernetes: nodes](https://kubernetes.io/docs/concepts/architecture/nodes/): node heartbeats, Unknown status and eviction delay
+- [In Search of an Understandable Consensus Algorithm (Raft, extended)](https://raft.github.io/raft.pdf): randomised election timeouts
+- [Envoy: outlier detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier): passive outlier detection
 
 Back to the [part overview](../README.md).

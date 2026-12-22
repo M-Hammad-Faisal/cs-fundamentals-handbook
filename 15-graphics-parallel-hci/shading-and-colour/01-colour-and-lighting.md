@@ -285,7 +285,7 @@ vec3 colour = albedo * (ambient + diffuse) + specularColour * spec;
 - Using the direction *from* the light where the formula wants the direction *to* the light.
 - Treating albedo as light: an albedo above 1 reflects more than arrives.
 
-## 10. Two real-world examples
+## 10. Two real-world examples (illustrative)
 
 **Example 1: A product viewer in an online shop.** A customer rotates a 3D model of a mug. The glaze gets a sharp highlight (high shininess), the unglazed base gets almost none. If the textures are read as linear when they are really sRGB, the colours no longer match the product photograph.
 

@@ -128,7 +128,7 @@ print("5 consumers on 4 partitions:", assign(4, ["c1", "c2", "c3", "c4", "c5"]))
 
 Every event for `ada` (events 0, 3, 6) lands in partition 1, in order: that is the per-key ordering guarantee. Adding consumers speeds up processing only until there is **one consumer per partition**; the fifth consumer sits idle, so choose a partition count with future growth in mind. When a consumer joins or leaves, the group **rebalances**.
 
-**Queue versus log versus pub/sub:** a work queue (RabbitMQ, SQS) distributes tasks and deletes them when done (good for job processing); a log (Kafka, Redpanda, Pulsar) retains ordered history and lets many independent consumer groups replay it (good for event streams and data pipelines).
+**Queue versus log versus pub/sub:** a work queue (RabbitMQ, SQS) distributes tasks and deletes them when done (good for job processing); a log (Kafka is the best-known example) retains ordered history and lets many independent consumer groups replay it (good for event streams and data pipelines).
 
 ## 5. Storing data: the LSM tree
 
@@ -215,7 +215,7 @@ print("after compaction: tables =", len(db.sstables), "keys =", db.sstables[0].k
 | Writes | very fast (sequential) | slower (random page updates, in-place) |
 | Reads | may check several files (use Bloom filters) | one root-to-leaf path |
 | Space | extra until compaction | in-place, some fragmentation |
-| Used by | Cassandra, RocksDB, LevelDB, HBase, ScyllaDB | PostgreSQL, MySQL (InnoDB), SQLite |
+| Used by | Cassandra, RocksDB, LevelDB | PostgreSQL, MySQL (InnoDB), SQLite |
 
 ## 6. Bloom filters: skip files that cannot contain the key
 
@@ -302,9 +302,9 @@ The plain LSM searched all 100 SSTables for every missing key (100,000 searches)
 
 ## 8. Two real-world examples
 
-**Example 1: Rebuilding a search index.** A shop kept every product change as an event in a log. When the search schema changed, the team simply started a **new consumer group** reading from offset 0 and rebuilt the index while the old one kept serving; no migration script, no downtime.
+**Example 1: Rebuilding a search index** (an illustrative scenario). A shop kept every product change as an event in a log. When the search schema changed, the team simply started a **new consumer group** reading from offset 0 and rebuilt the index while the old one kept serving; no migration script, no downtime.
 
-**Example 2: The write-heavy sensor fleet.** A telemetry service ingesting hundreds of thousands of readings per second struggled on a B-tree database because of random page writes. Moving to an LSM-based store absorbed the writes sequentially; a Bloom filter per file kept point lookups fast, and time-window compaction dropped old data cheaply.
+**Example 2: The write-heavy sensor fleet** (an illustrative scenario). A telemetry service ingesting hundreds of thousands of readings per second struggled on a B-tree database because of random page writes. Moving to an LSM-based store absorbed the writes sequentially; a Bloom filter per file kept point lookups fast, and time-window compaction dropped old data cheaply.
 
 ## 9. Practice
 

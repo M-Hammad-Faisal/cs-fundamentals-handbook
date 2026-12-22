@@ -161,7 +161,7 @@ Planning changes nothing. It is a preview that a person, or a pipeline, can read
 Apply walks the plan in order. Two rules keep it safe:
 
 - **Save state after every call**, not once at the end. If step 3 fails, steps 1 and 2 are remembered.
-- **Create the new object before deleting the old one** when replacing. The old ids are parked in a `trash` list and removed last, dependants first.
+- **Create the new object before deleting the old one** when replacing. The old ids are parked in a `trash` list and removed last, dependants first. This is a choice made by the toy planner: Terraform, which also prints `-/+`, destroys first by default and creates first only with `create_before_destroy`.
 
 ```python
 def apply(cloud, stack, state, trash, fail_on=None):

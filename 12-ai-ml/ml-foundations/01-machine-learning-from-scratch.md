@@ -80,7 +80,7 @@ print(round(w / size.std(), 2), round(b - w * size.mean() / size.std(), 1))   # 
 # 1.49 22.1
 ```
 
-Gradient descent found the same line as the exact method, and recovered the hidden rule: about **1.49 thousand per square metre** (true value 1.5) and a base price of **22.1 thousand** (true value 20). Why use gradient descent when an exact formula exists? Because only simple models have one. For neural networks with millions of parameters the loop above is the only practical method, and it is the engine of nearly all modern AI.
+Gradient descent found the same line as the exact method, and recovered the hidden rule: about **1.49 thousand per square metre** (true value 1.5) and a base price of **22.1 thousand** (true value 20). Why use gradient descent when an exact formula exists? Because only simple models have one. For neural networks with millions of parameters there is no such shortcut, and they are trained with variants of the loop above.
 
 ## 4. The learning rate
 
@@ -230,7 +230,9 @@ A real project is mostly not modelling: it is collecting and cleaning data, choo
 
 ## 11. Two real-world examples
 
-**Example 1: Spam filtering.** Early filters were hand-written rules ("contains FREE and a link") that spammers quickly learned to dodge. A learned classifier (logistic regression or naive Bayes over word counts) is retrained on newly reported spam, so it adapts. Engineers care about precision (a lost real email is worse than a missed spam) and monitor drift, because spammers change tactics.
+These are simplified illustrations, not reports of particular companies.
+
+**Example 1: Spam filtering.** Hand-written rules ("contains FREE and a link") are easy for spammers to dodge. A learned classifier (logistic regression or naive Bayes over word counts) is retrained on newly reported spam, so it adapts. Engineers care about precision (a lost real email is worse than a missed spam) and monitor drift, because spammers change tactics.
 
 **Example 2: Predicting delivery times.** A food-delivery app regresses the time from features such as distance, restaurant preparation history, time of day and weather. The loss used for training (squared error) is not what customers feel: a late delivery hurts more than an early one. Teams therefore choose an asymmetric metric and compare against a simple baseline (distance divided by an average speed) to prove the model is worth its complexity.
 

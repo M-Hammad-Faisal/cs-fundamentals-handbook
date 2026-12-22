@@ -49,7 +49,7 @@ for i in range(len(fleet)):
 # step 4: v2 v2 v2 v2
 ```
 
-Steps 1 to 3 have **both** versions serving. That is the normal state during a rollout, not an edge case. Real tools add one extra copy first (a **surge**), so capacity never drops.
+Steps 1 to 3 have **both** versions serving. That is the normal state during a rollout, not an edge case. Many tools can add extra copies first (a **surge**) so that capacity holds. How far it may dip is a setting: a Kubernetes Deployment by default allows both 25% surge and 25% unavailable.
 
 ### 2.2 Which one should I choose?
 
@@ -171,5 +171,18 @@ Web services behind load balancers, [orchestrators](../../06-operating-systems/c
 | How do you rename a column safely? | expand, write both, backfill, switch reads, contract |
 | When can you not simply roll back? | the data changed in a way old code cannot handle |
 | What is blast radius? | how many users or requests a mistake can reach |
+
+## Sources
+
+- [Martin Fowler: BlueGreenDeployment](https://martinfowler.com/bliki/BlueGreenDeployment.html): blue-green
+- [Martin Fowler: CanaryRelease](https://martinfowler.com/bliki/CanaryRelease.html): canary releases and the origin of the name
+- [Google SRE Workbook: canarying releases](https://sre.google/workbook/canarying-releases/): comparing a canary with a control
+- [Kubernetes: Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/): surge and unavailability defaults
+- [NIST handbook: comparing two proportions](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm): the z-test
+- [Evan Miller: How not to run an A/B test](https://www.evanmiller.org/how-not-to-run-an-ab-test.html): the risk of repeated checking
+- [Feature Toggles](https://martinfowler.com/articles/feature-toggles.html): kinds of flag and their carrying cost
+- [Martin Fowler: ParallelChange](https://martinfowler.com/bliki/ParallelChange.html): expand and contract
+- [Martin Fowler: DarkLaunching](https://martinfowler.com/bliki/DarkLaunching.html): dark launches
+- [PostgreSQL: ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html): locks taken by schema changes
 
 Back to the [part overview](../README.md).

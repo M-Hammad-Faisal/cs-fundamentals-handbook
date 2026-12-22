@@ -155,7 +155,7 @@ One caveat about the crashed-nodes experiment: it measures how fast *live* nodes
 
 ### What a round is in seconds
 
-A **round** is a timer: each node wakes up every `T` seconds (often between 200 ms and 1 s in practice; the value is a tuning choice) and gossips once. So the time for news to reach a cluster is about `rounds * T`. At `T = 1 s`, a 10,000-node cluster learns a rumour in about 12 s by the table above (11.8 rounds); at `T = 200 ms` it takes about 2.4 s. Per-node traffic stays constant: one exchange per round, whatever the cluster size.
+A **round** is a timer: each node wakes up every `T` seconds (a tuning choice: for example, memberlist's LAN default is 200 ms and Cassandra gossips every second) and gossips once. So the time for news to reach a cluster is about `rounds * T`. At `T = 1 s`, a 10,000-node cluster learns a rumour in about 12 s by the table above (11.8 rounds); at `T = 200 ms` it takes about 2.4 s. Per-node traffic stays constant: one exchange per round, whatever the cluster size.
 
 ## 4. When to stop talking: rumour mongering and the SIR rule
 
@@ -298,9 +298,9 @@ Twenty times the information cost 0.7 extra rounds, because the rumours travel t
 
 ## 9. Two real-world examples
 
-**Example 1: Spreading "node X joined" through a large cluster.** A cluster of a few thousand nodes needs every node to learn about a new member. A coordinator that notifies everyone would be a bottleneck and a single point of failure. With gossip each node mentions the news to a random peer every second. Within roughly a dozen rounds, as the table suggests for 10,000 nodes, almost every node has heard, and the per-node cost stayed at one small message per second throughout. If a handful of nodes were briefly unreachable, they catch up later through the slower repair exchange.
+**Example 1: Spreading "node X joined" through a large cluster** (an illustrative scenario). A cluster of a few thousand nodes needs every node to learn about a new member. A coordinator that notifies everyone would be a bottleneck and a single point of failure. With gossip each node mentions the news to a random peer every second. Within roughly a dozen rounds, as the table suggests for 10,000 nodes, almost every node has heard, and the per-node cost stayed at one small message per second throughout. If a handful of nodes were briefly unreachable, they catch up later through the slower repair exchange.
 
-**Example 2: Sharing load statistics.** A fleet of cache servers gossips "my current load" so each server can pick lightly loaded peers for forwarding. Exact numbers are not needed, and being a few seconds out of date is harmless, so a cheap push-pull exchange with a small payload fits well. Nobody would use the same mechanism to decide which server owns a payment account: a stale view there is harmful.
+**Example 2: Sharing load statistics** (an illustrative scenario). A fleet of cache servers gossips "my current load" so each server can pick lightly loaded peers for forwarding. Exact numbers are not needed, and being a few seconds out of date is harmless, so a cheap push-pull exchange with a small payload fits well. Nobody would use the same mechanism to decide which server owns a payment account: a stale view there is harmful.
 
 (Both are illustrative composites, not accounts of one specific company.)
 

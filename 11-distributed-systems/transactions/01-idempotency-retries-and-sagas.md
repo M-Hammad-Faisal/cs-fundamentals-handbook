@@ -300,7 +300,7 @@ print(two_phase_commit({"orders": True, "payments": True}, coordinator_crashes_a
 # ('BLOCKED: coordinator died before deciding', {'orders': 'holding locks, in doubt', 'payments': 'holding locks, in doubt'})
 ```
 
-2PC is used inside some databases (and across XA resources) but across microservices it hurts availability and throughput. Alternatives: sagas (eventual consistency), or **consensus-backed** commit protocols (Spanner, CockroachDB run 2PC over Raft groups so the coordinator cannot be lost).
+2PC is used inside some databases (and across XA resources) but across microservices it hurts availability and throughput. Alternatives: sagas (eventual consistency), or **consensus-backed** commit protocols (Spanner runs 2PC over Paxos groups, and CockroachDB commits atomically across Raft groups, so a failed machine does not strand the transaction).
 
 ## 8. Common mistakes
 
@@ -315,9 +315,9 @@ print(two_phase_commit({"orders": True, "payments": True}, coordinator_crashes_a
 
 ## 9. Two real-world examples
 
-**Example 1: The double shipment.** A warehouse system consumed "order paid" messages from a queue. A broker failover redelivered the last 200 messages and 200 parcels were shipped twice. Adding a `processed_events` table with a unique constraint on the event id turned redelivery into a harmless no-op.
+**Example 1: The double shipment** (an illustrative scenario). A warehouse system consumed "order paid" messages from a queue. A broker failover redelivered the last 200 messages and 200 parcels were shipped twice. Adding a `processed_events` table with a unique constraint on the event id turned redelivery into a harmless no-op.
 
-**Example 2: The outage amplifier.** A search service slowed down; every client timed out after 1 s and retried 3 times immediately, tripling the load on the struggling service, which then failed completely. After adding exponential backoff with jitter, a retry budget (at most 10 percent extra traffic) and circuit breakers, later slowdowns healed on their own.
+**Example 2: The outage amplifier** (an illustrative scenario). A search service slowed down; every client timed out after 1 s and retried 3 times immediately, tripling the load on the struggling service, which then failed completely. After adding exponential backoff with jitter, a retry budget (at most 10 percent extra traffic) and circuit breakers, later slowdowns healed on their own.
 
 ## 10. Practice
 

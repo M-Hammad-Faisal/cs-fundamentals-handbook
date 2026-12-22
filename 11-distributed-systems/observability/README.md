@@ -155,4 +155,16 @@ The same thinking applies inside one program: [exceptions, logging and testing](
 | Why use two windows in a burn-rate alert? | The long window shows the problem is significant; the short one shows it is still happening. |
 | What is the first aim in an incident? | Reduce the harm to users (roll back, disable, shed load), then find the cause. |
 
+## Sources
+
+- [Google SRE book: monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/): the four golden signals
+- [Google SRE book: service level objectives](https://sre.google/sre-book/service-level-objectives/): SLI, SLO and SLA
+- [Google SRE Workbook: alerting on SLOs](https://sre.google/workbook/alerting-on-slos/): burn rates and alert windows
+- [W3C Trace Context](https://www.w3.org/TR/trace-context/): the `traceparent` header
+- [What is OpenTelemetry?](https://opentelemetry.io/docs/what-is-opentelemetry/): signals, OTLP and backends
+- [OpenTelemetry: sampling](https://opentelemetry.io/docs/concepts/sampling/): head and tail sampling
+- [Tail sampling processor](https://raw.githubusercontent.com/open-telemetry/opentelemetry-collector-contrib/main/processor/tailsamplingprocessor/README.md?plain=1): all spans of a trace must reach one collector
+- [Prometheus: histograms](https://prometheus.io/docs/practices/histograms/): cumulative buckets and interpolation
+- [Prometheus: query functions](https://prometheus.io/docs/prometheus/latest/querying/functions/): quantiles in the highest bucket
+
 Back to the [part overview](../README.md).

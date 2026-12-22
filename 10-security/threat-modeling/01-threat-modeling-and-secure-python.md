@@ -149,7 +149,7 @@ print(secrets.choice("abcdef") in "abcdef")
 
 ## 7. Python trap 4: timing leaks when comparing secrets
 
-`==` on strings stops at the first different character, so a wrong guess that matches more leading characters takes (very slightly) longer; an attacker measuring that can recover a token one character at a time. `hmac.compare_digest` takes the same time regardless.
+`==` on strings may stop at the first different character, so a wrong guess that matches more leading characters takes (very slightly) longer; an attacker measuring that can recover a token one character at a time. `hmac.compare_digest` takes the same time regardless.
 
 ```python
 import hmac, hashlib
@@ -196,6 +196,8 @@ print([valid_username(s) for s in ["ada_99", "Ada", "x", "a;drop table", "ok_nam
 - Skipping the model: jumping to tools (scanners) before knowing what you protect.
 
 ## 10. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: Unpickling a cookie.** A web app stored a session object in a cookie using `pickle` and loaded it back on each request. An attacker crafted a cookie whose `__reduce__` ran a reverse shell. The fix was to store only a random session id in the cookie and keep the data on the server (or a signed JSON token).
 

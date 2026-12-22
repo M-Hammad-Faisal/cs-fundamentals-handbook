@@ -273,7 +273,7 @@ print("\n".join("".join(row) for row in trail))
 # ....o.......
 ```
 
-Adding a floating, falling rock is one line that gives it two components; no new class. Large engines store components of one kind together in arrays so that a system reads memory in order, which is friendly to the CPU cache. The dictionaries here show the idea, not that performance.
+Adding a floating, falling rock is one line that gives it two components; no new class. Many entity component systems store components of one kind together in arrays so that a system reads memory in order, which is friendly to the CPU cache. The dictionaries here show the idea, not that performance.
 
 ## 8. What changes in real systems
 
@@ -291,7 +291,7 @@ Adding a floating, falling rock is one line that gives it two components; no new
 - Comparing a distance with a squared radius (or the reverse).
 - Updating objects in an unordered collection and expecting replays to match.
 
-## 10. Two real-world examples
+## 10. Two real-world examples (illustrative)
 
 ### Example 1: A physics puzzle that explodes
 A rope is modelled as springs and integrated with explicit Euler. It shakes harder and harder. Switching the two lines to semi-implicit order and using a smaller fixed step keeps it calm.

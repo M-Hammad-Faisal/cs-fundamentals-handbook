@@ -153,4 +153,17 @@ CSS applies the functions right to left in the same sense as the matrix product:
 | What does the viewport do? | Maps NDC to pixel positions |
 | Dot and cross products? | Agreement of directions; a perpendicular direction |
 
+## Sources
+
+- [Homogeneous coordinates](https://en.wikipedia.org/wiki/Homogeneous_coordinates): translation and projection as matrices
+- [Normal (geometry)](https://en.wikipedia.org/wiki/Normal_(geometry)): the inverse transpose rule
+- [Quaternions and spatial rotation](https://en.wikipedia.org/wiki/Quaternions_and_spatial_rotation): interpolation and gimbal lock
+- [Gimbal lock](https://en.wikipedia.org/wiki/Gimbal_lock): loss of a degree of freedom
+- [glDepthRange](https://docs.gl/gl4/glDepthRange): OpenGL's -1 to 1 depth range
+- [Vulkan Guide: depth](https://docs.vulkan.org/guide/latest/depth.html): Vulkan's 0 to 1 depth range
+- [Vulkan Tutorial: uniform buffers](https://docs.vulkan.org/tutorial/latest/05_Uniform_buffers/00_Descriptor_set_layout_and_buffer.html): the flipped y axis compared with OpenGL
+- [Depth Precision Visualized](https://developer.nvidia.com/content/depth-precision-visualized): Direct3D's depth range, precision and reversed z
+- [MDN: CSS transform](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform): order of CSS transform functions
+- [Dolly zoom](https://en.wikipedia.org/wiki/Dolly_zoom): the dolly zoom effect
+
 Back to the [part overview](../README.md).

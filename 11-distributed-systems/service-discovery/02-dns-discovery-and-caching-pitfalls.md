@@ -75,7 +75,7 @@ print("primaries down:", sorted(Counter(srv_pick(records, rng, down={"a.example"
 # primaries down: [('backup.example', 10)]
 ```
 
-With everything up, about 60%, 30% and 10% of the picks go to `a`, `b` and `c`, matching the weights, and `backup` is never used. When the whole priority-10 group is down the client falls back to priority 20. SRV also lets different instances listen on **different ports**, which plain address records cannot express. Support varies: many HTTP clients ignore SRV, so it is used mainly by systems and libraries built to read it (for example some service meshes and database clients; check your own stack).
+With everything up, about 60%, 30% and 10% of the picks go to `a`, `b` and `c`, matching the weights, and `backup` is never used. When the whole priority-10 group is down the client falls back to priority 20. SRV also lets different instances listen on **different ports**, which plain address records cannot express. Support varies: many HTTP clients ignore SRV, so it is used mainly by systems and libraries built to read it (for example MongoDB drivers, through `mongodb+srv://` connection strings; check your own stack).
 
 ## 4. TTL caching and stale instances
 
@@ -262,7 +262,7 @@ So the guideline for discovery: **use gossip or an eventually consistent registr
 
 ## 6. What changes in real systems
 
-- **Kubernetes and cloud load balancers:** names resolve to a stable virtual address, and the platform keeps the set of instances behind it current, so clients rarely cache per-instance addresses (next lesson).
+- **Kubernetes and cloud load balancers:** clients use one stable name and the platform keeps the set of instances behind it current, so clients rarely cache per-instance addresses (next lesson). A Kubernetes Service (unless headless) also has a stable virtual IP; a cloud load balancer's own addresses may change, so respect its DNS TTL.
 - **Short TTLs have costs:** more queries on resolvers, and some resolvers or clients raise or ignore very small TTLs, so a 5 second TTL may behave like 30.
 - **Negative answers are cached too:** a lookup that returned "no such name" can be remembered for a while, so a service that registers a moment after the first lookup can stay invisible (practice question 3).
 - **Connection reuse:** maximum connection age, periodic re-resolution and pool health checks are how long-lived clients learn about change.
@@ -281,9 +281,9 @@ So the guideline for discovery: **use gossip or an eventually consistent registr
 
 ## 8. Two real-world examples
 
-**Example 1: The database failover that nobody noticed.** A team moved a database to a new host and changed the DNS record's address. The record had a 60 second TTL, so they expected a one-minute blip. The application's connection pool kept its existing connections to the old host, which was still running as a read-only replica, so writes failed until the pool was restarted; one service also cached the resolved address in memory for the process lifetime. The fix combined a maximum connection age, a pool that re-resolves on failure and an operational rule: after a DNS change, wait for the sum of the TTLs before shutting the old host down.
+**Example 1: The database failover that nobody noticed** (an illustrative scenario). A team moved a database to a new host and changed the DNS record's address. The record had a 60 second TTL, so they expected a one-minute blip. The application's connection pool kept its existing connections to the old host, which was still running as a read-only replica, so writes failed until the pool was restarted; one service also cached the resolved address in memory for the process lifetime. The fix combined a maximum connection age, a pool that re-resolves on failure and an operational rule: after a DNS change, wait for the sum of the TTLs before shutting the old host down.
 
-**Example 2: A registry that disagreed with itself.** A service kept its instance list in an eventually consistent store replicated across two sites. When the link between sites failed, an operator in each site made changes to the same list. After the link returned, one operator's removal of a broken instance vanished and traffic returned to it. The team moved the list into a three-node consensus store spread across three sites, so a single link failure left a majority on one side and a clear "write refused" on the other.
+**Example 2: A registry that disagreed with itself** (an illustrative scenario). A service kept its instance list in an eventually consistent store replicated across two sites. When the link between sites failed, an operator in each site made changes to the same list. After the link returned, one operator's removal of a broken instance vanished and traffic returned to it. The team moved the list into a three-node consensus store spread across three sites, so a single link failure left a majority on one side and a clear "write refused" on the other.
 
 (Both are illustrative composites of well-known failure patterns, not accounts of one specific company.)
 

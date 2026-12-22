@@ -361,6 +361,8 @@ The stronger approach is to **limit where secrets exist**: keep keys in a KMS or
 
 ## 12. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: Encrypting a customer database.** An application stores identity documents. Each document is encrypted under its own random data key; the data key is wrapped by a master key held in the cloud provider's key service and stored beside the document with a version number. A security review asks for yearly master key rotation. The team runs a job that re-wraps every data key: it rewrites a few dozen bytes per record and touches no document. A year later an engineer's laptop is stolen; because the laptop never held the master key (only permission to call the key service, revoked within minutes), the documents stay protected.
 
 **Example 2: Predictable password-reset links.** A small site builds reset tokens with `random.randint` seeded at start-up. An attacker requests many reset emails for their own accounts, collects enough consecutive outputs, reconstructs the generator state as in section 6, and predicts the token that will be issued for a victim's reset request a moment later. The fix is one line: generate tokens with `secrets.token_urlsafe(32)`, store only their hash, make them single-use and short-lived, and rate-limit requests.

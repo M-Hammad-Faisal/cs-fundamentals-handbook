@@ -312,9 +312,9 @@ What this means for real systems, hedged: **P** cannot be built on an asynchrono
 
 ## 11. Two real-world examples
 
-**Example 1: The cluster that evicted itself.** A large cluster used a short fixed heartbeat timeout tuned in a quiet test environment. During a busy period a network switch became congested and delays jumped. Healthy nodes were declared dead, which triggered data re-replication, which added load, which delayed more heartbeats, which caused more evictions: a feedback loop. Moving to an adaptive detector, adding indirect probes and requiring a suspicion period before eviction stopped the cascade.
+**Example 1: The cluster that evicted itself** (an illustrative scenario). A large cluster used a short fixed heartbeat timeout tuned in a quiet test environment. During a busy period a network switch became congested and delays jumped. Healthy nodes were declared dead, which triggered data re-replication, which added load, which delayed more heartbeats, which caused more evictions: a feedback loop. Moving to an adaptive detector, adding indirect probes and requiring a suspicion period before eviction stopped the cascade.
 
-**Example 2: The service that was alive but useless.** A database node answered heartbeats from a lightweight health thread while its disk had filled and every write failed. A heartbeat-only detector kept it in the pool. The team added an application-level check (a small test write) so "healthy" meant "can do the job", and a separate, slower deep check for the actual data path.
+**Example 2: The service that was alive but useless** (an illustrative scenario). A database node answered heartbeats from a lightweight health thread while its disk had filled and every write failed. A heartbeat-only detector kept it in the pool. The team added an application-level check (a small test write) so "healthy" meant "can do the job", and a separate, slower deep check for the actual data path.
 
 (Both are illustrative composites of well-known failure patterns, not accounts of one specific company.)
 

@@ -153,4 +153,13 @@ Start with lesson 01, then lesson 02 for what happens when a coordinator dies.
 | What goes wrong with three-phase commit? | In a network partition the two sides can decide differently. |
 | What isolation does a saga give? | None by itself; use pending states, commutative updates or version checks. |
 
+## Sources
+
+- [Stripe API: idempotent requests](https://docs.stripe.com/api/idempotent_requests): idempotency keys
+- [AWS Builders' Library: timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter): backoff, jitter and retry amplification
+- [PostgreSQL: PREPARE TRANSACTION](https://www.postgresql.org/docs/current/sql-prepare-transaction.html): prepared transactions keep their locks
+- [Spanner: Google's Globally-Distributed Database](https://research.google.com/archive/spanner-osdi2012.pdf): two-phase commit over Paxos groups
+- [CockroachDB: transaction layer](https://docs.cockroachlabs.com/docs/stable/architecture/transaction-layer): atomic commit across ranges
+- [Percolator (Peng and Dabek)](https://research.google.com/pubs/archive/36726.pdf): the primary lock as commit point
+
 Back to the [part overview](../README.md).

@@ -249,7 +249,7 @@ Design influences behaviour. **Dark patterns** (also called deceptive design) tr
 - Error messages that show internal codes only.
 - Treating a heuristic evaluation as proof that the design is good.
 
-## 10. Two real-world examples
+## 10. Two real-world examples (illustrative)
 
 - **File manager (illustrative).** Moving files to a bin, with an "Undo" notice, replaced a dialog for every deletion. Permanent deletion still asks, naming how many files.
 - **Booking form (illustrative).** A form rejected phone numbers with spaces and cleared all fields on error. Accepting spaces and keeping the input removed the most common complaint.
@@ -297,7 +297,7 @@ Design influences behaviour. **Dark patterns** (also called deceptive design) tr
 3. People learn to accept them without reading.
 4. The removed item and where it was.
 5. Marking an item as deleted while keeping it for a while, so it can be restored.
-6. It is cheap to change, and people feel free to criticise it.
+6. It is cheap to change, and people may feel freer to criticise it.
 7. A design that tricks people into choices they would not otherwise make.
 
 </details>

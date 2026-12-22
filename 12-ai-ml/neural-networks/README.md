@@ -129,7 +129,7 @@ Check in this order; each step is cheaper than the next idea.
 
 ## 10. Where it appears in real systems
 
-Image recognition and defect inspection, speech recognition, translation, recommendation embeddings, and the language models behind chat assistants. Matrix multiplication dominates the cost, so they are usually trained on GPUs or other accelerators.
+Image recognition and defect inspection, speech recognition, translation, recommendation embeddings, and the language models behind chat assistants. Much of the arithmetic is matrix multiplication, so they are usually trained on GPUs or other accelerators.
 
 For small tables of data, trees or linear models are often as good and easier to explain.
 
@@ -152,5 +152,32 @@ For small tables of data, trees or linear models are often as good and easier to
 | What are softmax and cross-entropy? | Softmax turns scores into probabilities; cross-entropy is minus the log probability of the correct class. |
 | What is a mini-batch and an epoch? | A mini-batch is the sample used for one update; an epoch is one pass over all the data. |
 | Why convolution for images? | One small filter is reused at every position, so far fewer weights are needed. |
+
+## Sources
+
+They cover this page and its lessons. Numbers produced by the code blocks come from running them.
+
+- [Wikipedia: Perceptrons (book)](https://en.wikipedia.org/wiki/Perceptrons_(book)): XOR, 1969 and the disputed effect on the field
+- [PyTorch: autograd tutorial](https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html): automatic differentiation
+- [Keskar et al., large-batch training](https://arxiv.org/abs/1609.04836): typical mini-batch sizes
+- [Kingma and Ba, Adam](https://arxiv.org/abs/1412.6980): per-parameter steps, bias correction, little tuning
+- [Loshchilov and Hutter, AdamW](https://arxiv.org/abs/1711.05101): decoupled weight decay
+- [Glorot and Bengio](https://proceedings.mlr.press/v9/glorot10a.html): Xavier initialisation and sigmoid saturation
+- [He et al., rectifiers](https://arxiv.org/abs/1502.01852): He initialisation, ReLU, digit recognition against people
+- [Pascanu et al.](https://arxiv.org/abs/1211.5063): vanishing and exploding gradients, clipping
+- [He et al., residual learning](https://arxiv.org/abs/1512.03385): residual connections
+- [Ioffe and Szegedy, batch normalisation](https://arxiv.org/abs/1502.03167): batch normalisation and parallel batches
+- [Ba et al., layer normalisation](https://arxiv.org/abs/1607.06450): layer normalisation
+- [Srivastava et al., dropout](https://jmlr.org/papers/v15/srivastava14a.html): dropout
+- [PyTorch: Dropout](https://docs.pytorch.org/docs/stable/generated/torch.nn.Dropout.html): scaling during training
+- [PyTorch: Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html): cross-correlation and output size
+- [PyTorch: CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html): the loss expects raw scores
+- [Zeiler and Fergus](https://arxiv.org/abs/1311.2901): what layers respond to, reusing a pretrained network
+- [LeCun et al., 1989](http://yann.lecun.com/exdb/publis/pdf/lecun-89e.pdf): reading ZIP code digits
+- [Chris Burges, 1998 mailing list post](https://mailman.srv.cs.cmu.edu/pipermail/connectionists/1998-August/018625.html): convolutional networks reading cheques
+- [Krizhevsky et al., 2012](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html): GPU training of a deep network
+- [Google ML glossary: accelerator chips](https://developers.google.com/machine-learning/glossary/rl): GPUs and TPUs
+- [Dosovitskiy et al.](https://arxiv.org/abs/2010.11929): transformers for images
+- [Grinsztajn et al.](https://arxiv.org/abs/2207.08815): trees against deep learning on tables
 
 Back to the [part overview](../README.md).

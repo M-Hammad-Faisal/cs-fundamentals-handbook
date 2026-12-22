@@ -197,7 +197,7 @@ print(dot(new_tangent, right))
 
 - Libraries such as GLM, NumPy or an engine's maths module replace these loops, and the GPU runs the matrix-vector product for many vertices at once.
 - Memory layout differs: some APIs store matrices row by row, others column by column. This is separate from the column-vector or row-vector **convention**, and mixing them up gives a transposed matrix.
-- Engines usually store rotations as **quaternions** (four numbers), which interpolate smoothly and avoid **gimbal lock** (losing a degree of freedom when two rotation axes line up), then convert to a matrix for drawing.
+- Engines commonly store rotations as **quaternions** (four numbers), which interpolate smoothly and avoid **gimbal lock** (losing a degree of freedom when two rotation axes line up), then convert to a matrix for drawing.
 - Positions far from the origin lose precision in 32-bit floats, so large worlds often compute relative to the camera.
 
 ## 10. Common mistakes

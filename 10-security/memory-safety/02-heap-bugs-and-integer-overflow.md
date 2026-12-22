@@ -438,6 +438,8 @@ Mainstream allocators and operating systems include some of these, in varying st
 
 ## 14. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: An image library bug.** A photo-sharing service uses a C library to read the width and height from an uploaded image and then allocates `width * height * 4` bytes in 32-bit arithmetic. An attacker uploads a file whose header claims dimensions that make the product wrap to a small number. The library allocates a few bytes, then decodes the real pixel data into it and overwrites the heap. This is a realistic pattern (an integer overflow in a size calculation leading to a heap overflow) behind many real parser bugs. A fuzzer feeding mutated image headers finds it quickly; the lasting fixes are an overflow check before the multiplication, decoding in a sandboxed process with few privileges, and, over time, a decoder written in a memory-safe language.
 
 **Example 2: A session object reused too soon.** A server keeps one object per logged-in session and frees it when the session ends, but one error path frees the object and then still reads a field from it to write a log line. In testing, nothing seems wrong because the freed memory is usually left alone for a moment. Under heavy load the freed block is reused immediately for a new session, so the log line shows another user's data, or worse, a write through the stale pointer changes another user's session. Debug allocators and sanitisers find this on the first run that hits the error path, and a memory-safe language would reject the program. The practical lessons are to test error paths and to run tests under a checking allocator.

@@ -250,7 +250,7 @@ Amdahl is a special case of the span law: the serial part is a chain that no num
 
 - Communication costs: moving data between cores or machines can outweigh the arithmetic.
 - **Load imbalance:** a round ends only when its slowest worker finishes. **Work stealing** lets idle workers take tasks from busy ones.
-- Graphics processors often use radix sort or merge-based sorts for large inputs; bitonic networks remain common for small fixed blocks.
+- Graphics processors often use radix sort or merge-based sorts for large inputs; bitonic sorting networks are used on them too.
 - Speed-up can fall as processors are added, when they queue for the same lock or memory.
 
 ## 7. Common mistakes
@@ -261,7 +261,7 @@ Amdahl is a special case of the span law: the serial part is a chain that no num
 - Running two compare-exchanges that share a position in the same round.
 - Quoting an Amdahl figure as if it included communication costs. It does not.
 
-## 8. Two real-world examples
+## 8. Two real-world examples (illustrative)
 
 - **Database query (illustrative).** A large sort is split into chunks sorted on separate cores, then merged. If the final merge is single threaded, it sets the floor on the query time, so the engine partitions the key range and merges each range separately.
 - **Median filter on a camera chip (illustrative).** Each pixel needs the median of a 3 by 3 neighbourhood. A small fixed network of compare-exchanges does this with no branching on the data, which suits hardware.

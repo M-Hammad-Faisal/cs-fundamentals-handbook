@@ -158,4 +158,20 @@ Thumbnail and video processing, webhook receivers, scheduled reports, chat bots,
 | Where does state live? | In a database or object store, never only in the instance |
 | When to avoid it? | Steady heavy load, strict latency, long jobs, long-lived connections |
 
+## Sources
+
+- [AWS Lambda: execution environment lifecycle](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html): cold and warm starts
+- [AWS Lambda: concurrency](https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html): the concurrency estimate and limits
+- [AWS Lambda: provisioned concurrency](https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html): paid pre-warming
+- [AWS Lambda: quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html): limits
+- [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/): billing by requests and GB-seconds
+- [Cloud Run: concurrency](https://docs.cloud.google.com/run/docs/about-concurrency): instances serving several requests
+- [Little's law](https://en.wikipedia.org/wiki/Little%27s_law): items in flight
+- [Amazon SQS: visibility timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html): hidden messages and at-least-once delivery
+- [Amazon SQS: dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html): maximum receive count
+- [AWS Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html): duplicate processing
+- [AWS Lambda: SQS error handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html): partial batch responses
+- [AWS Lambda: recursive loop detection](https://docs.aws.amazon.com/lambda/latest/dg/invocation-recursion.html): functions that trigger themselves
+- [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests): idempotency keys
+
 Back to the [part overview](../README.md).

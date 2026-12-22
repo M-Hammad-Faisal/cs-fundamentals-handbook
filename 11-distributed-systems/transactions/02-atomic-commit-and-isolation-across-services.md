@@ -321,9 +321,9 @@ Also order saga steps so that the **risky, reversible** ones run first and the i
 
 ## 9. Two real-world examples
 
-**Example 1: The stuck rows.** After an application server running as coordinator died, a few database rows stayed locked and unrelated requests timed out. The database listed a prepared transaction nobody had finished. Monitoring the age of prepared transactions turned a mystery into an alert.
+**Example 1: The stuck rows** (an illustrative scenario). After an application server running as coordinator died, a few database rows stayed locked and unrelated requests timed out. The database listed a prepared transaction nobody had finished. Monitoring the age of prepared transactions turned a mystery into an alert.
 
-**Example 2: The voucher spent twice over.** A sign-up flow issued a voucher as its first saga step, then ran a fraud check that sometimes failed. Fraudulent users spent the voucher in the gap. Issuing it as `pending` until the flow finished closed the gap.
+**Example 2: The voucher spent twice over** (an illustrative scenario). A sign-up flow issued a voucher as its first saga step, then ran a fraud check that sometimes failed. Fraudulent users spent the voucher in the gap. Issuing it as `pending` until the flow finished closed the gap.
 
 ## 10. Practice
 

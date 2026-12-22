@@ -6,11 +6,11 @@
 
 Nearly every vulnerability here is the same story: **data was treated as instructions** (injection, XSS), or **a request was trusted without checking who or what it targets** (SSRF, path traversal, access control). The cure is also the same: keep data and code separate, validate against an allow-list, and check on the server. (Access control and IDOR were covered in the [authentication lesson](../authentication/01-authn-authz-sessions-jwt.md).)
 
-| OWASP category (theme) | In this lesson |
+| Theme (OWASP Top 10:2025 grouping) | In this lesson |
 |------------------------|----------------|
 | Injection | SQL injection (section 2) |
 | Injection / cross-site scripting | XSS (section 3) |
-| Server-side request forgery | SSRF (section 4) |
+| Broken access control | SSRF (section 4) |
 | Broken access control | path traversal, zip-slip, open redirect, mass assignment (sections 5 to 8) |
 | Security misconfiguration | security headers (section 9) |
 | Denial of service | ReDoS (section 10) |
@@ -280,7 +280,9 @@ print(f"(a+)+$ took about {slow*1000:.0f} ms for just 23 characters; each extra 
 
 ## 12. Two real-world examples
 
-**Example 1: The screenshot service.** A product let users enter a URL to "generate a preview". It fetched from the server, and an attacker pointed it at the cloud metadata address, receiving temporary cloud credentials in the response. Blocking internal ranges, requiring the hardened metadata service and running the fetcher in a network zone with no access to anything valuable ended it. (This pattern was behind several well-known cloud breaches.)
+Both are illustrative scenarios, not reports of specific incidents.
+
+**Example 1: The screenshot service.** A product let users enter a URL to "generate a preview". It fetched from the server, and an attacker pointed it at the cloud metadata address, receiving temporary cloud credentials in the response. Blocking internal ranges, requiring the hardened metadata service and running the fetcher in a network zone with no access to anything valuable ended it.
 
 **Example 2: The search box.** A site reflected the search term into the page unescaped. An attacker emailed victims a link containing a script in the query string; clicking it ran the script with the victim's logged-in session. Auto-escaping templates and a Content-Security-Policy turned a critical bug into a non-issue.
 

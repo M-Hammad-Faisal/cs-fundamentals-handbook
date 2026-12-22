@@ -348,6 +348,8 @@ One tree is unstable: small changes to the data can change its first question. *
 
 ## 11. Two real-world examples
 
+Both are made-up scenarios chosen to show the problem.
+
 **Example 1: A readmission model.** A team predicts which hospital patients will return within a month. Cross-validation looks excellent until someone notices that one feature counts follow-up appointments, some of which are booked only after a readmission. Removing it lowers the score to an honest and still useful level. The lesson: ask of every feature, "would I know this at the moment of prediction?"
 
 **Example 2: Choosing a fraud threshold.** A payment team has a model that scores each transaction. They do not change the model to get fewer false alarms; they move the threshold, and set it so that the number of flagged transactions matches what the review team can check in a day. The ROC and precision-recall curves show what each choice catches and costs.

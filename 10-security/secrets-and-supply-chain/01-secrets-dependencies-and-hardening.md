@@ -264,6 +264,8 @@ Real systems also ship logs to a separate, write-only system so an intruder on t
 
 ## 9. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: A key on a public repository.** A developer pushed a script with a cloud key. Within minutes automated bots found it and launched expensive servers for crypto-mining; the bill arrived the next day. Moving secrets to environment variables, enabling push protection, restricting the key's permissions and setting a billing alert would each have limited the damage.
 
 **Example 2: The poisoned update.** A widely used package was hijacked for a few hours and a release published that sent environment variables to an attacker. Projects pinning exact versions with hashes were unaffected until they deliberately upgraded; projects with floating versions installed it on their next build.

@@ -180,4 +180,17 @@ Fernet(Fernet.generate_key()).encrypt(b"message")                 # one object, 
 | What do you do after a private key leaks? | Revoke it, replace it, find the cause and review what it signed; short lifetimes, rotation and forward secrecy limit the damage beforehand. |
 | What are the main safety rules? | Vetted libraries and high-level APIs, never reuse nonces, never invent protocols, authenticate everything, check TLS versions and certificate verification. |
 
+## Sources
+
+- [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html): static RSA removed, forward secrecy
+- [RFC 8996](https://www.rfc-editor.org/rfc/rfc8996.html): TLS 1.0 and 1.1 deprecated
+- [NIST SP 800-57 Part 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf): key sizes and strengths
+- [CWI: factoring a 512-bit RSA modulus](https://cwi.nl/en/news/security-of-e-commerce-threatened-by-512-bit-number-factorization)
+- [NIST post-quantum project](https://csrc.nist.gov/projects/post-quantum-cryptography): FIPS 203, 204, 205
+- [NIST FIPS 205](https://csrc.nist.gov/pubs/fips/205/final): SLH-DSA is based on SPHINCS+
+- [NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final): LMS and XMSS
+- [Cloudflare: post-quantum in 2024](https://blog.cloudflare.com/pq-2024/): hybrid key exchange in TLS
+- [OpenSSH manual](https://man.openbsd.org/ssh.1): known_hosts and changed host keys
+- [Python: ssl](https://docs.python.org/3/library/ssl.html#ssl.create_default_context): default context settings
+
 Back to the [part overview](../README.md).

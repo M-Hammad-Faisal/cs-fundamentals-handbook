@@ -296,8 +296,8 @@ The point is up and to the right, yet after dividing by a negative `w` it lands 
 ## 11. What changes in real systems
 
 - The vertex shader performs the matrix multiply; the divide and viewport step are done by fixed hardware.
-- Conventions differ between APIs. OpenGL's default NDC depth runs from -1 to 1, while Direct3D, Metal and Vulkan use 0 to 1, and Vulkan's NDC y points down. A projection matrix must match its API.
-- Many engines use **reversed z** (near is 1, far is 0) with floating-point depth to spread precision better.
+- Conventions differ between APIs. OpenGL's default NDC depth runs from -1 to 1, while Direct3D and Vulkan use 0 to 1, and Vulkan's NDC y points down. A projection matrix must match its API.
+- A common technique is **reversed z** (near is 1, far is 0) with floating-point depth, which spreads precision better.
 
 A vertex shader, shown for comparison (GLSL, not run here):
 

@@ -233,9 +233,9 @@ Requiring both windows avoids paging on a blip that already ended or a trickle t
 
 ## 8. Two real-world examples
 
-**Example 1: The 99th percentile.** A team celebrated a 40 ms average latency while customers complained of timeouts. Percentile dashboards showed p99 at 4 seconds, caused by a rarely used code path that fell back to a slow database query. Traces located it in minutes; an index fixed it.
+**Example 1: The 99th percentile** (an illustrative scenario). A team celebrated a 40 ms average latency while customers complained of timeouts. Percentile dashboards showed p99 at 4 seconds, caused by a rarely used code path that fell back to a slow database query. Traces located it in minutes; an index fixed it.
 
-**Example 2: The budget conversation.** A product team wanted to ship a risky migration; the platform team pointed out that the 30-day error budget was 85 percent spent after two incidents. They agreed to delay the migration, fix the flaky dependency first and ship the next week, a decision made from a number instead of an argument.
+**Example 2: The budget conversation** (an illustrative scenario). A product team wanted to ship a risky migration; the platform team pointed out that the 30-day error budget was 85 percent spent after two incidents. They agreed to delay the migration, fix the flaky dependency first and ship the next week, a decision made from a number instead of an argument.
 
 ## 9. Practice
 

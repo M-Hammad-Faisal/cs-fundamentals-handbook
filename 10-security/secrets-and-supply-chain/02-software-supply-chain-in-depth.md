@@ -325,6 +325,8 @@ The SHA in `GOOD` is a placeholder. Other measures: protected branches with revi
 
 ## 10. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: The internal name that was public.** A build configured with a second index began installing an outsider's package that had the same name as an internal library and a very large version number. Routing internal names to one index, plus a hash-locked file, would each have stopped it.
 
 **Example 2: The moved tag.** A widely used CI action was compromised and its version tags were repointed to code that printed secrets into build logs. Workflows pinned to a commit SHA kept running the old, reviewed code.

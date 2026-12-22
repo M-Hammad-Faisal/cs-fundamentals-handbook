@@ -259,7 +259,7 @@ An A/B test says **which** version did better on the metric, not **why**, and a 
 - Reading "not significant" as "the same".
 - Trying many metrics and reporting the one that moved.
 
-## 10. Two real-world examples
+## 10. Two real-world examples (illustrative)
 
 **Example 1: A perfect pilot.** Five of five testers completed a new sign-up, and the team announced 100% success. The interval reaches down to about 57%, and after release many first-time users struggled with a step the testers, all experienced, took for granted.
 

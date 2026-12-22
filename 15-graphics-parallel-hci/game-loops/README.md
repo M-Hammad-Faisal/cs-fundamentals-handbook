@@ -158,4 +158,18 @@ print(total, round(total - budget, 1), max(parts, key=parts.get))
 | What is tunnelling? | A fast object skipping past a thin one between steps |
 | What is ECS? | Entities are ids, components are data, systems are behaviour |
 
+## Sources
+
+- [Fix Your Timestep!](https://gafferongames.com/post/fix_your_timestep/): accumulator, spiral of death, interpolation
+- [Integration Basics](https://gafferongames.com/post/integration_basics/): explicit and semi-implicit Euler
+- [Semi-implicit Euler method](https://en.wikipedia.org/wiki/Semi-implicit_Euler_method): energy behaviour on oscillators
+- [Verlet integration](https://en.wikipedia.org/wiki/Verlet_integration): velocity Verlet
+- [Floating Point Determinism](https://gafferongames.com/post/floating_point_determinism/): results can differ between compilers and processors
+- [Deterministic Lockstep](https://gafferongames.com/post/deterministic_lockstep/): lockstep networking relies on determinism
+- [Python time module](https://docs.python.org/3/library/time.html): perf_counter and monotonic clocks
+- [MDN: requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame): browser frame callbacks
+- [Screen tearing](https://en.wikipedia.org/wiki/Screen_tearing): vertical synchronisation
+- [Unity: MonoBehaviour.FixedUpdate](https://docs.unity3d.com/ScriptReference/MonoBehaviour.FixedUpdate.html): a fixed-rate physics loop in an engine
+- [Entity component system](https://en.wikipedia.org/wiki/Entity_component_system): entities, components, systems and contiguous storage
+
 Back to the [part overview](../README.md).

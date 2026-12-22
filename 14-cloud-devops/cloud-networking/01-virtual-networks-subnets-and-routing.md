@@ -28,7 +28,7 @@ Private address ranges set aside for internal networks are `10.0.0.0/8`, `172.16
 
 ### Planning subnets
 
-Cut the range into equal pieces, one per zone and tier, and leave space for growth.
+Cut the range into equal pieces, one per zone and tier, and leave space for growth. (One subnet per zone is the AWS model; Azure and Google Cloud subnets can span zones.)
 
 ```python
 blocks = list(vpc.subnets(new_prefix=20))
@@ -214,7 +214,7 @@ print(can_talk("app", "shared"), can_talk("app", "data"))
 
 ## 7. What changes in real systems
 
-- One NAT gateway per zone avoids losing outbound access (and paying for cross-zone traffic) when one zone fails.
+- With zonal NAT gateways, one per zone avoids losing outbound access when another zone fails, and avoids cross-zone traffic charges. AWS also offers a regional NAT gateway that spans zones.
 - IPv6 addresses are plentiful, so NAT is less necessary there; outbound-only gateways serve the same purpose.
 - Address plans are agreed across a whole organisation before anyone creates a network.
 - Flow logs record accepted and rejected connections and are the first place to look.
@@ -280,7 +280,7 @@ print(can_talk("app", "shared"), can_talk("app", "data"))
 5. Why can NAT run out of ports?
 6. Is peering transitive?
 7. Which three things must be true for a machine to be reachable from the internet?
-8. Why one NAT gateway per zone?
+8. With zonal NAT gateways, why use one per zone?
 
 <details>
 <summary>Answers</summary>
@@ -289,7 +289,7 @@ print(can_talk("app", "shared"), can_talk("app", "data"))
 2. The longest (most specific) prefix wins.
 3. For new tiers or zones; resizing later is hard.
 4. The mapping from public port to private address and port, so replies reach the right machine.
-5. Each connection to a destination uses a port, and there are about 65 thousand per address.
+5. Each connection to a destination uses a port, and there are about 65 thousand per address (providers can set lower limits: an AWS NAT gateway documents 55,000 simultaneous connections per unique destination for each address).
 6. Usually not.
 7. A public address (or balancer), a route to an internet gateway, and filtering that allows the traffic.
 8. To survive a zone failure and avoid cross-zone traffic.

@@ -29,7 +29,7 @@ Three facts make side channels a distinct topic:
 | **Cache** | Which memory lines are warm (fast to read) | Table indices, key bytes | No secret-dependent indices; isolation |
 | **Speculative execution** | Cache traces from work the CPU later discards | Memory the program should not read | Barriers, index masking, isolation, microcode and hardware fixes |
 | **Power / electromagnetic** | Power draw or radio emission of a chip | Keys on smart cards and devices | Hardware masking, noise, shielding |
-| **Acoustic** | Sound of components or keystrokes | Typed text, some key material (research) | Distance, noise, avoiding sensitive work near microphones |
+| **Acoustic** | Sound of electronic components | Some key material (research) | Distance, noise, avoiding sensitive work near microphones |
 | **Fault / Rowhammer** | Bit flips in memory from repeated neighbouring accesses (on some DRAM chips) | Breaks isolation without a software bug | Hardware and firmware mitigations, error-correcting memory |
 | **Network traffic analysis** | Sizes, timing and direction of encrypted messages | Which page, video or query was used | Padding, batching, constant-rate cover traffic |
 | **Compression oracle** | Size of a compressed message that mixes secret and attacker data | Cookies and tokens inside responses | Do not compress secrets with attacker data; mask tokens |
@@ -200,5 +200,19 @@ Use this as a review checklist for any component that handles a secret:
 | What is the idea behind Spectre? | The CPU speculatively runs code on a wrong guess; results are discarded but cache traces remain |
 | What do CRIME and BREACH exploit? | Compressed size reveals repetition between a secret and attacker-controlled text |
 | Does encryption hide message length? | No: padding or bucketing reduces, but does not remove, the leak |
+
+## Sources
+
+- [Python: hmac](https://docs.python.org/3/library/hmac.html): compare_digest
+- [Node.js: crypto](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b): timingSafeEqual exists
+- [Go: crypto/subtle](https://pkg.go.dev/crypto/subtle#ConstantTimeCompare)
+- [Meltdown and Spectre](https://meltdownattack.com/): what each attack breaks
+- [Linux: Spectre mitigations](https://www.kernel.org/doc/html/latest/admin-guide/hw-vuln/spectre.html): barriers, safer indirect branches
+- [Chromium: site isolation](https://www.chromium.org/Home/chromium-security/site-isolation/)
+- [MDN: SharedArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer): shared memory and timer restrictions after Spectre
+- [Tromer, Osvik, Shamir: cache attacks on AES](https://cs-people.bu.edu/tromer/papers/cache-joc-20090619.pdf): attacks on table-based AES
+- [Rowhammer](https://en.wikipedia.org/wiki/Row_hammer)
+- [Side-channel attack](https://en.wikipedia.org/wiki/Side-channel_attack): power, electromagnetic and acoustic channels
+- [CRIME](https://en.wikipedia.org/wiki/CRIME): compression leaking secrets
 
 Back to the [part overview](../README.md).

@@ -288,9 +288,9 @@ Round robin and random give the slow instance one quarter of the traffic, more t
 
 ## 9. Two real-world examples
 
-**Example 1: The restart that dropped a few percent of requests.** A team deployed by stopping each old instance and starting a new one. The instances never deregistered, so for the 10-second TTL after each stop the registry still advertised a dead address and roughly one request in the fleet size went to it. Error graphs showed small, regular spikes at every deploy. The fix was a shutdown hook that deregistered, waited for in-flight requests, and only then exited, plus a short drain delay.
+**Example 1: The restart that dropped a few percent of requests** (an illustrative scenario). A team deployed by stopping each old instance and starting a new one. The instances never deregistered, so for the 10-second TTL after each stop the registry still advertised a dead address and roughly one request in the fleet size went to it. Error graphs showed small, regular spikes at every deploy. The fix was a shutdown hook that deregistered, waited for in-flight requests, and only then exited, plus a short drain delay.
 
-**Example 2: The deadlocked instance that looked healthy.** One instance of a service deadlocked its request thread pool, but a separate monitoring thread kept sending heartbeats, so it stayed in the registry and received a share of the traffic for hours, each request timing out. Switching the liveness signal to a health endpoint that exercised a real request path got it removed within a few seconds, and a restart policy replaced it.
+**Example 2: The deadlocked instance that looked healthy** (an illustrative scenario). One instance of a service deadlocked its request thread pool, but a separate monitoring thread kept sending heartbeats, so it stayed in the registry and received a share of the traffic for hours, each request timing out. Switching the liveness signal to a health endpoint that exercised a real request path got it removed within a few seconds, and a restart policy replaced it.
 
 (Both are illustrative composites of well-known failure patterns, not accounts of one specific company.)
 

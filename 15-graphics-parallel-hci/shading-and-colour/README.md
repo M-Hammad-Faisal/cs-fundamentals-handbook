@@ -157,4 +157,21 @@ Games and film renderers, product viewers on the web, map and CAD programs, phot
 | What is bilinear filtering? | Weighted blend of the four nearest texels |
 | Why mipmaps? | Reduce aliasing for distant textures, about one third more memory |
 
+## Sources
+
+- [sRGB](https://en.wikipedia.org/wiki/SRGB): the transfer function and its constants
+- [Lambert's cosine law](https://en.wikipedia.org/wiki/Lambert%27s_cosine_law): diffuse surfaces
+- [Phong reflection model](https://en.wikipedia.org/wiki/Phong_reflection_model): an empirical highlight model
+- [Blinn-Phong reflection model](https://en.wikipedia.org/wiki/Blinn%E2%80%93Phong_reflection_model): the half vector
+- [Gouraud shading](https://en.wikipedia.org/wiki/Gouraud_shading): per-vertex lighting and lost highlights
+- [Phong shading](https://en.wikipedia.org/wiki/Phong_shading): interpolating normals
+- [Normal (geometry)](https://en.wikipedia.org/wiki/Normal_(geometry)): the inverse transpose rule
+- [Inverse-square law](https://en.wikipedia.org/wiki/Inverse-square_law): distance falloff
+- [Tone mapping](https://en.wikipedia.org/wiki/Tone_mapping): fitting high dynamic range into a display
+- [Mipmap](https://en.wikipedia.org/wiki/Mipmap): mip chains and one third extra memory
+- [Trilinear filtering](https://en.wikipedia.org/wiki/Trilinear_filtering): blending two mip levels
+- [Anisotropic filtering](https://en.wikipedia.org/wiki/Anisotropic_filtering): several samples for slanted surfaces
+- [Normal mapping](https://en.wikipedia.org/wiki/Normal_mapping): normal maps
+- [LearnOpenGL: gamma correction](https://learnopengl.com/Advanced-Lighting/Gamma-Correction): lighting in linear space
+
 Back to the [part overview](../README.md).

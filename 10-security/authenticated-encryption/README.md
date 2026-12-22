@@ -185,7 +185,7 @@ AEAD modes (GCM, ChaCha20-Poly1305) make the safe order the only available order
 
 - **TLS 1.3** protects every record with an AEAD cipher (AES-GCM or ChaCha20-Poly1305); the record sequence number acts as the nonce basis.
 - **Signed cookies and webhooks** use HMAC: the server recomputes the tag and compares in constant time.
-- **Cloud-storage and database encryption** typically use an AEAD with a per-object data key; full-disk encryption often uses XTS mode, which hides contents but is not authenticated.
+- **Cloud-storage and database encryption** can use an AEAD with a per-object data key; full-disk encryption often uses XTS mode, which hides contents but is not authenticated.
 - **Libraries with safe defaults**: libsodium `SecretBox`, Fernet and PyNaCl choose the cipher, generate the nonce and bundle the tag.
 - **Padding-oracle attacks** drove the move away from CBC in TLS and web frameworks.
 
@@ -231,5 +231,21 @@ AEAD modes (GCM, ChaCha20-Poly1305) make the safe order the only available order
 | What is a padding oracle? | Any signal that tells an attacker whether a modified CBC ciphertext had valid padding; it lets them recover plaintext without the key. |
 | Hash, MAC or signature? | Hash for fingerprints, MAC for integrity between key holders, signature for proof to third parties. |
 | What does AEAD not do for you? | Stop replay of an exact message, manage your keys, or protect against reuse of a nonce. |
+
+## Sources
+
+- [RFC 2104: HMAC](https://www.rfc-editor.org/rfc/rfc2104): the HMAC construction and pads
+- [RFC 4231: HMAC-SHA test vectors](https://www.rfc-editor.org/rfc/rfc4231): test case 1
+- [RFC 5652](https://www.rfc-editor.org/rfc/rfc5652.html#section-6.3): PKCS#7-style padding, including the full extra block
+- [RFC 8446: TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html): only AEAD cipher suites remain
+- [RFC 8452: AES-GCM-SIV](https://www.rfc-editor.org/rfc/rfc8452.html): a repeated nonce reveals only whether messages are equal
+- [NIST SP 800-38D: GCM](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf): the 2^32 invocation limit for random IVs
+- [NIST SP 800-38E: XTS-AES](https://csrc.nist.gov/pubs/sp/800/38/e/final): XTS protects confidentiality only
+- [libsodium: XChaCha20-Poly1305](https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction): 192-bit nonces can be random
+- [Python: hmac](https://docs.python.org/3/library/hmac.html): what compare_digest does and does not hide
+- [Keyczar HMAC timing advisory](https://groups.google.com/g/keyczar-discuss/c/VXHsoJSLKhM): early-exit comparison reported as exploitable
+- [Lucky Thirteen (Royal Holloway)](https://isg.rhul.ac.uk/tls/Lucky13.html)
+- [Microsoft bulletin MS10-070](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-070): the ASP.NET padding oracle
+- [KRACK attacks](https://www.krackattacks.com/): nonce reuse in a deployed protocol
 
 Back to the [part overview](../README.md).

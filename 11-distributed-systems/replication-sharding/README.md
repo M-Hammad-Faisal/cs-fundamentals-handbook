@@ -161,4 +161,17 @@ PostgreSQL and MySQL offer leader-based replication. Cassandra combines a hash r
 | What is a CRDT? | A data type whose merge is commutative, associative and idempotent, so replicas converge in any delivery order. |
 | How are hot keys handled? | Cache or add replicas for reads; split the key into sub-keys for writes. |
 
+## Sources
+
+- [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf): leaderless quorums and consistent hashing
+- [Apache Cassandra: Dynamo architecture](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html): hash ring, per-column last-write-wins
+- [PostgreSQL: warm standby and streaming replication](https://www.postgresql.org/docs/current/warm-standby.html): leader-based replication in PostgreSQL
+- [MySQL 8.4: replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html): source and replica replication
+- [Apache Kafka design](https://kafka.apache.org/43/design/design/): partitions with a leader and followers
+- [Elasticsearch: clusters, nodes and shards](https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards): a fixed number of primary shards spread over nodes
+- [Envoy: load balancers](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/load_balancers): ring hash load balancing
+- [CockroachDB: replication layer](https://docs.cockroachlabs.com/docs/stable/architecture/replication-layer): ranges replicated with consensus
+- [Riak data types](https://docs.riak.com/riak/kv/latest/learn/concepts/crdts/index.html): CRDT data types in Riak
+- [Redis Software: Active-Active databases](https://redis.io/docs/latest/operate/rs/databases/active-active/): CRDT replication in the commercial product
+
 Back to the [part overview](../README.md).

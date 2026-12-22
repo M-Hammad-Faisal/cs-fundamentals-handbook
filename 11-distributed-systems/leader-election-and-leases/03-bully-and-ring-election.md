@@ -201,9 +201,9 @@ Each change of leader costs something real: caches are cold, in-flight requests 
 
 ## 9. Two real-world examples
 
-**Example 1: Two leaders after a link failure.** A small cluster spread over two sites chose its coordinator with a highest-id rule. When the link between the sites failed, each site elected its own coordinator, and for twenty minutes both accepted updates to the same records. After the link came back, the cluster had two divergent histories and an engineer had to merge them by hand. The team moved the coordinator role to a three-node consensus store with a third node at a neutral location, so a majority existed on at most one side of any single link failure.
+**Example 1: Two leaders after a link failure** (an illustrative scenario). A small cluster spread over two sites chose its coordinator with a highest-id rule. When the link between the sites failed, each site elected its own coordinator, and for twenty minutes both accepted updates to the same records. After the link came back, the cluster had two divergent histories and an engineer had to merge them by hand. The team moved the coordinator role to a three-node consensus store with a third node at a neutral location, so a majority existed on at most one side of any single link failure.
 
-**Example 2: The reboot that kept taking over.** A group of workers preferred the highest-id node as primary. One high-id machine had a failing disk and rebooted several times an hour. Each time it came back it took over as primary, dropped its warm caches and the clients' connections, then failed again. Switching to a rule that keeps the current primary until it stops responding removed the churn, and the failing machine was no longer given the role at all.
+**Example 2: The reboot that kept taking over** (an illustrative scenario). A group of workers preferred the highest-id node as primary. One high-id machine had a failing disk and rebooted several times an hour. Each time it came back it took over as primary, dropped its warm caches and the clients' connections, then failed again. Switching to a rule that keeps the current primary until it stops responding removed the churn, and the failing machine was no longer given the role at all.
 
 (Both are illustrative composites of well-known failure patterns, not accounts of one specific company.)
 

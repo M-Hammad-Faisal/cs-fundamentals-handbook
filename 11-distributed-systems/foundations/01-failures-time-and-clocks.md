@@ -26,7 +26,7 @@ Beginners assume (wrongly): the network is reliable; latency is zero; bandwidth 
 | **Timing (performance)** | answers too late | overloaded server, GC pause, slow disk |
 | **Byzantine** | behaves arbitrarily, even maliciously | corrupted memory, hacked node, buggy firmware |
 
-Most systems assume crash-recovery plus an unreliable network, and handle Byzantine faults only in special cases (blockchains, aircraft computers). A **timeout** is an imperfect **failure detector**: too short and you declare healthy nodes dead; too long and you wait on dead ones.
+Most systems assume crash-recovery plus an unreliable network, and handle Byzantine faults only in special cases, where nodes may be hostile or hardware may misbehave arbitrarily. A **timeout** is an imperfect **failure detector**: too short and you declare healthy nodes dead; too long and you wait on dead ones.
 
 ## 3. A deterministic simulated network
 
@@ -77,7 +77,7 @@ Look at what the receiver saw: `msg8` arrived **before** `msg7`; `msg2` arrived 
 
 ## 4. Why wall clocks cannot order events
 
-Every machine has a clock that **drifts** (quartz crystals run slightly fast or slow) and is corrected by NTP, which itself can **jump** the time forwards or backwards. Two machines' clocks typically differ by milliseconds, sometimes seconds. Suppose A's clock is correct and B's is 5 seconds slow:
+Every machine has a clock that **drifts** (quartz crystals run slightly fast or slow) and is corrected by NTP, which itself can **jump** the time forwards or backwards. Two machines' clocks can differ by milliseconds or even seconds. Suppose A's clock is correct and B's is 5 seconds slow:
 
 ```python
 class Node:
@@ -200,9 +200,9 @@ Dynamo-style databases (Riak, early Amazon Dynamo) use vector clocks and then le
 
 ## 8. Two real-world examples
 
-**Example 1: The lost update.** A shopping-cart service used last-write-wins by timestamp across two data centers. A phone and a laptop each added an item within a second of each other; the machine with the later (slightly fast) clock won and the other item vanished. Switching to a merge (union of items) removed the complaints.
+**Example 1: The lost update** (an illustrative scenario). A shopping-cart service used last-write-wins by timestamp across two data centers. A phone and a laptop each added an item within a second of each other; the machine with the later (slightly fast) clock won and the other item vanished. Switching to a merge (union of items) removed the complaints.
 
-**Example 2: The leap second.** When a leap second was inserted, some servers' clocks stepped back by one second; code that measured elapsed time as `end - start` with wall-clock time computed negative durations, and timers fired in a tight loop. Using monotonic clocks for durations and smearing the leap second across hours prevents the problem.
+**Example 2: The leap second** (an illustrative scenario). When a leap second was inserted, some servers' clocks stepped back by one second; code that measured elapsed time as `end - start` with wall-clock time computed negative durations, and timers fired in a tight loop. Using monotonic clocks for durations and smearing the leap second across hours prevents the problem.
 
 ## 9. Practice
 

@@ -163,4 +163,17 @@ The bill rose by a third while the cost per user fell. That is usually healthy. 
 | What is a unit cost? | Cost divided by a business measure such as orders |
 | How do I avoid surprises? | Budgets, anomaly alerts and size limits |
 
+## Sources
+
+- [FinOps Foundation: what is FinOps](https://www.finops.org/introduction/what-is-finops/): the practice
+- [FinOps Foundation: invoicing and chargeback](https://www.finops.org/framework/capabilities/invoicing-chargeback/): showback versus chargeback
+- [AWS: cost allocation tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html): tags for cost reports and their delay
+- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html): actual and forecast alerts
+- [AWS Savings Plans](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html): commitment discounts
+- [AWS: Spot interruption notices](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html): reclaimable capacity
+- [Amazon S3 storage classes](https://aws.amazon.com/s3/storage-classes/): minimum storage periods and retrieval charges
+- [Amazon S3: lifecycle transition constraints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html): small objects
+- [Amazon EC2 on-demand pricing](https://aws.amazon.com/ec2/pricing/on-demand/): data transfer between zones
+- [Amazon VPC pricing](https://aws.amazon.com/vpc/pricing/): NAT processing and public address charges
+
 Back to the [part overview](../README.md).

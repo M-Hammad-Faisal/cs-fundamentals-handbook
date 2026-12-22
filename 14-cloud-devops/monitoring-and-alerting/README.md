@@ -161,4 +161,20 @@ Detection time is roughly the sum of the scrape interval, the rate window, the e
 | How do you catch a dead service? | Alert on `up = 0` or on expected series being absent. |
 | Grouping, inhibition or silence? | Combine related alerts; mute alerts explained by another; mute by hand for a set time. |
 
+## Sources
+
+- [Prometheus: overview](https://prometheus.io/docs/introduction/overview/): pull model and push gateway
+- [Prometheus: jobs and instances](https://prometheus.io/docs/concepts/jobs_instances/): the up series
+- [Prometheus: when to use the Pushgateway](https://prometheus.io/docs/practices/pushing/): batch jobs
+- [Prometheus: metric and label naming](https://prometheus.io/docs/practices/naming/): label cardinality
+- [Prometheus: query functions](https://prometheus.io/docs/prometheus/latest/querying/functions/): counter resets, extrapolation, histogram_quantile
+- [Prometheus: recording rules](https://prometheus.io/docs/practices/rules/): naming style
+- [Prometheus: alerting rules](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/): for, pending, keep_firing_for
+- [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/): grouping, inhibition, silences
+- [Alertmanager configuration](https://prometheus.io/docs/alerting/latest/configuration/): routing and continue
+- [OpenTelemetry: overview](https://opentelemetry.io/docs/what-is-opentelemetry/): producing telemetry
+- [Grafana: fundamentals](https://grafana.com/docs/grafana/latest/fundamentals/): dashboards
+- [Google SRE: monitoring distributed systems](https://sre.google/sre-book/monitoring-distributed-systems/): symptoms versus causes
+- [Google SRE Workbook: alerting on SLOs](https://sre.google/workbook/alerting-on-slos/): the 14.4 burn-rate factor
+
 Back to the [part overview](../README.md).

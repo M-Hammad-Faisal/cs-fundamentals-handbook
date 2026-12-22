@@ -414,6 +414,8 @@ The last line is a tiny **inventory** (an SBOM in spirit). Pinning is not a cure
 
 ## 10. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: Lateral movement from a forgotten server.** An attacker exploits an old, internet-facing test server that nobody patched. On a flat network it can open connections to the production database, the build system and the file shares, so the attacker copies data and plants a backdoor in the build. In a segmented design the test server can talk only to its own small database; every other attempt hits a denied rule, logs an alert, and the security team contains the host within the hour. The vulnerability was identical in both worlds; the damage was not.
 
 **Example 2: A hijacked dependency.** A widely used library's maintainer account is taken over and a new release quietly sends environment variables (which hold cloud credentials) to a remote server. Teams that install "the latest" on every build pull it within hours. Teams that pin versions with hashes keep running the reviewed release until they choose to update; teams that also scan, keep an inventory and run builds with short-lived, narrowly scoped credentials learn quickly which services were affected and have little to steal. No single measure stops the incident; the combination limits it.

@@ -159,4 +159,18 @@ A few minutes with these questions during design is far cheaper than a fix after
 | What do `HttpOnly`, `Secure` and `SameSite` do? | Hide the cookie from script, send it only over HTTPS, and limit cross-site sending. |
 | What is clickjacking and its fix? | Tricking a click onto your framed page; forbid framing with CSP `frame-ancestors` (and `X-Frame-Options`). |
 
+## Sources
+
+- [OWASP Top 10:2025](https://top10.owasp.org/2025): the categories
+- [OWASP A01:2025](https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/): SSRF, path traversal, open redirect and CSRF are grouped here
+- [AWS: instance metadata service](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html): IMDSv2
+- [Python: tarfile filters](https://docs.python.org/3/library/tarfile.html#extraction-filters)
+- [OWASP: ReDoS](https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS)
+- [MDN: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS): preflight rules
+- [MDN: Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie): cookie attributes and SameSite
+- [MDN: Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site): page scripts cannot set it
+- [MDN: frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors): not allowed in meta; checks every ancestor
+- [Public Suffix List](https://publicsuffix.org/)
+- [OWASP CSRF cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html): tokens first, SameSite as a second layer
+
 Back to the [part overview](../README.md).

@@ -333,6 +333,8 @@ This model handles exact origins only (real CSP also accepts wildcards and schem
 
 ## 10. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: The forwarding rule.** A webmail settings form accepted a plain `POST` with no token. A page the user visited submitted a hidden form that added a forwarding address, and copies of their mail then left quietly. A token and `SameSite` cookies closed it.
 
 **Example 2: The friendly API.** A team fixed a front-end CORS error by echoing the request origin and allowing credentials. It worked for their app and for every other website their users visited, which could now read account data. An exact allow-list fixed it.

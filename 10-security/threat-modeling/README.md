@@ -159,4 +159,13 @@ A model is useful only if it changes the system. Afterwards, check that each mit
 | How is a threat usually scored? | Likelihood times impact, used to order the list; review catastrophic items separately. |
 | What is an abuse case? | What an attacker wants to do with a feature; it becomes a requirement and a test that expects refusal. |
 
+## Sources
+
+- [Microsoft: STRIDE](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats): the six categories
+- [OWASP: threat modeling process](https://community.owasp.org/Threat_Modeling_Process): likelihood, impact and DREAD
+- [CVSS v4.0](https://www.first.org/cvss/v4.0/specification-document): severity is not risk
+- [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)
+- [pytm](https://github.com/OWASP/pytm)
+- [Python: hmac](https://docs.python.org/3/library/hmac.html): compare_digest
+
 Back to the [part overview](../README.md).

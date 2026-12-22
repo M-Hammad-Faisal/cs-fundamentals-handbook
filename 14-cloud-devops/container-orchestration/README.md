@@ -15,7 +15,7 @@ The rest of this page is the concept overview and quick reference.
 
 ## 2. The vocabulary
 
-Kubernetes is the best-known orchestrator, so its names are used here.
+Kubernetes is a widely used orchestrator, so its names are used here.
 
 | Object | Plain meaning |
 |--------|---------------|
@@ -157,5 +157,25 @@ Microservice platforms, batch and machine-learning jobs, and CI runners. The sam
 | What protects a rolling update? | readiness checks and the surge and unavailability limits |
 | How is the pod count autoscaled? | ceil(current x measured / target), within bounds |
 | Is a Secret encrypted? | not merely by being base64; add access control and encryption |
+
+## Sources
+
+- [Kubernetes: controllers](https://kubernetes.io/docs/concepts/architecture/controller/): control loops
+- [Kubernetes API conventions](https://github.com/kubernetes/community/blob/main/contributors/devel/sig-architecture/api-conventions.md?plain=1): level-based behaviour, resourceVersion
+- [Kubernetes: components](https://kubernetes.io/docs/concepts/overview/components/): API server, etcd, scheduler, kubelet
+- [Kubernetes: API server bypass risks](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/): who may access etcd
+- [etcd: API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/): Raft consensus
+- [Kubernetes: Pods](https://kubernetes.io/docs/concepts/workloads/pods/): shared network
+- [Kubernetes: kube-scheduler](https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/): filtering and scoring
+- [Kubernetes: resource management](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/): requests, limits, throttling, OOM kills, units
+- [Kubernetes: taints and tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/): taints
+- [Kubernetes: nodes](https://kubernetes.io/docs/concepts/architecture/nodes/): unreachable nodes and eviction
+- [Kubernetes: Services](https://kubernetes.io/docs/concepts/services-networking/service/): selectors, endpoints, Ingress and Gateway
+- [Kubernetes: probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/): liveness, readiness, startup
+- [Kubernetes: Pod lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/): graceful termination
+- [Kubernetes: Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/): rolling updates
+- [Kubernetes: Horizontal Pod Autoscaling](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/): the formula, tolerance, missing requests
+- [Kubernetes: Secrets](https://kubernetes.io/docs/concepts/configuration/secret/): stored unencrypted by default
+- [Kubernetes: ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/): how updates reach a Pod
 
 Back to the [part overview](../README.md).

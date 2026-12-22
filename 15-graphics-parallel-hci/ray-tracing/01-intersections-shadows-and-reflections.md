@@ -289,7 +289,7 @@ void trace_pixel(int x, int y) {
 - Leaving out the recursion limit.
 - Letting objects beyond a point light cast shadows: check that the blocker's `t` is less than the distance to the light.
 
-## 12. Two real-world examples
+## 12. Two real-world examples (illustrative)
 
 **Example 1: An architect's still image.** A studio renders a room for a client. Accurate shadows and reflections matter more than speed, so each picture may take a long time with many samples.
 

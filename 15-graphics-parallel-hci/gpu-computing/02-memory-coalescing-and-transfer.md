@@ -231,7 +231,7 @@ Adding two float arrays does 1 operation per 12 bytes (two reads and a write), s
 - Assuming that more threads fix a memory-bound kernel.
 - Comparing an optimised GPU program against an unoptimised single-threaded CPU one.
 
-## 10. Two real-world examples
+## 10. Two real-world examples (illustrative)
 
 ### Example 1: A slower "accelerated" filter
 A developer moves a tiny per-row adjustment to the GPU and makes it slower: each row is copied separately, so latency dominates. Sending the whole image once, doing several filters there, and copying back once reverses the result.

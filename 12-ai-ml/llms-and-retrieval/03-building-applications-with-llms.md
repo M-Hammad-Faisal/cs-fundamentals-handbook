@@ -414,6 +414,8 @@ Message formats, structured output, caching and token counting are provider spec
 
 ## 10. Two real-world examples
 
+Both are made-up scenarios chosen to show the failure and the fix.
+
 **Example 1: An expense assistant that filed twice.** An assistant could submit expense claims through a tool. A slow network made a call time out after the claim had been saved, the loop retried, and the employee got two claims. The model was not at fault. The team added a request id that the expense service checks, so repeating a call returns the first result, and they added that timeout to their tests using a fake model and a fake service.
 
 **Example 2: A prompt upgrade that looked like a win.** A team rewrote the prompt of their ticket classifier and the overall score on the evaluation set went up slightly, so they shipped it. Urgent complaints then started landing in the low priority queue. The total had hidden that one small but important category got worse. They now report scores per category, block a release if a critical case fails, and add every production mistake to the set.

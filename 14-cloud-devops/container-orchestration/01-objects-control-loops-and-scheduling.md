@@ -2,7 +2,7 @@
 
 **Prerequisites:** [containers](../../06-operating-systems/containers/README.md) and [images, networking and orchestration](../../06-operating-systems/containers/02-images-networking-and-orchestration.md). **You will learn:** how an orchestrator stores **declarative objects**, how **control loops** turn them into running containers, why those loops compare states instead of reacting to events, and how a **scheduler** chooses a machine.
 
-The names follow Kubernetes, the most widely used orchestrator. The code is a teaching model in plain Python, not how Kubernetes is written.
+The names follow Kubernetes, a widely used orchestrator. The code is a teaching model in plain Python, not how Kubernetes is written.
 
 ## 1. In plain words
 

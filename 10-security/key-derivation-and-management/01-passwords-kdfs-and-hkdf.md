@@ -103,7 +103,7 @@ for n in (2**10, 2**12, 2**14):
                                          # 16384 16777216
 ```
 
-At the demo setting `n = 2**12` the memory is 4 MiB. Real deployments use much more: guidance in recent years has been of the order of hundreds of thousands of PBKDF2-HMAC-SHA256 iterations, or scrypt with `n` around `2**15` to `2**17`, or Argon2id with tens of megabytes of memory. Treat those as hedged ballparks, check the current OWASP guidance, and tune so one derivation takes a noticeable fraction of a second on your own server.
+At the demo setting `n = 2**12` the memory is 4 MiB. Real deployments use much more. When this page was last checked, the OWASP Password Storage Cheat Sheet listed as minimums: Argon2id with 19 MiB of memory and 2 iterations; scrypt with `n = 2**17`, `r = 8`, `p = 1`; or, where FIPS compliance is required, PBKDF2-HMAC-SHA256 with 600,000 iterations. These figures change, so check the current page, and tune so one derivation takes a noticeable fraction of a second on your own server.
 
 ### A complete password record
 
@@ -280,6 +280,8 @@ One practical limit: some algorithms such as bcrypt have a maximum input length 
 - Treating a matching test vector as proof that home-made code is safe to ship.
 
 ## 10. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A leaked user table.** A web shop's database is copied by an attacker. Every password is stored as an unsalted fast hash. Within hours the attacker has recovered most of the accounts, starting with the duplicated hashes (the same hash means the same, usually weak, password) and using the same table for every user. The same breach against salted, slow records forces the attacker to spend real compute per account, and the strongest passwords survive. The lesson is about the *storage choice made years earlier*, which no after-the-fact fix can change; the only remedy is to force resets and rehash.
 

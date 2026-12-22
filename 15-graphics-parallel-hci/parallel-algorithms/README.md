@@ -153,4 +153,20 @@ Other limits are communication, memory bandwidth, uneven work and the cost of cr
 | Amdahl or Gustafson? | Fixed job size, or job that grows with the machine |
 | Data or task parallelism? | Same operation on many data, or different jobs at once |
 
+## Sources
+
+- [Analysis of parallel algorithms](https://en.wikipedia.org/wiki/Analysis_of_parallel_algorithms): work law, span law and Brent's bound
+- [GPU Gems 3, chapter 39: parallel prefix sum](https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda): Hillis-Steele and Blelloch scans, compaction, radix sort
+- [Associative property](https://en.wikipedia.org/wiki/Associative_property): floating point addition is not associative
+- [Merge sort: parallel merge sort](https://en.wikipedia.org/wiki/Merge_sort): spans with sequential and parallel merging
+- [Sorting network](https://en.wikipedia.org/wiki/Sorting_network): zero-one principle and hardware use
+- [Odd-even sort](https://en.wikipedia.org/wiki/Odd%E2%80%93even_sort): relation to bubble sort and number of passes
+- [Bitonic sorter](https://en.wikipedia.org/wiki/Bitonic_sorter): comparator count and depth
+- [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law): fixed workload speed-up
+- [Gustafson: Reevaluating Amdahl's law](http://www.johngustafson.net/pubs/pub13/amdahl.htm): scaled speed-up
+- [Satish, Harris and Garland: sorting for manycore GPUs](https://doi.org/10.1109/ipdps.2009.5161005): radix and merge sort on GPUs
+- [Dean and Ghemawat: MapReduce](https://www.usenix.org/legacy/event/osdi04/tech/full_papers/dean/dean_html/): map, reduce, combiners and network cost
+- [False sharing](https://en.wikipedia.org/wiki/False_sharing): cache line contention
+- [Python free-threading guide](https://docs.python.org/3/howto/free-threading-python.html): the global interpreter lock and free-threaded builds
+
 Back to the [part overview](../README.md).

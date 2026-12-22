@@ -139,7 +139,7 @@ Block 1 now reads `admin=1`: byte 6 changed by exactly the XOR we applied, while
 
 ## 4. MAC-then-encrypt and the padding oracle
 
-If the receiver decrypts first and then checks the padding and the MAC, two different failure messages ("bad padding" and "bad mac") tell an attacker whether a modified ciphertext decrypted to valid padding. That single yes-or-no answer, asked a few thousand times, lets the attacker recover the plaintext **without the key**. This is the **padding oracle** attack. Variants of it have broken real TLS and web-framework deployments over the years, which is a main reason TLS 1.3 removed CBC suites. The simulation below is defensive: it shows why verify-first and uniform errors are rules and not style.
+If the receiver decrypts first and then checks the padding and the MAC, two different failure messages ("bad padding" and "bad mac") tell an attacker whether a modified ciphertext decrypted to valid padding. That single yes-or-no answer, asked a few thousand times, lets the attacker recover the plaintext **without the key**. This is the **padding oracle** attack. Variants of it have broken real TLS and web-framework deployments (the Lucky Thirteen timing attack on TLS, and Microsoft's ASP.NET fix MS10-070). TLS 1.3 keeps only AEAD cipher suites, so it has no CBC suites. The simulation below is defensive: it shows why verify-first and uniform errors are rules and not style.
 
 Two toy servers keep a session token. The first is MAC-then-encrypt (it decrypts, checks padding, then checks the MAC and reports different errors). The second is encrypt-then-MAC (it verifies a tag over IV and ciphertext first and reports one error):
 
@@ -283,6 +283,8 @@ Without ever seeing the key, the attacker recovered the session token (the first
 - Assuming "it is TLS-like, so it is fine" for an application-layer protocol built on raw CBC.
 
 ## 9. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A signed-and-encrypted cookie that leaked through its error messages.** A web framework stores a session in a cookie encrypted with CBC and followed by a MAC computed over the plaintext. On a bad cookie the server answers "invalid padding" in one case and "invalid signature" in another. An attacker who can send any number of cookies recovers the session contents without the key, as in section 4. The fix is encrypt-then-MAC (or an AEAD such as AES-GCM through the framework's API) with a single generic failure response.
 

@@ -319,6 +319,8 @@ The second number is honest: an unanswered question is not a safe one, only an u
 
 ## 10. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: The forgotten log store.** A team modelled its API and database carefully but left the logging system off the diagram. Request logs contained session tokens and were readable by every employee. Adding the log store as a data store raises the Information disclosure question immediately.
 
 **Example 2: The cheap side door.** A product required strong passwords and a second factor at login, but its "forgot password" flow asked only for a date of birth. An attack tree makes this obvious, because the recovery branch costs far less than the front door.

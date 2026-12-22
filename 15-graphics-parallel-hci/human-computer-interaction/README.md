@@ -156,4 +156,27 @@ Command-line tools that suggest the right command, editors with undo, phone apps
 | What is a heuristic evaluation? | Expert inspection against usability rules of thumb |
 | What is the design loop? | Understand, specify, design, evaluate, repeat |
 
+## Sources
+
+- [Principles of grouping](https://en.wikipedia.org/wiki/Principles_of_grouping): Gestalt grouping principles
+- [NN/g: common region](https://www.nngroup.com/articles/common-region/): the common region principle
+- [NN/g: how users read on the web](https://www.nngroup.com/articles/how-users-read-on-the-web/): scanning
+- [NN/g: confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/): overused dialogs stop protecting
+- [NN/g: change blindness](https://www.nngroup.com/articles/change-blindness-definition/): missed changes
+- [The Magical Number Seven, Plus or Minus Two](https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two): Miller's 1956 paper
+- [Cowan, The magical number 4 in short-term memory](https://pubmed.ncbi.nlm.nih.gov/11515286/): about four chunks
+- [Kempton, Two theories of home heat control](https://doi.org/10.1016/s0364-0213(86)80009-x): the valve theory of thermostats
+- [NN/g: the two UX gulfs](https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/): gulfs of execution and evaluation
+- [Don Norman: Signifiers, not affordances](https://jnd.org/signifiers-not-affordances/): Gibson, affordances and signifiers
+- [NN/g: response time limits](https://www.nngroup.com/articles/response-times-3-important-limits/): the 0.1, 1 and 10 second guides
+- [MacKenzie: Fitts' law](https://www.yorku.ca/mack/hhci2018.html): the Shannon formulation and its history
+- [Fitts's law](https://en.wikipedia.org/wiki/Fitts%27s_law): the 1954 paper and screen edges
+- [Hick's law](https://en.wikipedia.org/wiki/Hick%27s_law): the formula, entropy form and limits for searching lists
+- [NN/g: ten usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/): Nielsen's 1994 list
+- [NN/g: how to conduct a heuristic evaluation](https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/): independent review then merging
+- [NN/g: preventing slips](https://www.nngroup.com/articles/slips/): slips and mistakes
+- [NIST: human centred design](https://www.nist.gov/itl/iad/human-centered-technologies/human-factors-human-centered-design): ISO 9241-210 and its four activities
+- [Design Council: the Double Diamond](https://www.designcouncil.org.uk/our-resources/the-double-diamond/): discover, define, develop, deliver
+- [Deceptive patterns](https://en.wikipedia.org/wiki/Dark_pattern): dark patterns and their regulation
+
 Back to the [part overview](../README.md).

@@ -153,4 +153,20 @@ Use consensus for the small amount of data that must never disagree (configurati
 | How is membership changed safely? | One server at a time or by joint consensus, with new servers first catching up as learners. |
 | How are reads made linearisable? | Through the log, by ReadIndex (a heartbeat round), or by a lease that assumes bounded clock drift. |
 
+## Sources
+
+- [In Search of an Understandable Consensus Algorithm (Raft, extended)](https://raft.github.io/raft.pdf): the algorithm, commit rule, snapshots and joint consensus
+- [Impossibility of Distributed Consensus with One Faulty Process (FLP)](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf): the FLP result
+- [raft-dev: bug in single-server membership changes (Ongaro)](https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E): the single-server change bug and its fix
+- [etcd API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/): linearisable and serialisable reads
+- [etcd: learner design](https://etcd.io/docs/v3.5/learning/design-learner/): why new members join as learners
+- [etcd FAQ](https://etcd.io/docs/v3.5/faq/): etcd uses Raft; quorum sizes
+- [Operating etcd clusters for Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/): Kubernetes state in etcd
+- [Consul consensus](https://developer.hashicorp.com/consul/docs/concept/consensus): Consul servers use Raft
+- [ZooKeeper internals (3.4.4)](https://zookeeper.apache.org/doc/r3.4.4/zookeeperInternals.html): Zab
+- [TiKV: multi-Raft](https://tikv.org/deep-dive/scalability/multi-raft/): TiDB storage, one Raft group per region
+- [CockroachDB: replication layer](https://docs.cockroachlabs.com/docs/stable/architecture/replication-layer): one Raft group per range
+- [Spanner: Google's Globally-Distributed Database](https://research.google.com/archive/spanner-osdi2012.pdf): Paxos groups in Spanner
+- [Fault-Tolerant Replication with Pull-Based Consensus in MongoDB](https://www.usenix.org/conference/nsdi21/presentation/zhou): MongoDB's Raft-derived protocol
+
 Back to the [part overview](../README.md).

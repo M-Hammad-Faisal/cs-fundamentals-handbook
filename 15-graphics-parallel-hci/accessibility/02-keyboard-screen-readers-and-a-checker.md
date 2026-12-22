@@ -351,7 +351,7 @@ Both problems are real and both pass. A sensible routine:
 - Adding `aria-label` to elements that cannot be named, such as a plain `div`, where it may be ignored.
 - Believing "no errors" from a tool means "accessible".
 
-## 11. Two real-world examples
+## 11. Two real-world examples (illustrative)
 
 **Example 1: The unreachable menu.** A shop's category menu opened on mouse hover only. Keyboard users could not reach most products. Turning each heading into a `button` with `aria-expanded`, closing on Escape, solved it.
 

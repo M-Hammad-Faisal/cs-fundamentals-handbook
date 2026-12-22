@@ -203,4 +203,16 @@ Plan for **recovery** as well as protection. A key that is lost with no backup m
 | Where should keys be stored? | In a secrets manager, KMS or HSM, never in source code; plan rotation, revocation and recovery. |
 | Can Python wipe a key from memory? | Only partly: `bytes` are immutable and copies are everywhere, so limit where secrets exist rather than rely on zeroing. |
 
+## Sources
+
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html): cost parameters, salts, bcrypt 72-byte limit
+- [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html): no periodic password changes
+- [RFC 9106: Argon2](https://www.rfc-editor.org/rfc/rfc9106.html): Argon2id and a 128-bit salt
+- [RFC 5869: HKDF](https://www.rfc-editor.org/rfc/rfc5869): extract, expand, output limit, test vectors
+- [RFC 3394](https://www.rfc-editor.org/rfc/rfc3394): AES Key Wrap
+- [RFC 5649](https://www.rfc-editor.org/rfc/rfc5649): AES Key Wrap with Padding
+- [NIST SP 800-57 Part 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf): comparable security strengths
+- [Python: random](https://docs.python.org/3/library/random.html): Mersenne Twister is not for security
+- [NASA: the universe](https://science.nasa.gov/universe/overview/): age of about 13.8 billion years
+
 Back to the [part overview](../README.md).

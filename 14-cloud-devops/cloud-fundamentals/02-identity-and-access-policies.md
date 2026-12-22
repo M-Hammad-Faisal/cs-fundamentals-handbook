@@ -228,7 +228,7 @@ Permission to edit permissions deserves special care: a principal that can attac
 
 - There are more layers: organisation guardrails, identity policies, resource policies (attached to the resource itself), boundaries and session limits.
 - Access between two accounts usually needs a yes from **both** sides.
-- Providers offer policy simulators and logs of every API call. Use them instead of guessing.
+- Providers offer policy simulators and logs of API calls. Use them instead of guessing, and check what is logged: AWS CloudTrail, for example, does not record data events by default.
 - Policy changes can take a short while to apply everywhere.
 
 ## 10. Common mistakes

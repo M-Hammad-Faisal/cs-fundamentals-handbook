@@ -296,6 +296,8 @@ Most systems combine them: a role gates the feature and attribute checks gate th
 
 ## 11. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: The relayed code.** A user received a message about a locked account and followed it to a copy of the login page. The copy forwarded the password and the TOTP code to the real site within seconds and kept the resulting session. TOTP worked as designed; it simply does not know which site you typed the code into. Moving administrators to passkeys closed this route.
 
 **Example 2: The approval loop.** An expenses tool gave every manager the "approve" permission. One manager could submit a claim and approve it themselves, which the role check happily allowed. Adding the attribute rule "approver is not the creator", plus an amount limit, fixed it without inventing new roles.

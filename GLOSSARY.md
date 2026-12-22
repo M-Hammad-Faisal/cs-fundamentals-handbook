@@ -26,6 +26,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Anycast**: Announcing the same address from many places so routing delivers each client to the nearest server. [Learn more](07-networking/routing/01-routing-protocols.md)
 - **API**: Application Programming Interface: the set of operations a piece of software offers to other programs. [Learn more](07-networking/dns-http/README.md)
 - **Approximation algorithm**: A fast algorithm for a hard problem with a proven bound on how far its answer can be from the best one. [Learn more](01-complexity/theory-of-computation/02-turing-machines-decidability-and-np.md)
+- **Architecture decision record (ADR)**: A short record of one significant decision, its context and consequences. [Learn more](16-software-architecture/views-and-decision-records/README.md)
 - **Argument / parameter**: A parameter is a name in a function definition; an argument is the value passed when calling it. [Learn more](00-foundations/python-fundamentals/03-functions.md)
 - **ARIA**: Attributes that add roles, names and states for assistive technology, without adding behaviour. [Learn more](15-graphics-parallel-hci/accessibility/02-keyboard-screen-readers-and-a-checker.md)
 - **Arithmetic intensity**: Operations performed per byte moved to or from memory. [Learn more](15-graphics-parallel-hci/gpu-computing/02-memory-coalescing-and-transfer.md)
@@ -81,6 +82,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 
 ## C
 
+- **C4 model**: Four zoom levels for describing software: context, container, component, code. [Learn more](16-software-architecture/views-and-decision-records/01-views-diagrams-and-adrs.md)
 - **Cache**: Fast storage for recently or frequently used data to avoid slower work. [Learn more](09-interview-playbook/system-design-basics/README.md)
 - **Cache line**: The unit (usually 64 bytes) in which memory is moved into the CPU cache. [Learn more](00-foundations/computer-basics/cpu-caches-and-memory-hierarchy.md)
 - **Cache stampede**: Many concurrent requests miss an expired hot key at once and overload the database; prevented by single-flight. [Learn more](09-interview-playbook/system-design-basics/03-caching-failure-modes-and-reliability.md)
@@ -93,6 +95,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Certificate (TLS)**: A document binding a public key to an identity such as a domain name, signed by a certificate authority. [Learn more](07-networking/tls-security/01-cryptography-and-tls-lab.md)
 - **cgroup (control group)**: A Linux kernel feature that limits and accounts for the resources (memory, CPU, processes, I/O) used by a group of processes. [Learn more](06-operating-systems/containers/01-containers-and-namespaces.md)
 - **Chain rule**: The derivative of f(g(x)) is f'(g(x)) * g'(x); the basis of backpropagation. [Learn more](00-foundations/math-for-cs/calculus-and-gradients.md)
+- **Change data capture**: Publishing inserts, updates and deletes from a data store in order, so copies can follow. [Learn more](16-software-architecture/data-architecture/01-ownership-pipelines-and-change-data-capture.md)
 - **Characterization test**: A test that records what existing code does now, so it can be refactored safely. [Learn more](00-career-path/engineering-practice.md)
 - **Chinese remainder theorem**: Remainders modulo pairwise coprime numbers determine a number modulo their product. [Learn more](03-algorithms/number-theory/01-number-theory-for-programmers.md)
 - **Chomsky hierarchy**: The ladder of language classes (regular, context-free, context-sensitive, recursively enumerable) and the machines that recognise them. [Learn more](01-complexity/theory-of-computation/01-automata-languages-and-grammars.md)
@@ -125,6 +128,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Control loop**: A process that repeatedly compares desired with actual state and acts on the difference. [Learn more](14-cloud-devops/container-orchestration/01-objects-control-loops-and-scheduling.md)
 - **Convex hull**: The smallest convex polygon containing a set of points; computed in `O(n log n)` by a sorted scan such as Andrew's monotone chain. [Learn more](03-algorithms/computational-geometry/02-convex-hulls-and-closest-pairs.md)
 - **Convoy effect**: Short jobs stuck waiting behind one long job in a non-preemptive first-come-first-served queue. [Learn more](06-operating-systems/scheduling/01-scheduling-simulator.md)
+- **Conway's law**: Systems tend to mirror the communication structure of the organisation that designs them. [Learn more](16-software-architecture/teams-and-architecture/README.md)
 - **Cookie**: A small piece of data a server asks the browser to store and send back. [Learn more](07-networking/dns-http/README.md)
 - **Coprime**: Two integers whose greatest common divisor is 1. [Learn more](03-algorithms/number-theory/01-number-theory-for-programmers.md)
 - **Copy-on-write**: Sharing memory pages until one side writes, then copying just that page; makes `fork` cheap. [Learn more](06-operating-systems/memory-virtual-memory/01-paging-and-address-translation.md)
@@ -132,6 +136,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Count to infinity**: A distance-vector failure where routers keep raising a dead route's cost one step at a time while packets loop. [Learn more](07-networking/routing/01-routing-protocols.md)
 - **Count-min sketch**: A small grid of counters that estimates item frequencies in a stream; it never undercounts. [Learn more](03-algorithms/randomized-algorithms/02-sampling-shuffling-and-sketches.md)
 - **Counting sort**: A non-comparison sort that counts occurrences of small integer keys; runs in O(n + k). [Learn more](03-algorithms/sorting/03-linear-time-sorts-and-timsort.md)
+- **Coupling**: How much one part must change, wait or fail because of another. [Learn more](16-software-architecture/architecture-styles/README.md)
 - **Coupling / cohesion**: Coupling is how much modules depend on each other; cohesion is how well a module's parts belong together. [Learn more](04-oop/composition-design/README.md)
 - **Covering index**: An index that contains every column a query needs, so the table is never read. [Learn more](05-databases/indexes-query-plans/01-indexes-lab.md)
 - **CPU**: The processor that executes instructions. [Learn more](00-foundations/computer-basics/how-computers-work.md)
@@ -202,6 +207,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Feature flag**: A condition read from configuration that turns behaviour on or off without deploying. [Learn more](14-cloud-devops/deployment-strategies/02-feature-flags-database-changes-and-rollback.md)
 - **Fencing token**: An increasing number issued with each lease so a resource can reject requests from a stale leader. [Learn more](11-distributed-systems/leader-election-and-leases/02-fencing-tokens-and-distributed-locks.md)
 - **Fenwick tree**: A compact structure for prefix sums with point updates in O(log n) (binary indexed tree). [Learn more](02-data-structures/trees/04-segment-and-fenwick-trees.md)
+- **Fitness function**: An automatic check that an architectural quality or rule still holds. [Learn more](16-software-architecture/evolution-and-migration/02-fitness-functions-legacy-and-build-vs-buy.md)
 - **Fitts's law**: A model of pointing time based on target distance and width. [Learn more](15-graphics-parallel-hci/human-computer-interaction/01-how-people-perceive-and-act.md)
 - **Fixed timestep**: Advancing a simulation in equal steps regardless of display speed. [Learn more](15-graphics-parallel-hci/game-loops/01-the-loop-and-time.md)
 - **Fixture**: A pytest function that supplies and cleans up what a test needs, injected by parameter name. [Learn more](08-modern-python/testing-in-depth/01-pytest-mocking-and-property-testing.md)
@@ -345,10 +351,12 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Mipmap**: Pre-shrunk copies of a texture, chosen by distance to reduce aliasing. [Learn more](15-graphics-parallel-hci/shading-and-colour/02-interpolation-and-textures.md)
 - **Mock**: A stand-in object that records how it was used and returns scripted results, replacing a real dependency in a test. [Learn more](08-modern-python/testing-in-depth/01-pytest-mocking-and-property-testing.md)
 - **Modular inverse**: For b mod m, the number b^-1 with b * b^-1 = 1 (mod m); exists when gcd(b, m) = 1. [Learn more](03-algorithms/number-theory/01-number-theory-for-programmers.md)
+- **Modular monolith**: One deployment split into capability modules with enforced public interfaces. [Learn more](16-software-architecture/architecture-styles/01-dividing-and-connecting-a-system.md)
 - **Monotonic stack**: A stack kept sorted so each element is pushed and popped once; solves next-greater-element problems in O(n). [Learn more](02-data-structures/stacks-queues/03-stack-and-queue-applications.md)
 - **Monte Carlo method**: Estimating a quantity by random sampling; the error shrinks like 1 / sqrt(n). [Learn more](00-foundations/math-for-cs/probability-distributions-and-bayes.md)
 - **MRO**: Method resolution order: the order in which Python searches base classes for an attribute. [Learn more](04-oop/inheritance-mro/README.md)
 - **Multi-Paxos**: Paxos with a stable leader that skips the prepare phase to agree on a sequence of commands. [Learn more](11-distributed-systems/multi-paxos/01-multi-paxos-log-replication.md)
+- **Multi-tenancy**: One system serving several customer organisations while keeping their data apart. [Learn more](16-software-architecture/data-architecture/02-caching-consistency-retention-and-tenancy.md)
 - **Multiplexing**: Interleaving frames of many independent streams on a single connection. [Learn more](07-networking/dns-http/03-http2-and-http3-internals.md)
 - **MVCC / snapshot isolation**: Each transaction reads its own consistent snapshot of the data, so readers and writers do not block each other. [Learn more](05-databases/transactions-acid/01-transactions-lab.md)
 - **MVCC**: Multi-version concurrency control: updates create new row versions so readers and writers do not block each other; each transaction sees a consistent snapshot. [Learn more](05-databases/postgresql/01-postgresql-specific-features.md)
@@ -429,6 +437,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 ## Q
 
 - **Quadtree**: A tree that recursively splits a plane into four quadrants, adapting to uneven point density. [Learn more](02-data-structures/spatial-structures/03-quadtrees.md)
+- **Quality scenario**: A testable statement of a quality: source, stimulus, environment, response and measure. [Learn more](16-software-architecture/quality-attributes-and-trade-offs/01-scenarios-and-availability.md)
 - **Query optimiser**: The database component that chooses a physical plan (access paths, join order and algorithms) using statistics and a cost model. [Learn more](05-databases/query-execution-and-optimization/03-cost-based-optimiser-and-reading-plans.md)
 - **Queue**: A first-in, first-out collection. [Learn more](02-data-structures/stacks-queues/README.md)
 - **QUIC**: A UDP-based transport with built-in TLS 1.3, independent streams, connection IDs and migration, used by HTTP/3. [Learn more](07-networking/dns-http/03-http2-and-http3-internals.md)
@@ -524,6 +533,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **Starvation**: A process or thread that never gets a resource because others always go first; aging is a common cure. [Learn more](06-operating-systems/scheduling/01-scheduling-simulator.md)
 - **State pattern**: An object delegates behavior to a current state object and switches states as events occur, instead of branching on a flag everywhere. [Learn more](09-interview-playbook/worked-problems/02-graph-string-dp-and-design-rounds.md)
 - **Static and dynamic typing**: Static typing checks types before the program runs; dynamic typing checks them while it runs. [Learn more](13-languages-compilers/type-systems/01-type-system-fundamentals.md)
+- **Strangler pattern**: Replacing a system gradually by routing one capability at a time from old code to new. [Learn more](16-software-architecture/evolution-and-migration/01-compatibility-and-strangler-migration.md)
 - **Strategy pattern**: Putting an interchangeable algorithm behind an interface so the caller can swap it without changing its own code. [Learn more](09-interview-playbook/worked-problems/02-graph-string-dp-and-design-rounds.md)
 - **STRIDE**: A threat-modeling checklist: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. [Learn more](10-security/threat-modeling/01-threat-modeling-and-secure-python.md)
 - **Strongly connected component**: A maximal set of vertices in a directed graph where every vertex can reach every other. [Learn more](03-algorithms/graph-algorithms/02-connectivity-scc-and-flow.md)
@@ -534,6 +544,7 @@ Every important term in the handbook in plain words, with a link to the lesson t
 - **SWIM**: A scalable failure detection and membership protocol using indirect probes and a suspect state. [Learn more](11-distributed-systems/failure-detection/02-swim-and-indirect-probing.md)
 - **Symbolic link**: A small file containing a path to another file; it can dangle if the target is removed. [Learn more](06-operating-systems/file-systems-io/01-file-systems-in-depth.md)
 - **System call**: A controlled request from a user program to the kernel (open, read, fork). [Learn more](06-operating-systems/00-what-is-an-operating-system.md)
+- **System of record**: The one authoritative place for a fact; other copies derive from it. [Learn more](16-software-architecture/data-architecture/01-ownership-pipelines-and-change-data-capture.md)
 - **System Usability Scale (SUS)**: A ten-item questionnaire scored from 0 to 100, not a percentage. [Learn more](15-graphics-parallel-hci/usability-evaluation/02-measuring-usability.md)
 
 ## T

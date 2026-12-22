@@ -163,7 +163,7 @@ Names show typical, not exclusive, use:
 - **etcd:** leases with a TTL that keys attach to; revision numbers usable as fencing tokens; widely used as the lock and election store behind other systems.
 - **ZooKeeper:** sessions and ephemeral nodes that vanish when the session ends; sequential nodes for lock queues; transaction ids (`zxid`) as ordered numbers.
 - **Kubernetes:** controllers elect a leader by renewing a Lease object stored in etcd; only the holder of the lease acts.
-- **Database failover:** a managed primary and replicas elect a new primary through a consensus store; the old primary is "fenced" so it cannot accept writes (sometimes by cutting its storage or network).
+- **Database failover:** Patroni, for example, keeps a leader key for PostgreSQL in a distributed configuration store and can use a watchdog that resets a stuck old primary so it cannot keep accepting writes (a form of fencing).
 - **Chubby-style lock services:** the original idea of a small, highly available lock service that big systems use for election and configuration (as described in Google's published design, summarised loosely here).
 - **Distributed file systems and schedulers:** a single coordinator or name server is elected and replaced with the same lease pattern.
 
@@ -196,5 +196,18 @@ Names show typical, not exclusive, use:
 | Where must the token be checked? | At the resource, never only by the holder. |
 | Is a TTL lock safe for correctness? | Not alone: add fencing tokens or conditional writes from a store with one agreed order. |
 | Why do real systems avoid bully and ring elections? | They assume perfect failure detection and no partitions; leases and quorums do not. |
+
+## Sources
+
+- [Distributed Locks with Redis](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/): Redlock
+- [How to do distributed locking (Kleppmann)](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html): the critique and fencing tokens
+- [Is Redlock safe? (antirez)](https://antirez.com/news/101): the reply
+- [etcd API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/): leases and revisions
+- [ZooKeeper data model](https://zookeeper.apache.org/doc/current/developer/programmers-guide/data-model/): ephemeral and sequential nodes, zxid
+- [Kubernetes: Leases](https://kubernetes.io/docs/concepts/architecture/leases/): leader election with Lease objects
+- [The Chubby Lock Service (Burrows)](https://research.google.com/archive/chubby-osdi06.pdf): a lock service used to elect primaries
+- [Patroni: watchdog support](https://patroni.github.io/latest/watchdog.html): database failover and fencing
+- [MongoDB: replica set elections](https://www.mongodb.com/docs/manual/core/replica-set-elections/): majority-vote elections
+- [In Search of an Understandable Consensus Algorithm (Raft, extended)](https://raft.github.io/raft.pdf): randomised election timeouts and majority votes
 
 Back to the [part overview](../README.md).

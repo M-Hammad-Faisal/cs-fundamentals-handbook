@@ -30,7 +30,7 @@
 - **How does a router choose between two matching routes?** The longest (most specific) prefix wins.
 - **Why leave unused blocks in an address plan?** For new tiers or zones; resizing later is hard.
 - **What does a NAT gateway remember, and why?** The mapping from public port to private address and port, so replies reach the right machine.
-- **Why can NAT run out of ports?** Each connection to a destination uses a port, and there are about 65 thousand per address.
+- **Why can NAT run out of ports?** Each connection to a destination uses a port, and there are about 65 thousand per address, and a provider may allow fewer.
 - **Is peering transitive?** Usually not.
 - **What does stateful mean for a firewall?** It remembers allowed connections and permits their replies.
 - **Which of the two supports deny rules?** The network ACL.

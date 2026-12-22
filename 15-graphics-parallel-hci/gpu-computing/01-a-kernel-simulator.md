@@ -241,7 +241,7 @@ Sorting work by length is a common trick (ray tracing renderers, for example, re
 - Forgetting the bounds guard when `n` is not a multiple of the block size.
 - Judging speed from a simulator like this one.
 
-## 9. Two real-world examples
+## 9. Two real-world examples (illustrative)
 
 ### Example 1: Brightening a photo
 Each pixel is independent, needs the same arithmetic and reads neighbouring memory in order. One thread per pixel is a near-ideal GPU job, if the image is large enough to repay the copying ([next lesson](02-memory-coalescing-and-transfer.md)).

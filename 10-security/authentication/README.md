@@ -162,4 +162,15 @@ A short design checklist:
 | RBAC versus ABAC? | RBAC decides by role; ABAC decides by attributes of the user, resource, action and context. |
 | What does PKCE protect against? | A stolen authorization code: it cannot be exchanged without the matching code verifier. |
 
+## Sources
+
+- [OWASP Top 10:2025](https://top10.owasp.org/2025): broken access control ranked first
+- [RFC 4226: HOTP](https://www.rfc-editor.org/rfc/rfc4226): the algorithm and its test values
+- [RFC 6238: TOTP](https://www.rfc-editor.org/rfc/rfc6238): 30-second steps, SHA-256/512 variants, accept a code once
+- [RFC 7636: PKCE](https://www.rfc-editor.org/rfc/rfc7636): the S256 challenge and its example
+- [RFC 9700: OAuth 2.0 security](https://www.rfc-editor.org/rfc/rfc9700): refresh token rotation and reuse
+- [OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html): ID token checks: issuer, audience, expiry, nonce
+- [MDN: Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie): SameSite behaviour
+- [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b.html): one-time codes are not phishing-resistant
+
 Back to the [part overview](../README.md).

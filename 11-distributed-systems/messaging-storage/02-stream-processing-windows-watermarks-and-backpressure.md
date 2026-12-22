@@ -274,7 +274,7 @@ A real consumer also waits between retries, with **exponential backoff and jitte
 
 ## 9. What changes in real systems
 
-- **Engines:** Apache Flink, Kafka Streams, Spark Structured Streaming and Apache Beam provide windows, watermarks, state and checkpoints. Their defaults and names differ; read the documentation of the one you use.
+- **Engines:** Apache Flink and Spark Structured Streaming provide windows, watermarks, state and checkpoints; Apache Beam has windows and watermarks; Kafka Streams has windows and state but uses stream time and a grace period instead of watermarks. Their defaults and names differ; read the documentation of the one you use.
 - **State size:** state per key and window can outgrow memory, so engines keep it in an embedded store (often an [LSM tree](01-logs-queues-and-lsm-trees.md)) and expire it.
 - **Watermarks** are generated per source partition and combined by taking the minimum.
 - **Managed queues** often build in dead-lettering: you configure a maximum receive count and a target queue.
@@ -293,9 +293,9 @@ A real consumer also waits between retries, with **exponential backoff and jitte
 
 ## 11. Two real-world examples
 
-**Example 1: The quiet-night dip.** A dashboard of orders per minute showed a dip followed by a spike whenever a mobile network had trouble. Nothing had happened to sales: the chart was bucketed by arrival time. Bucketing by event time with a watermark, and updating recent buckets, removed the false alarm.
+**Example 1: The quiet-night dip** (an illustrative scenario). A dashboard of orders per minute showed a dip followed by a spike whenever a mobile network had trouble. Nothing had happened to sales: the chart was bucketed by arrival time. Bucketing by event time with a watermark, and updating recent buckets, removed the false alarm.
 
-**Example 2: The stuck partition.** A service stopped updating some customers while others were fine. One partition's lag was rising: a record with an unexpected field crashed the handler, which restarted and read the same offset again. Adding bounded retries and a dead-letter queue released the partition, and the parked record showed exactly which producer to fix.
+**Example 2: The stuck partition** (an illustrative scenario). A service stopped updating some customers while others were fine. One partition's lag was rising: a record with an unexpected field crashed the handler, which restarted and read the same offset again. Adding bounded retries and a dead-letter queue released the partition, and the parked record showed exactly which producer to fix.
 
 ## 12. Practice
 

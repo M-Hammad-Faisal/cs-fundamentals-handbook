@@ -333,7 +333,7 @@ You usually need consensus only for a **small amount of critical data**; bulk da
 
 ## 9. Two real-world examples
 
-**Example 1: The split brain that was not.** A team ran two database servers with a script that promoted the standby when the primary stopped answering. A network hiccup made both think the other was down; both accepted writes, and reconciling the data took days. A three-node etcd-backed election (a majority is required, so only one side can win) replaced the script.
+**Example 1: The split brain that was not** (an illustrative scenario). A team ran two database servers with a script that promoted the standby when the primary stopped answering. A network hiccup made both think the other was down; both accepted writes, and reconciling the data took days. A three-node etcd-backed election (a majority is required, so only one side can win) replaced the script.
 
 **Example 2: Kubernetes' brain.** All cluster state lives in etcd, a Raft group of 3 or 5 nodes. When one control-plane machine is lost, the cluster keeps working because a majority remains; if two of three are lost, the API stops accepting changes (the cluster keeps running existing workloads, but cannot change), which is safety chosen over availability.
 

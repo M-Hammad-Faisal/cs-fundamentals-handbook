@@ -316,7 +316,7 @@ A fixed depth limit throws away some light (a small **bias**); more depth costs 
 - Not skipping boxes farther than the current closest hit.
 - Forgetting to rebuild or refit the BVH after objects move.
 
-## 9. Two real-world examples
+## 9. Two real-world examples (illustrative)
 
 **Example 1: A film frame.** An artist previews a shot with a handful of samples to check composition, then renders the final frame with far more. The preview is noisy but unbiased enough to judge lighting.
 

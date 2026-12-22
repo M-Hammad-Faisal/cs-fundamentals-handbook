@@ -41,7 +41,7 @@ A shorter prefix means a bigger block. Plan ranges that do not overlap with othe
 
 ## 3. Subnets and zones
 
-Each subnet lives in one zone. Repeat each tier in several zones so that losing a zone leaves the others working.
+In AWS each subnet lives in one zone; in Azure and Google Cloud a subnet can span the zones of its region. In every case, run each tier in several zones so that losing one leaves the others working. The layout below follows the AWS style.
 
 | Subnet | Holds | Default route |
 |--------|-------|---------------|
@@ -128,7 +128,7 @@ A **timeout** often points to a dropped packet (route or filter); **connection r
 - Overlapping or tiny address ranges.
 - Admin ports open to `0.0.0.0/0`.
 - Forgetting return traffic in network ACLs.
-- One NAT gateway for all zones.
+- One zonal NAT gateway serving all zones (AWS also offers a regional NAT gateway that spans zones).
 - Assuming peering is transitive.
 - DNS not updated for a private endpoint.
 
@@ -151,5 +151,23 @@ A **timeout** often points to a dropped packet (route or filter); **connection r
 | What is a private endpoint? | A private address in your network for a service. |
 | What does a mesh add? | Encryption, identity, retries and metrics between services via proxies. |
 | Timeout or refused? | Timeout suggests a drop; refused suggests nothing is listening. |
+
+## Sources
+
+- [RFC 1918](https://datatracker.ietf.org/doc/html/rfc1918): private address blocks
+- [AWS VPC: subnet sizing](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html): reserved addresses
+- [AWS VPC: subnets](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html): one zone per subnet and public subnets
+- [Azure virtual networks overview](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview): Azure subnets span zones
+- [Azure virtual network FAQ](https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq): reserved addresses and non-transitive peering
+- [Google Cloud: subnets](https://docs.cloud.google.com/vpc/docs/subnets): subnets are regional
+- [AWS NAT gateway basics](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html): connection limits and per-zone advice
+- [AWS regional NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html): NAT spanning zones
+- [AWS egress-only internet gateway](https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html): outbound-only IPv6
+- [AWS VPC peering basics](https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html): no transitive or overlapping peering
+- [AWS VPC: infrastructure security](https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html): security groups versus network ACLs
+- [AWS VPC: custom network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html): ephemeral ports
+- [Elastic Load Balancing: how it works](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html): health checks and layer 4 versus 7
+- [AWS PrivateLink: access AWS services](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html): private endpoints and DNS
+- [Istio: data plane modes](https://istio.io/latest/docs/overview/dataplane-modes/): sidecar and ambient mesh, mutual TLS
 
 Back to the [part overview](../README.md).

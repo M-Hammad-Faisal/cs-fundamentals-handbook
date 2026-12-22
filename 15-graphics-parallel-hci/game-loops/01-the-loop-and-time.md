@@ -262,7 +262,7 @@ One subtlety: with a fast display, a frame may run no update. If you read "was t
 
 ## 8. What changes in real systems
 
-- **Vertical sync (vsync)** makes the display wait for the screen's refresh, so frame times snap to multiples of the refresh interval.
+- **Vertical sync (vsync)** makes the display wait for the screen's refresh, so frame times tend to snap to multiples of the refresh interval.
 - **Engines** often offer both loops: a fixed-rate one for physics and a per-frame one for animation and cameras. Check your engine's documentation for which is which.
 - **Browsers** call a function once per refresh through `requestAnimationFrame`. The sketch below is not run here:
 
@@ -290,7 +290,7 @@ requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); });
 - Changing the game state inside `render`, which makes behaviour depend on frame rate again.
 - Using a wall clock that can jump (date and time) instead of a monotonic one.
 
-## 10. Two real-world examples
+## 10. Two real-world examples (illustrative)
 
 ### Example 1: A platform game that is harder on new hardware
 A small game moves everything per frame and was tested on a 60 Hz screen. On a 120 Hz screen it runs at double speed. Switching to a fixed timestep with interpolation makes it play the same on both.

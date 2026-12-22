@@ -270,6 +270,8 @@ If tokens last 8 hours (480 minutes) a thief at minute 30 keeps the token for an
 
 ## 8. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: A stolen laptop.** An employee's laptop is stolen with the VPN client installed. Under the old model, whoever holds it is "on the network" and can browse the file servers. Under a zero-trust model the device's certificate and posture are checked on each request, the disk is encrypted, the credential was issued minutes ago and has expired, and the account's access is revoked as soon as the loss is reported. The thief gets, at most, a login screen. The harm is bounded by short lifetimes, device checks and the ability to revoke.
 
 **Example 2: A contractor with too much access.** A contractor is added to a broad `engineering` group for one project and keeps it for a year. A review of granted versus used access shows the grant was never used after the first month. The team replaces broad groups with time-boxed grants, adds an explicit rule that contractors cannot reach production secrets, and logs every access. The attacker who later phishes that contractor finds an account that cannot reach anything sensitive.

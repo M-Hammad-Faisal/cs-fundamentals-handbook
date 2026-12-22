@@ -53,6 +53,7 @@ PARTS = [
     ("14", "14 Cloud and DevOps", "14-cloud-devops", "How software is delivered to rented infrastructure and kept running.",
      ["cloud-fundamentals", "cloud-networking", "infrastructure-as-code", "ci-cd-pipelines", "deployment-strategies", "container-orchestration", "serverless", "monitoring-and-alerting", "autoscaling-and-disaster-recovery", "cloud-cost-management"]),
     ("15", "15 Graphics, parallel computing and HCI", "15-graphics-parallel-hci", "Pixels, processors and people.", ["transforms-and-cameras", "rasterization", "shading-and-colour", "ray-tracing", "game-loops", "gpu-computing", "parallel-algorithms", "human-computer-interaction", "accessibility", "usability-evaluation"]),
+    ("16", "16 Software architecture", "16-software-architecture", "Decisions that are costly to change.", ["quality-attributes-and-trade-offs", "views-and-decision-records", "architecture-styles", "event-driven-architecture", "data-architecture", "evolution-and-migration", "teams-and-architecture"]),
 ]
 
 NOT_LESSONS = {"README.md", "exercises.md", "summary.md"}

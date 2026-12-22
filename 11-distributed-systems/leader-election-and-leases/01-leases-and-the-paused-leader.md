@@ -194,7 +194,7 @@ With `TTL = interval` the leader has **no chance** to renew in time: every cycle
 |---|---|---|---|
 | about 1x | none | never | constant spurious failovers |
 | about 2x | 0 or 1 | quiet, low-loss network | fast failover, little tolerance |
-| about 3x | 1 or 2 | common default | balanced |
+| about 3x | 1 or 2 | a starting point (rule of thumb) | balanced |
 | 5x or more | 3 or more | lossy or busy networks, long GC pauses | slow failover: gap is up to the TTL |
 
 A **spurious failover** is not free. The healthy leader steps down or is deposed, a new leader warms its caches, in-flight work is repeated. Equally, a longer TTL is not free: after a real crash nobody is in charge for up to a whole TTL. So choose from the requirements: the longest tolerable leaderless gap sets an **upper bound**, the network's loss and the longest realistic process pause set a **lower bound**. If they do not leave room, the design needs a faster detector or a leader that tolerates the gap, not an impossible TTL.
@@ -256,9 +256,9 @@ These precautions handle **drift**. They do not handle a **pause** or a **clock 
 
 ## 9. Two real-world examples
 
-**Example 1: The scheduler that ran every job twice.** A team ran a job scheduler on three machines with one leader chosen by a lease with a 30-second TTL, renewed every 10 seconds. During a long garbage-collection pause on the leader, renewals stopped; the lease expired and a second machine took over and started the day's jobs. The first machine woke up in the middle of dispatching and carried on, so jobs ran twice. Lengthening the TTL only made the outages after real crashes longer. The fix was to pass the lease's token to the job store, which rejected dispatches carrying an older token, so the old leader's late work simply failed.
+**Example 1: The scheduler that ran every job twice** (an illustrative scenario). A team ran a job scheduler on three machines with one leader chosen by a lease with a 30-second TTL, renewed every 10 seconds. During a long garbage-collection pause on the leader, renewals stopped; the lease expired and a second machine took over and started the day's jobs. The first machine woke up in the middle of dispatching and carried on, so jobs ran twice. Lengthening the TTL only made the outages after real crashes longer. The fix was to pass the lease's token to the job store, which rejected dispatches carrying an older token, so the old leader's late work simply failed.
 
-**Example 2: A quiet network that was not.** A service picked a 6-second TTL with a renewal every 5 seconds because it never saw a lost renewal in testing. In production a few percent of renewals were delayed under load, and the leader flapped several times a day, each time restarting an expensive warm-up. Moving to renewals every 2 seconds with the same TTL (three attempts per lease) made spurious failovers rare while keeping the worst-case failover at 6 seconds.
+**Example 2: A quiet network that was not** (an illustrative scenario). A service picked a 6-second TTL with a renewal every 5 seconds because it never saw a lost renewal in testing. In production a few percent of renewals were delayed under load, and the leader flapped several times a day, each time restarting an expensive warm-up. Moving to renewals every 2 seconds with the same TTL (three attempts per lease) made spurious failovers rare while keeping the worst-case failover at 6 seconds.
 
 (Both are illustrative composites of well-known failure patterns, not accounts of one specific company.)
 

@@ -159,7 +159,7 @@ for k in (0, 1, 2, 3, 5):
 #   5             528        516            4.19
 ```
 
-Each extra helper multiplies the suspicion rate by about `0.59` (the chance a helper path fails at 20% loss), while the **average** number of messages per probe grows slowly (1.80 to 4.19), because helpers are only asked in the unusual case when the direct ping fails. Most probes still cost two messages. Real implementations default to a small `k` (often 3, hedged) and rely on the suspicion stage for the rest.
+Each extra helper multiplies the suspicion rate by about `0.59` (the chance a helper path fails at 20% loss), while the **average** number of messages per probe grows slowly (1.80 to 4.19), because helpers are only asked in the unusual case when the direct ping fails. Most probes still cost two messages. Real implementations use a small `k` (memberlist's LAN default is 3) and rely on the suspicion stage for the rest.
 
 ## 5. Why the load per node stays constant
 
@@ -384,9 +384,9 @@ SWIM-style protocols appear in **HashiCorp's memberlist and Serf**, which underl
 
 ## 10. Two real-world examples
 
-**Example 1: A flaky top-of-rack switch.** One rack's uplink starts dropping a fifth of its packets. In a single-probe design, members elsewhere repeatedly declare healthy rack members dead, and the cluster churns. With SWIM, a probe that fails over the bad link is retried through helpers on other racks and succeeds; the few nodes that stay unreachable are first suspected, and since the nodes themselves are fine, their refutations come through. Operators see a rise in "suspect" events (a useful alert pointing at the rack) instead of an eviction storm.
+**Example 1: A flaky top-of-rack switch** (an illustrative scenario). One rack's uplink starts dropping a fifth of its packets. In a single-probe design, members elsewhere repeatedly declare healthy rack members dead, and the cluster churns. With SWIM, a probe that fails over the bad link is retried through helpers on other racks and succeeds; the few nodes that stay unreachable are first suspected, and since the nodes themselves are fine, their refutations come through. Operators see a rise in "suspect" events (a useful alert pointing at the rack) instead of an eviction storm.
 
-**Example 2: A node that is paused, not dead.** A service with a large heap stops for a few seconds in a garbage-collection pause. Probes find no answer, helpers find none, the node is marked suspect. When the pause ends it sees the suspicion, raises its incarnation and announces it is alive, all before the grace period ends. Nothing is evicted and no data moved. Had the pause outlasted the grace period, the node would have been confirmed dead and would have to rejoin: that is the intended trade-off, and a reason to size the grace period above the longest pause you accept.
+**Example 2: A node that is paused, not dead** (an illustrative scenario). A service with a large heap stops for a few seconds in a garbage-collection pause. Probes find no answer, helpers find none, the node is marked suspect. When the pause ends it sees the suspicion, raises its incarnation and announces it is alive, all before the grace period ends. Nothing is evicted and no data moved. Had the pause outlasted the grace period, the node would have been confirmed dead and would have to rejoin: that is the intended trade-off, and a reason to size the grace period above the longest pause you accept.
 
 (Both are illustrative composites of well-known patterns, not accounts of one specific company.)
 

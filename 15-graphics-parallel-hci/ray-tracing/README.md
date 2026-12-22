@@ -152,4 +152,16 @@ Film and animation rendering, architectural and product images, selected effects
 | What is path tracing? | Averaging random light paths per pixel |
 | How does noise fall? | Roughly `1 / sqrt(samples)` |
 
+## Sources
+
+- [Ray tracing (graphics)](https://en.wikipedia.org/wiki/Ray_tracing_(graphics)): uses in film and games, shadows, reflections
+- [Möller-Trumbore intersection algorithm](https://en.wikipedia.org/wiki/M%C3%B6ller%E2%80%93Trumbore_intersection_algorithm): ray and triangle test
+- [Snell's law](https://en.wikipedia.org/wiki/Snell%27s_law): refraction
+- [Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html): shadow acne and cosine-weighted bounces
+- [PBRT: bounding volume hierarchies](https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies): BVH construction and the surface area heuristic
+- [PBRT: Monte Carlo basics](https://pbr-book.org/4ed/Monte_Carlo_Integration/Monte_Carlo_Basics): error falls as one over the square root of the sample count
+- [PBRT: improving efficiency](https://pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency): Russian roulette
+- [Path tracing](https://en.wikipedia.org/wiki/Path_tracing): next event estimation and noise
+- [DirectX Raytracing announcement](https://devblogs.microsoft.com/directx/announcing-microsoft-directx-raytracing/): GPU acceleration structures and mixing with rasterisation
+
 Back to the [part overview](../README.md).

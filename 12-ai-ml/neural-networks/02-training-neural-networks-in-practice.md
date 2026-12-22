@@ -228,7 +228,7 @@ print(first > last)
 # True
 ```
 
-Even with sigmoid, the first layer now receives at least as much gradient as the last. **Normalisation layers** (batch or layer normalisation) rescale values between layers and help in the same way. **Exploding** gradients are usually tamed with **gradient clipping**: if the gradient's length exceeds a limit, scale it down.
+Even with sigmoid, the first layer now receives at least as much gradient as the last. **Normalisation layers** (batch or layer normalisation) rescale values between layers and also help training stay stable and fast. **Exploding** gradients are usually tamed with **gradient clipping**: if the gradient's length exceeds a limit, scale it down.
 
 ## 7. Regularisation for networks
 
@@ -357,7 +357,7 @@ Gradient descent rediscovered the edge detector. The gradient of a shared weight
 
 - Frameworks such as PyTorch compute all of these gradients; you choose the layers, loss, optimiser and schedule.
 - Common defaults to try first: Adam or AdamW (Adam with weight decay applied separately), He initialisation with ReLU-like activations, batch or layer normalisation.
-- **Fine-tuning** a model already trained on a large data set usually beats training from scratch on a small one.
+- **Fine-tuning** a model already trained on a large data set is often a better start than training from scratch on a small one.
 - GPUs work on whole batches at once, so batch size is often limited by memory.
 - Results change a little with the random seed and the hardware; compare several runs.
 
@@ -372,6 +372,8 @@ Gradient descent rediscovered the edge detector. The gradient of a shared weight
 - Not checking the first loss: for `C` balanced classes it should be near `ln C`.
 
 ## 11. Two real-world examples
+
+Both are made-up scenarios chosen to show the method.
 
 **Example 1: A loss that will not move.** An engineer's image classifier with ten classes starts at a loss near 2.3 and stays there. That is `ln 10`, pure guessing. They try to overfit a single batch of 16 images first; when that fails too, the bug is in the pipeline (labels shuffled separately from images), not in the network size.
 

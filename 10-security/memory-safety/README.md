@@ -162,4 +162,12 @@ In every case, keep the input, shrink it, and add it to the tests (see [fuzzing]
 | What removes the whole bug class? | A memory-safe language (checks or compile-time ownership); unsafe code and native extensions remain. |
 | Which tools find these bugs before attackers? | Sanitisers and fuzzing in testing (see [the next topic](../fuzzing-and-memory-safe-languages/README.md)). |
 
+## Sources
+
+- [CWE-676](https://cwe.mitre.org/data/definitions/676.html): strcpy and similar functions are restricted by some projects
+- [Microsoft: /GS](https://learn.microsoft.com/en-us/cpp/build/reference/gs-buffer-security-check): stack check on by default
+- [Chromium: memory safety](https://www.chromium.org/Home/chromium-security/memory-safety/): large share of serious bugs are memory-safety bugs
+- [Android memory safety, 2024](https://security.googleblog.com/2024/09/eliminating-memory-safety-vulnerabilities-Android.html?m=1): vulnerability share and the move to safer languages
+- [AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html): heap and stack error detection
+
 Back to the [part overview](../README.md).

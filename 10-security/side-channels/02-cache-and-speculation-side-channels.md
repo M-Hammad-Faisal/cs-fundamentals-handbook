@@ -286,7 +286,7 @@ The fixes were a mix of operating-system changes (making kernel memory unmapped 
 
 - **Rowhammer:** on some DRAM chips, repeatedly reading neighbouring memory rows has been shown to flip bits in adjacent rows, which can break isolation with no software bug; mitigations include refresh-rate changes, error-correcting memory and hardware defences, with varying success.
 - **Power and electromagnetic analysis:** the power a chip draws, or the radio emissions it makes, depend on the data it processes. Smart cards and hardware security devices are tested against this.
-- **Acoustic channels:** the faint noise of electronic components, or of keystrokes, has been shown to carry information in research settings.
+- **Acoustic channels:** the faint noise of electronic components has been shown to carry information in research settings.
 - **Network traffic analysis and compression oracles:** see the table in the [concept page](README.md).
 
 These all follow the same pattern as this lesson: a physical or microarchitectural effect that depends on a secret, and an observer who measures it.
@@ -310,6 +310,8 @@ These all follow the same pattern as this lesson: a physical or microarchitectur
 - Treating one mitigation as complete: defence is layered (software, OS, hardware, isolation).
 
 ## 11. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A shared cloud host.** Two customers run virtual machines on the same physical server. One customer's code repeatedly primes the shared last-level cache and times its reads; the other customer's workload decrypts data with a table-based routine. In a lab, researchers have shown that this kind of cache probing can leak key material across such boundaries under suitable conditions. Providers respond with scheduling and isolation controls for sensitive tenants, and the library vendor responds with a constant-time implementation that has no secret-dependent lookups, so there is nothing to probe.
 

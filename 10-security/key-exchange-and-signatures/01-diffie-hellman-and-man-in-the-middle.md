@@ -291,7 +291,7 @@ Forward secrecy is why **TLS 1.3 requires ephemeral key exchange**, and why TLS 
 - **The shared secret goes through HKDF** with a label that includes both public values and the protocol name (the handshake *transcript*), never raw into a cipher.
 - **Authentication comes from certificates and signatures** (or pre-shared keys, or a trusted first contact then key pinning as SSH does with `known_hosts`).
 - **Protocols are not invented per application.** TLS 1.3, SSH, WireGuard and Noise-based designs combine these pieces with great care; application code uses them.
-- **Quantum computers:** a large enough quantum computer would break finite-field and elliptic-curve Diffie-Hellman, and standards bodies have been standardising replacement algorithms (some TLS deployments already combine a classical and a post-quantum exchange); use the library support that exists rather than building anything.
+- **Quantum computers:** a large enough quantum computer would break finite-field and elliptic-curve Diffie-Hellman, and NIST published its first post-quantum standards, including the ML-KEM key-encapsulation mechanism, in 2024 (some TLS deployments already combine a classical and a post-quantum exchange); use the library support that exists rather than building anything.
 
 ## 10. Common mistakes
 
@@ -305,6 +305,8 @@ Forward secrecy is why **TLS 1.3 requires ephemeral key exchange**, and why TLS 
 - Verifying a fingerprint only once, never again after the keys change, or letting users click through "the key has changed" warnings.
 
 ## 11. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A coffee-shop network.** Anyone on the network can sit between a laptop and the router. If the laptop's connection to a website used an unauthenticated exchange, the person in the middle could run one exchange with the laptop and another with the site, read every request and quietly edit pages. TLS closes this hole by having the site sign its handshake with the key in its certificate, which the browser traces to a certificate authority it trusts. A warning page about an invalid certificate is the browser telling you the signature or the chain did not check out, which is exactly the test the simulation above lacked.
 

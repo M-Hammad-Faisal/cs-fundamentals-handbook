@@ -153,4 +153,23 @@ Product teams run short rounds of testing between releases, support tickets and 
 | When to A/B test? | enough traffic, one clear metric, sample size fixed in advance |
 | What beats a single number? | the observed problem, its severity and a retest |
 
+## Sources
+
+- [NIST glossary: usability](https://csrc.nist.gov/glossary/term/usability): the ISO 9241-11 definition
+- [NN/g: thinking aloud](https://www.nngroup.com/articles/thinking-aloud-the-1-usability-tool/): the think-aloud method
+- [Think aloud protocol](https://en.wikipedia.org/wiki/Think_aloud_protocol): concurrent and retrospective forms
+- [NN/g: ten usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/): Nielsen's list
+- [NN/g: severity ratings](https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/): the 0 to 4 scale
+- [Cognitive walkthrough](https://en.wikipedia.org/wiki/Cognitive_walkthrough): the method
+- [NN/g: why you only need to test with 5 users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/): the 31 per cent model
+- [Latin square](https://en.wikipedia.org/wiki/Latin_square): rotating task order
+- [Binomial proportion confidence interval](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval): Wald and Wilson intervals
+- [Agresti-Coull interval](https://en.wikipedia.org/wiki/Agresti%E2%80%93Coull_interval): the adjusted interval
+- [Sauro and Lewis: average task times](https://doi.org/10.1145/1753326.1753679): skewed times and the geometric mean
+- [Student's t-distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution): the t value used for 9 degrees of freedom
+- [System usability scale](https://en.wikipedia.org/wiki/System_usability_scale): John Brooke and the scoring formula
+- [NN/g: measuring perceived usability](https://www.nngroup.com/articles/measuring-perceived-usability/): the average near 68 and why it is not a percentage
+- [Fisher's exact test](https://en.wikipedia.org/wiki/Fisher%27s_exact_test): small-sample comparison
+- [Microsoft: diagnosing sample ratio mismatch](https://www.microsoft.com/en-us/research/group/experimentation-platform-exp/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/): traffic split checks
+
 Back to the [part overview](../README.md).

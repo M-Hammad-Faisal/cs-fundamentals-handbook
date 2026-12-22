@@ -205,4 +205,18 @@ Check each system's documentation, since protocols evolve. Coordination and lock
 | What do snapshots do? | Capture state at an applied slot so older log entries can be discarded and new replicas can start from the snapshot |
 | What is Flexible Paxos? | Only the phase 1 and phase 2 quorums must intersect, so a small commit quorum is possible with a larger election quorum |
 
+## Sources
+
+- [Paxos Made Simple (Lamport)](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf): the single-decree protocol and state machine replication
+- [Paxos Made Live (Chandra, Griesemer, Redstone)](https://research.google.com/archive/paxos_made_live.pdf): the engineering gap
+- [In Search of an Understandable Consensus Algorithm (Raft, extended)](https://raft.github.io/raft.pdf): the Raft side of the comparison
+- [Viewstamped Replication Revisited (Liskov and Cowling)](https://www.cs.princeton.edu/courses/archive/fall19/cos418/papers/vr-revisited.pdf): Viewstamped Replication
+- [Fast Paxos (Lamport)](https://www.microsoft.com/en-us/research/publication/fast-paxos): fewer message delays without conflicts
+- [Making Democracy Work: Fixing and Simplifying Egalitarian Paxos](https://arxiv.org/abs/2511.02743): EPaxos is leaderless; it also reports bugs in the original description
+- [Flexible Paxos (Howard, Malkhi, Spiegelman)](https://arxiv.org/pdf/1608.06696): only quorums of different phases must intersect
+- [TLA+ specification of Raft](https://github.com/ongardie/raft.tla): a published consensus specification
+- [The Chubby Lock Service (Burrows)](https://research.google.com/archive/chubby-osdi06.pdf): Chubby uses Paxos
+- [Spanner: Google's Globally-Distributed Database](https://research.google.com/archive/spanner-osdi2012.pdf): Paxos groups per shard
+- [Apache Cassandra: guarantees](https://cassandra.apache.org/doc/latest/cassandra/architecture/guarantees.html): lightweight transactions use Paxos
+
 Back to the [part overview](../README.md).

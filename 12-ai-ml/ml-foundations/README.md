@@ -160,4 +160,23 @@ The uncertainty of a measured score is a statistics question; see [statistics fo
 | What is data leakage? | Test or future information reaching training; fit every data-dependent step on the training part only. |
 | What does AUC measure? | How often a random positive is scored above a random negative: 0.5 is guessing, 1.0 is perfect. |
 
+## Sources
+
+They cover this page and its lessons. Numbers produced by the code blocks come from running them.
+
+- [scikit-learn: cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html): train, validation and test data, k-fold, pipelines
+- [scikit-learn: common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html): data leakage and feature selection on random data
+- [scikit-learn: linear models](https://scikit-learn.org/stable/modules/linear_model.html): ridge, lasso setting weights to zero
+- [scikit-learn: decision trees](https://scikit-learn.org/stable/modules/tree.html): overfitting and instability of trees
+- [scikit-learn: ensembles](https://scikit-learn.org/stable/modules/ensemble.html): random forests and gradient boosting for tabular data
+- [scikit-learn: bias and variance with bagging](https://scikit-learn.org/stable/auto_examples/ensemble/plot_bias_variance.html): the decomposition, and averaging trees to lower variance
+- [scikit-learn: nearest neighbours](https://scikit-learn.org/stable/modules/neighbors.html): k-NN keeps the training data
+- [scikit-learn: roc_auc_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html): ROC AUC
+- [Google ML Crash Course: ROC and AUC](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc): AUC as a ranking probability, precision-recall for imbalance
+- [scikit-learn: precision-recall](https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html): precision-recall curves for rare classes
+- [Google ML glossary](https://developers.google.com/machine-learning/glossary): accuracy on imbalanced classes
+- [Paul Graham: A Plan for Spam](https://paulgraham.com/spam.html): rules against a Bayesian filter, cost of false positives
+- [Google ML Crash Course: monitoring](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring): monitoring data and live quality
+- [Hugging Face: Q-learning](https://huggingface.co/learn/deep-rl-course/unit2/q-learning): Q-learning as a reinforcement method
+
 Back to the [part overview](../README.md).

@@ -205,4 +205,19 @@ Common practice: keep the authoritative list in a consensus store, spread it by 
 | What does a circuit breaker add? | It stops sending to an address after repeated failures and tests it again after a cooldown. |
 | When use consensus for the registry? | When two views causing damage matters (leader, ownership, authoritative configuration); use gossip for fuzzy, large facts. |
 
+## Sources
+
+- [RFC 2782: DNS SRV records](https://www.rfc-editor.org/rfc/rfc2782.html): priority, weight and port
+- [Java networking properties](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/doc-files/net-properties.html): name lookup caching in the JVM
+- [gRPC: custom name resolution](https://grpc.io/docs/guides/custom-name-resolution/): DNS looked up when the connection starts
+- [MongoDB connection strings](https://www.mongodb.com/docs/manual/reference/connection-string/): SRV connection string format
+- [Kubernetes: Services](https://kubernetes.io/docs/concepts/services-networking/service/): stable Service addresses, EndpointSlices and headless Services
+- [Kubernetes: virtual IPs and service proxies](https://kubernetes.io/docs/reference/networking/virtual-ips/): why a virtual IP rather than DNS caching
+- [Kubernetes: probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/): liveness and readiness
+- [Kubernetes: Pod lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/): termination signals and preStop hooks
+- [How Elastic Load Balancing works](https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html): a load balancer name whose addresses change
+- [Envoy: outlier detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier): outlier detection
+- [AWS Builders' Library: timeouts, retries and backoff with jitter](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter): retries multiplying across layers, and jitter
+- [Consul consensus](https://developer.hashicorp.com/consul/docs/concept/consensus): consensus-backed registry servers
+
 Back to the [part overview](../README.md).

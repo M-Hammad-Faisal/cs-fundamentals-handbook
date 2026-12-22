@@ -158,4 +158,16 @@ print(amdahl(0.9, 100), amdahl(0.99, 100))  # 9.2 50.3
 | When is the GPU not worth it? | Small data, little work per byte, heavy branching or serial code |
 | What often limits speed? | Memory bandwidth and CPU-GPU transfer |
 
+## Sources
+
+- [CUDA Programming Guide: programming model](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html): threads, blocks, grids, 32-thread warps, SIMT
+- [CUDA C++ Best Practices Guide](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html): memory levels, coalescing, transfers and block sizes
+- [CUDA Programming Guide: unified memory](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/unified-memory.html): unified memory
+- [CUDA Programming Guide: floating point](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/mathematical-functions.html): floating point addition is not associative
+- [HIP hardware implementation](https://rocm.docs.amd.com/projects/HIP/en/latest/understand/hardware_implementation.html): 32 or 64 thread wavefronts and latency hiding
+- [HIP programming model](https://rocm.docs.amd.com/projects/HIP/en/latest/understand/programming_model.html): block and work-group terms
+- [OpenCL API specification](https://registry.khronos.org/OpenCL/specs/3.0-unified/html/OpenCL_API.html): work-item, work-group, sub-group, NDRange
+- [NVIDIA: Shader Execution Reordering](https://developer.nvidia.com/blog/improve-shader-performance-and-in-game-frame-rates-with-shader-execution-reordering/): regrouping ray tracing threads to reduce divergence
+- [Roofline model](https://en.wikipedia.org/wiki/Roofline_model): arithmetic intensity and the two performance ceilings
+
 Back to the [part overview](../README.md).

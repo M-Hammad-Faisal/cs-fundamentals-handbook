@@ -143,4 +143,20 @@ GitHub Actions, GitLab CI and Jenkins are common pipeline runners; Argo CD and F
 | How to handle secrets? | Least privilege, short-lived, none for untrusted code |
 | What is GitOps? | Desired state in Git, reconciled by an agent |
 
+## Sources
+
+- [Martin Fowler: Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html): frequent merging
+- [Martin Fowler: Continuous Delivery](https://martinfowler.com/bliki/ContinuousDelivery.html): delivery versus deployment
+- [The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html): test pyramid
+- [Martin Fowler: non-determinism in tests](https://martinfowler.com/articles/nonDeterminism.html): flaky tests
+- [Bazel: remote caching](https://bazel.build/remote/caching): caching build outputs by hash
+- [GitHub Actions: secure use](https://docs.github.com/en/actions/reference/security/secure-use): masking is not guaranteed, pinning to a commit SHA
+- [GitHub Actions: events](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows): secrets and forked pull requests
+- [GitHub Actions: OpenID Connect](https://docs.github.com/en/actions/concepts/security/openid-connect): short-lived tokens
+- [GitHub Actions: workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax): concurrency and environments
+- [OpenGitOps](https://opengitops.dev/): GitOps principles
+- [Argo CD: automated sync](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/): optional self-healing
+- [Flux: core concepts](https://fluxcd.io/flux/concepts/): reconciliation
+- [Jenkins: Pipeline](https://www.jenkins.io/doc/book/pipeline/): Jenkins pipelines
+
 Back to the [part overview](../README.md).

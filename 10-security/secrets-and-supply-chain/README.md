@@ -153,4 +153,23 @@ Removing unused dependencies is part of the same job.
 | How do you harden a CI pipeline? | Pin actions to commit SHAs, give jobs least privilege, keep untrusted input out of shell commands and use short-lived credentials. |
 | What is a transitive dependency? | A package your dependencies need; it runs with your program's permissions even though you never listed it. |
 
+## Sources
+
+- [GitHub: push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection): blocking pushes that contain secrets
+- [AWS IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html): the AKIA prefix
+- [GitHub: removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository): rotate first; clones and forks keep history
+- [Unit 42: exposed IAM keys](https://unit42.paloaltonetworks.com/malicious-operations-of-exposed-iam-keys-cryptojacking/): keys abused within five minutes
+- [pip: secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/): hash-checking mode
+- [pip install](https://pip.pypa.io/en/stable/cli/pip_install/): extra index URLs and dependency confusion
+- [uv: package indexes](https://docs.astral.sh/uv/concepts/indexes/): first-index strategy
+- [Python packaging: name normalisation](https://packaging.python.org/en/latest/specifications/name-normalization/)
+- [CycloneDX](https://cyclonedx.org/specification/overview/): SBOM format
+- [SPDX](https://spdx.dev/about/overview/): SBOM format
+- [Sigstore](https://docs.sigstore.dev/about/overview/): short-lived certificates and transparency log
+- [PyPI attestations](https://docs.pypi.org/attestations/)
+- [PyPI trusted publishing](https://docs.pypi.org/trusted-publishers/)
+- [SLSA build levels](https://slsa.dev/spec/v1.2/build-track-basics)
+- [GitHub Actions: secure use](https://docs.github.com/en/actions/reference/security/secure-use): SHA pinning, script injection, permissions
+- [Advisory: tj-actions/changed-files](https://github.com/advisories/GHSA-mrrh-fwg8-r2c3): a real case of repointed tags
+
 Back to the [part overview](../README.md).

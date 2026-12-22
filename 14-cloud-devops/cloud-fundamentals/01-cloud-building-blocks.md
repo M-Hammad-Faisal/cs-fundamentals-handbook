@@ -53,7 +53,7 @@ Read the bottom two rows: **access settings and data are yours in every model**.
 
 ## 3. The shared responsibility model
 
-The provider is responsible for security **of** the cloud (buildings, hardware, virtualisation). You are responsible for security **in** the cloud (what you configure and put there). Many incidents are customer-side: a storage bucket left readable by anyone, a database open to the internet, a leaked access key.
+The provider is responsible for security **of** the cloud (buildings, hardware, virtualisation). You are responsible for security **in** the cloud (what you configure and put there). Typical customer-side failures are a storage bucket left readable by anyone, a database open to the internet, a leaked access key.
 
 ```python
 def audit(bucket):
@@ -157,7 +157,7 @@ More zones means less spare capacity to pay for: two zones need double, four nee
 
 ## 5. Compute primitives
 
-| Primitive | Unit you manage | Start-up, broadly | Good for | Watch out for |
+| Primitive | Unit you manage | Start-up (rough guide) | Good for | Watch out for |
 |-----------|-----------------|-------------------|----------|---------------|
 | Virtual machine | whole OS | seconds to minutes | anything long-running | patching, idle cost |
 | Container service | image | usually seconds | services, batch jobs | you still size CPU and memory |

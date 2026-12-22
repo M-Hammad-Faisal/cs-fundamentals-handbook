@@ -4,7 +4,7 @@
 
 ## 1. In plain words
 
-A **large language model (LLM)** is a neural network trained to do one thing: **given some text, predict the next piece of text.** Think of the autocomplete on your phone, scaled up until it has read a large part of the public internet and has billions of adjustable parameters. Ask it to continue "The capital of France is" and the most likely next piece is " Paris". Ask it to continue a chat that starts with your question and it produces something that reads like an answer, because answers are what usually follow questions in its training text.
+A **large language model (LLM)** is a neural network trained to do one thing: **given some text, predict the next piece of text.** Think of the autocomplete on your phone, scaled up until it has been trained on a very large amount of text, much of it from the web, and has billions of adjustable parameters. Ask it to continue "The capital of France is" and the most likely next piece is " Paris". Ask it to continue a chat that starts with your question and it produces something that reads like an answer, because answers are what usually follow questions in its training text.
 
 Five ideas explain almost everything about how one works:
 
@@ -65,9 +65,9 @@ print(encode("lowest", merges), encode("newer", merges), encode("zebra", merges)
 # ['low', 'est_'] ['ne', 'w', 'e', 'r', '_'] ['z', 'e', 'b', 'r', 'a', '_']
 ```
 
-The word "lowest" never appeared in the corpus, yet it is encoded as the two familiar pieces `low` and `est_`. The unseen "zebra" falls back to single letters. Real tokenizers do the same with a vocabulary of 30,000 to 200,000 tokens learned from enormous text (usually on **bytes**, so any language, emoji or code works).
+The word "lowest" never appeared in the corpus, yet it is encoded as the two familiar pieces `low` and `est_`. The unseen "zebra" falls back to single letters. Real tokenizers do the same with vocabularies from tens of thousands to a couple of hundred thousand tokens learned from enormous text (usually on **bytes**, so any language, emoji or code works).
 
-Why this matters to an engineer: **you are billed and limited in tokens, not words.** English averages roughly 4 characters (about three-quarters of a word) per token; code, numbers and non-English text usually need more tokens per word. The model's **context window** (how much text it can consider at once) is also measured in tokens.
+Why this matters to an engineer: **you are billed and limited in tokens, not words.** English averages roughly 4 characters (about three-quarters of a word) per token; code, numbers and non-English text often need more tokens per word. The model's **context window** (how much text it can consider at once) is also measured in tokens.
 
 ## 3. A language model predicts the next token
 
@@ -171,7 +171,7 @@ Attention has a cost: the score matrix is `n x n` for `n` tokens, so doubling th
 A **transformer** stacks identical blocks. Each block does:
 
 1. **Attention** (mix information across positions), with a **residual connection** (add the block's input to its output so gradients flow, as in the neural networks lesson) and a **layer normalisation**;
-2. A small **feed-forward network** applied to each position separately (this is where much of the stored "knowledge" sits), again with a residual connection.
+2. A small **feed-forward network** applied to each position separately (research suggests much of the stored "knowledge" sits here), again with a residual connection.
 
 Token embeddings plus a **position** signal go in at the bottom; the top layer's output is multiplied by a matrix and passed through softmax to give a probability for every token in the vocabulary. Because every position is processed at once with matrix multiplications, transformers train efficiently on GPUs, unlike older recurrent networks that had to go one token at a time. That is why they could be scaled up.
 
@@ -193,12 +193,12 @@ The estimate gives 124 million for GPT-2 small (its published size) and about 6.
 
 ## 7. From a text predictor to an assistant
 
-1. **Pretraining:** predict the next token over trillions of tokens of text and code. The loss is the cross-entropy of the true next token. This is the expensive stage; it yields a model that continues text but does not obey instructions.
+1. **Pretraining:** predict the next token over a huge body of text and code (LLaMA, for example, used over a trillion tokens). The loss is the cross-entropy of the true next token. This is the expensive stage; it yields a model that continues text but does not obey instructions.
 2. **Instruction tuning:** continue training on examples of instructions with good answers, so the model follows requests.
-3. **Preference tuning (RLHF and relatives):** humans (or other models) rank answers; the model is nudged toward the preferred ones, shaping helpfulness, tone and refusals.
+3. **Preference tuning (RLHF and relatives):** people (in some methods, another model) rank answers; the model is nudged toward the preferred ones, shaping helpfulness, tone and refusals.
 4. **Tools and retrieval:** the deployed system lets the model call functions (search, a calculator, your database) and read documents placed in its context.
 
-The model itself is **stateless**: it has no memory between calls. A "conversation" is the application resending the whole history (within the context window) each turn.
+The model itself is **stateless**: it has no memory between calls. With many APIs a "conversation" is the application resending the whole history (within the context window) each turn.
 
 ## 8. Sampling: choosing the next token
 
@@ -261,6 +261,8 @@ At `T = 0.2` the top word wins 99.3 percent of the time; at `T = 2` even "moon" 
 - Using an LLM for what a few lines of ordinary code do exactly (sorting, arithmetic, lookups).
 
 ## 12. Two real-world examples
+
+Both are made-up scenarios chosen to show the failure and the fix.
 
 **Example 1: A support assistant that stopped inventing policies.** A company's first assistant answered refund questions from the model's general knowledge and sometimes made up conditions. The fix was not a bigger model: the team retrieved the current policy text for each question, put it in the prompt, told the model to answer only from it and to say "I don't know" otherwise, and added an evaluation set of real tickets scored on every change. Wrong answers dropped sharply, and prompt edits stopped being guesswork.
 

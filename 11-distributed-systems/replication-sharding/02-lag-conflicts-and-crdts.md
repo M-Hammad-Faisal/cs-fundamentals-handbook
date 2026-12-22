@@ -354,9 +354,9 @@ A thousand random histories are evidence, not a proof. The proof is that each pa
 
 ## 10. Two real-world examples
 
-**Example 1: The comment that vanished.** A user posts a comment, the page reloads from a lagging follower, and the comment is missing, so they post it again. The fix is read-your-writes: the response to the post returns a log position and the next read demands at least that position.
+**Example 1: The comment that vanished** (an illustrative scenario). A user posts a comment, the page reloads from a lagging follower, and the comment is missing, so they post it again. The fix is read-your-writes: the response to the post returns a log position and the next read demands at least that position.
 
-**Example 2: The note on two devices.** A note app edits offline on a phone and a laptop and syncs with last-write-wins on the whole note. A laptop with a fast clock makes its old version win over newer phone edits. Merging at a finer grain (per paragraph, or a text CRDT) keeps both people's changes.
+**Example 2: The note on two devices** (an illustrative scenario). A note app edits offline on a phone and a laptop and syncs with last-write-wins on the whole note. A laptop with a fast clock makes its old version win over newer phone edits. Merging at a finer grain (per paragraph, or a text CRDT) keeps both people's changes.
 
 ## 11. Practice
 

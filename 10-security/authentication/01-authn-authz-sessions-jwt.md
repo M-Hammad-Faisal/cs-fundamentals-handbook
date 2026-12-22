@@ -165,7 +165,7 @@ except ValueError as e:
 
 ## 5. Authorization: check on every request
 
-Authentication tells you *who*. Every endpoint must still ask *may this user do this to this object?* The most common web vulnerability is **broken access control**, especially **IDOR** (insecure direct object reference): the app looks up `/notes/42` without checking that note 42 belongs to the caller.
+Authentication tells you *who*. Every endpoint must still ask *may this user do this to this object?* **Broken access control** is ranked first in the OWASP Top 10:2025, and it includes **IDOR** (insecure direct object reference): the app looks up `/notes/42` without checking that note 42 belongs to the caller.
 
 ```python
 NOTES = {1: {"owner": "ada", "text": "ada's secret plan"}, 2: {"owner": "bob", "text": "bob's shopping list"}}
@@ -313,6 +313,8 @@ print(t.allowed("ada", 105.0), t.allowed("ada", 170.0))
 - Using OAuth without `state` or PKCE.
 
 ## 9. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: Sequential invoice ids.** A billing site served `/invoice/10231`. Any logged-in customer could change the number and read other customers' invoices: a textbook IDOR. The fix was an ownership check in the data layer (`WHERE id = ? AND customer_id = ?`) plus non-guessable ids, because ids that cannot be guessed are only defence in depth, not a fix.
 

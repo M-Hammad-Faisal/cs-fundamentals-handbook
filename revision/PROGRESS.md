@@ -249,6 +249,18 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Accessibility](../15-graphics-parallel-hci/accessibility/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Usability Evaluation](../15-graphics-parallel-hci/usability-evaluation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+## 16 Software architecture
+
+| Topic | Read | Ex | R1 | R2 | R3 | R4 | R5 |
+|-------|------|----|----|----|----|----|----|
+| [Quality Attributes and Trade-offs](../16-software-architecture/quality-attributes-and-trade-offs/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Views and Decision Records](../16-software-architecture/views-and-decision-records/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Architecture Styles](../16-software-architecture/architecture-styles/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Event-Driven Architecture](../16-software-architecture/event-driven-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Data Architecture](../16-software-architecture/data-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Evolution and Migration](../16-software-architecture/evolution-and-migration/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Teams and Architecture](../16-software-architecture/teams-and-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
 ## Mistake log
 Write down anything you got wrong and the fix. Review weekly.
 

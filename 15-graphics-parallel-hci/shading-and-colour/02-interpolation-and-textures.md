@@ -327,7 +327,7 @@ void main() {
 - Ignoring the half-texel offset in bilinear filtering, which shifts the image.
 - Packing an atlas with no padding, so neighbouring images bleed into each other.
 
-## 9. Two real-world examples
+## 9. Two real-world examples (illustrative)
 
 **Example 1: A pixel-art game.** The artist wants crisp square pixels, so sprites use nearest filtering at whole-number scales. Bilinear filtering would blur them.
 

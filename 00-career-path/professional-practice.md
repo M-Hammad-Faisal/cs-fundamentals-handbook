@@ -52,7 +52,7 @@ This is a simplification, not legal advice. Check your employer's policy before 
 
 ## 5. Maintenance
 
-Most software is changed long after it is first written. Maintenance is often grouped as **corrective** (fix defects), **adaptive** (the environment changed), **perfective** (improve) and **preventive** (reduce future trouble). To change code you do not understand, first pin down what it does now:
+Most software is changed long after it is first written. The ISO/IEC 14764 standard groups maintenance as **corrective** (fix defects), **adaptive** (the environment changed), **perfective** (improve) and **preventive** (reduce future trouble). To change code you do not understand, first pin down what it does now:
 
 ```python
 def legacy_shipping(weight):
@@ -126,5 +126,19 @@ As scope grows, more of your effect comes through other people: review code to t
 6. The current behaviour; raise the suspected bug separately.
 
 </details>
+
+## Sources
+
+- [ACM Code of Ethics](https://www.acm.org/code-of-ethics): professional conduct
+- [CS2023 knowledge areas](https://csed.acm.org/knowledge-areas/): ethics and the profession as part of the curriculum
+- [SWEBOK Guide v4.0 topics](https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics): professional practice, economics and maintenance areas
+- [GDPR Article 5](https://gdpr-info.eu/art-5-gdpr/): data minimisation, storage limitation, security
+- [GDPR Recital 26](https://gdpr-info.eu/recitals/no-26/): pseudonymised data is still personal data
+- [MIT License](https://opensource.org/license/mit): keeping notices
+- [BSD 3-Clause License](https://opensource.org/license/bsd-3-clause): keeping notices
+- [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0): notices and patent grant
+- [GNU AGPL v3](https://opensource.org/license/agpl-v3): source obligations for network use, compared with the GPL
+- [Licensing a repository, GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository): what having no licence means
+- [Software maintenance, Wikipedia](https://en.wikipedia.org/wiki/Software_maintenance): the four ISO/IEC 14764 types
 
 Back to [Career path](README.md).

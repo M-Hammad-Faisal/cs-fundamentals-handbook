@@ -106,7 +106,7 @@ print(f.mem.hex(" "))
 
 Nothing raised an error. The copy ran through the buffer, trampled the saved value (now `0x41414141`, four letter `A`s) and rewrote the return value from 1 to 2, so the function "returned" into `grant_admin`, a function it was never supposed to reach. In a real program the return address points at machine code, and an attacker who controls it can redirect execution. That is the essence of a **stack-smashing** attack. (The payload stops at one byte after the filler because `strcpy` stops at the first NUL byte and the remaining bytes of the value were already zero. Real attackers must work around that kind of limit, but the limit is a nuisance for them, not a defence.)
 
-The root cause is a single missing check: **the copy never asked how big the destination was**. C functions such as `strcpy`, `gets` and `sprintf` have this flaw by design, which is why they are banned in most modern coding standards.
+The root cause is a single missing check: **the copy never asked how big the destination was**. C functions such as `strcpy`, `gets` and `sprintf` have this flaw by design, which is why many projects and coding guidelines ban or restrict them.
 
 ## 4. Sweeping the boundary: what each extra byte damages
 
@@ -354,7 +354,7 @@ Every defence above except bounds checking leaves the **bug** in place. Each one
 
 ## 11. What changes in real systems
 
-- **Compilers add the checks.** Most mainstream toolchains can insert canaries, mark stacks non-executable and build position-independent code so ASLR works. They are often on by default on mainstream Linux, macOS and Windows toolchains, but embedded and older systems may lack them, so check your build flags rather than assume.
+- **Compilers add the checks.** Most mainstream toolchains can insert canaries, mark stacks non-executable and build position-independent code so ASLR works. Some are on by default (Microsoft's compiler enables its `/GS` stack check by default, and many Linux distributions configure their compilers similarly), but embedded and older systems may lack them, so check your build flags rather than assume.
 - **Safer library functions.** Size-aware functions (`snprintf`, `strlcpy` where available, length-prefixed strings, C++ `std::string` and `std::vector::at`) remove the main source of these bugs for new code.
 - **Crashes are signals.** A canary abort or a segmentation fault from an input is a security event: log it, keep the input and treat repeated crashes from one source as probing.
 - **Sandboxing.** Run parsers for untrusted files in a process with few privileges, so that a successful attack gains little.
@@ -371,6 +371,8 @@ Every defence above except bounds checking leaves the **bug** in place. Each one
 - Testing only typical sizes and never the exact boundary values (7, 8 and 9 for an 8-byte buffer).
 
 ## 13. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A network service that echoes names.** A small server copies a client-supplied name into a fixed local buffer before printing a greeting, trusting the length given by the client. Testers send names of length 7, 8 and 9 and see nothing, but a name of 40 bytes crashes the service. The crash itself is the evidence: it means the saved frame data was overwritten. Compiling with canaries turns the silent corruption into a clean abort and an alert, while the actual fix is a length check or a safer string type. If the crash can be repeated by any anonymous client, it is also a denial-of-service bug, even before anyone studies exploitability.
 

@@ -220,4 +220,15 @@ A real database needs a **sequence** of decisions, not one. That extension is th
 | What breaks liveness? | Dueling proposers, heavy loss, too many failures; fix with a leader, random back-off and sound timeouts (FLP says it cannot be guaranteed) |
 | What is a ballot? | A unique, totally ordered proposal number, usually `(round, proposer id)` |
 
+## Sources
+
+- [Paxos Made Simple (Lamport)](https://lamport.azurewebsites.net/pubs/paxos-simple.pdf): roles, the two phases and the distinguished proposer
+- [Impossibility of Distributed Consensus with One Faulty Process (FLP)](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf): the FLP result
+- [The Chubby Lock Service (Burrows)](https://research.google.com/archive/chubby-osdi06.pdf): Chubby uses Paxos
+- [Spanner: Google's Globally-Distributed Database](https://research.google.com/archive/spanner-osdi2012.pdf): Paxos groups per shard
+- [Consul consensus](https://developer.hashicorp.com/consul/docs/concept/consensus): Consul uses Raft
+- [etcd FAQ](https://etcd.io/docs/v3.5/faq/): etcd uses Raft
+- [ZooKeeper internals (3.4.4)](https://zookeeper.apache.org/doc/r3.4.4/zookeeperInternals.html): Zab
+- [Apache Cassandra: CQL data manipulation](https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html): conditional writes use Paxos
+
 Back to the [part overview](../README.md).

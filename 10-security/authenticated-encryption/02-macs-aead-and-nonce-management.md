@@ -47,7 +47,7 @@ print(hashlib.sha256(k + b"Hi There").hexdigest() == hmac.new(k, b"Hi There", ha
 # False
 ```
 
-Always use `hmac` and compare tags with `hmac.compare_digest`, which takes the same time whether the first byte or the last byte differs. An ordinary `==` can stop at the first difference, and measurable timing differences have been used to guess tags byte by byte.
+Always use `hmac` and compare tags with `hmac.compare_digest`, which takes the same time whether the first byte or the last byte differs. An ordinary `==` can stop at the first difference, and that kind of early exit in an HMAC check was reported as exploitable in Google's Keyczar library in 2009.
 
 ## 3. Encrypt-then-MAC with associated data
 
@@ -344,6 +344,8 @@ Alice and Bob produce the same tag, so neither can prove to a judge that the oth
 - Leaving out the associated data, so valid ciphertexts replay in another context.
 
 ## 9. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: A signed link that could be re-split.** A service signs download links by computing an HMAC over `user_id + file_id` written together as one string, with no separator. The link for user `12` and file `7` signs the string `"127"`; user `1` with file `27` produces the very same string, so the first user's valid tag opens somebody else's file. The fix is an unambiguous encoding (length prefixes or a separator that cannot occur in the fields), exactly the length-prefix idea of section 3.
 

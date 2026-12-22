@@ -197,4 +197,10 @@ Most organisations sit at different stages in different areas, and that is fine:
 | When does defence in depth fail? | When layers share a weakness and fail together (a common cause) |
 | How does pinning with hashes help? | A changed or look-alike artefact no longer matches the reviewed hash, so it is refused |
 
+## Sources
+
+- [NIST SP 800-207](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf): policy decision and enforcement points
+- [CISA Zero Trust Maturity Model](https://www.cisa.gov/zero-trust-maturity-model): the four stage names
+- [BeyondCorp](https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/): Google's design
+
 Back to the [part overview](../README.md).

@@ -4,7 +4,7 @@
 
 ## 1. In plain words
 
-In a job, most of your time is not spent writing new programs from nothing. It is spent **understanding existing code, changing it without breaking it, explaining your changes to other people, and agreeing on what to build**. These skills are learnable and they compound: an engineer who is calm in an unfamiliar codebase and clear in writing is worth far more than one who is only fast at typing.
+In a job, much of your time goes on **understanding existing code** (one [field study of 78 professional developers](https://ink.library.smu.edu.sg/sis_research/3779) put it at about 58%), and then on **changing it without breaking it, explaining your changes to other people, and agreeing on what to build**. These skills are learnable and they compound: an engineer who is calm in an unfamiliar codebase and clear in writing is worth far more than one who is only fast at typing.
 
 ## 2. Reading an unfamiliar codebase
 
@@ -125,7 +125,7 @@ print("random order lists where the refactoring changed the answer:", mismatches
 # random order lists where the refactoring changed the answer: 0 of 2000
 ```
 
-Now the refactored version can be extended safely: a new shipping country is one dictionary entry instead of another nested branch. (The same technique, comparing a new implementation with the trusted old one on random input, is how large systems are migrated with confidence.) **Strangler pattern** for big rewrites: do not rewrite the whole system; route one feature at a time to the new code and delete the old part when nothing uses it.
+Now the refactored version can be extended safely: a new shipping country is one dictionary entry instead of another nested branch. (The same technique, comparing a new implementation with the trusted old one, helps when migrating larger systems.) **Strangler fig approach** for big rewrites: do not rewrite the whole system; route one feature at a time to the new code and delete the old part when nothing uses it.
 
 ## 4. Commit messages, pull requests and code review
 
@@ -141,7 +141,7 @@ and jitter. Non-idempotent calls are never retried.
 Fixes #482
 ```
 
-A short subject line (about 50 to 72 characters, imperative mood: "Add", "Fix", not "Added"), a blank line, then a body wrapped at ~72 characters. A tiny checker shows the rules concretely:
+A short subject line (aim for about 50 characters and treat 72 as the limit; imperative mood: "Add", "Fix", not "Added"), a blank line, then a body wrapped at ~72 characters. A tiny checker shows the rules concretely:
 
 ```python
 def check_commit_message(message: str) -> list[str]:
@@ -166,14 +166,14 @@ print(check_commit_message("Fixed stuff and also changed the whole login page an
 
 Make commits **small and focused** (one logical change), and write messages for the person who will run `git blame` in two years: that person is often you.
 
-**Pull request descriptions** answer: *What changed? Why? How was it tested? What should the reviewer look at? Is anything risky or incomplete?* Keep PRs small (under about 400 changed lines): large ones get shallow reviews. Add screenshots for UI changes and link the ticket.
+**Pull request descriptions** answer: *What changed? Why? How was it tested? What should the reviewer look at? Is anything risky or incomplete?* Keep PRs small: [Google's guidance](https://google.github.io/eng-practices/review/developer/small-cls.html) calls about 100 changed lines usually reasonable and 1000 usually too large, because small changes are reviewed faster and more thoroughly. Add screenshots for UI changes and link the ticket.
 
 **Giving a code review:**
 
 - Review the **design first** (does it solve the right problem in the right place?), then correctness, tests, readability, security and performance, and only last style (a formatter and linter should handle style).
 - Be **specific and kind:** ask questions ("What happens if `items` is empty?"), explain *why*, suggest alternatives, separate **must fix** from **nit** (a minor preference).
 - Review the code, never the person. Praise good things.
-- Respond quickly: slow reviews are the biggest hidden cost in teams.
+- Respond quickly: slow reviews slow the whole team ([Google](https://google.github.io/eng-practices/review/reviewer/speed.html) sets one business day as the longest wait for a response).
 
 **Receiving a review:** assume good intent; answer every comment (fix, or explain); do not take it personally; if a thread goes long, talk in person or on a call and write down the outcome.
 
@@ -207,9 +207,11 @@ tasks = {"API endpoint": (2, 3, 8), "Database migration": (1, 2, 10), "Frontend 
 means, sds = zip(*(pert(*t) for t in tasks.values()))
 total_mean, total_sd = sum(means), math.sqrt(sum(s * s for s in sds))
 print(f"expected {total_mean:.1f} days; about 68% chance of finishing within {total_mean - total_sd:.1f} to {total_mean + total_sd:.1f} days;"
-      f" quote about {total_mean + 2 * total_sd:.0f} days for roughly 95% confidence")
-# expected 13.5 days; about 68% chance of finishing within 11.3 to 15.7 days; quote about 18 days for roughly 95% confidence
+      f" quote about {total_mean + 2 * total_sd:.0f} days to leave a margin")
+# expected 13.5 days; about 68% chance of finishing within 11.3 to 15.7 days; quote about 18 days to leave a margin
 ```
+
+The percentages assume the total is roughly normally distributed and the tasks are independent. Four tasks do not guarantee that, so treat them as rough.
 
 Habits that make estimates better: **break work into pieces** of a few days; **include testing, review, deployment and surprises** (the unknowns usually dominate); **say what you assumed**; **track actuals** to calibrate yourself; and re-estimate when you learn something. When pressed for a date, offer **options**: "In 2 weeks, I can ship the core without the admin screen; in 3, with it." Be wary of single-number commitments for work you have not yet understood, and surface slippage **early**.
 
@@ -241,7 +243,9 @@ Which direction to take depends on the role you are aiming for. The [career path
 - Treating postmortems as blame sessions, or never following up on the actions.
 - Waiting to ask for help until you have been stuck for days.
 
-## 11. Two real-world examples
+## 11. Two examples (illustrative)
+
+These two stories are made up to show the habits; the numbers in them are not data.
 
 **Example 1: The 400-line function.** A new engineer inherited a checkout function with 400 lines of nested conditions, no tests and a "do not touch" comment. Instead of rewriting it, they wrote characterization tests from production examples, then extracted one rule at a time into named functions, running a differential test against the old code on a week of replayed orders. After two weeks of small, reviewed commits the function was 60 lines and the next feature took an afternoon.
 
@@ -295,5 +299,19 @@ Which direction to take depends on the role you are aiming for. The [career path
 7. Because uncertainty is real: a range with stated assumptions communicates risk and avoids false precision and surprise slippage.
 
 </details>
+
+## Sources
+
+- [Measuring program comprehension (Xia and others, IEEE TSE 2018)](https://ink.library.smu.edu.sg/sis_research/3779): time spent understanding code
+- [Refactoring](https://refactoring.com/): the definition of refactoring
+- [Characterization Testing, Michael Feathers](https://michaelfeathers.silvrback.com/characterization-testing): tests that record current behaviour
+- [Strangler Fig, Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html): gradual replacement of legacy systems
+- [How to Write a Git Commit Message](https://cbea.ms/git-commit/): subject, body and mood conventions
+- [Small CLs, Google engineering practices](https://google.github.io/eng-practices/review/developer/small-cls.html): change size
+- [What to look for in a code review, Google](https://google.github.io/eng-practices/review/reviewer/looking-for.html): design first, style nits
+- [Speed of code reviews, Google](https://google.github.io/eng-practices/review/reviewer/speed.html): response time
+- [Three-point estimation, Wikipedia](https://en.wikipedia.org/wiki/Three-point_estimation): PERT formulas and their assumptions
+- [Technical Debt, Martin Fowler](https://martinfowler.com/bliki/TechnicalDebt.html): debt, interest and prioritising
+- [Postmortem culture, Google SRE book](https://sre.google/sre-book/postmortem-culture/): blameless postmortems
 
 [Back to the career path](README.md)

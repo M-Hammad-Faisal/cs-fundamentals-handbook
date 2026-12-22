@@ -60,7 +60,7 @@ Resources with no path between them can be handled in parallel. A cycle has no v
 | **Review** | no | a person or a policy check says yes or no |
 | **Apply** | yes | make the calls, in order, recording each result |
 
-Some properties can be edited in place. Others force a **replacement**: a new object is made and the old one destroyed. Replacement lines deserve the most attention, because destroying a disk or database destroys its data.
+Some properties can be edited in place. Others force a **replacement**: the old object is destroyed and a new one made. Terraform destroys first by default, and its `create_before_destroy` setting reverses the order. Replacement lines deserve the most attention, because destroying a disk or database destroys its data.
 
 A plan is usually read by its symbols. These are the ones Terraform-style tools commonly print:
 
@@ -147,5 +147,23 @@ Terraform and OpenTofu use their own configuration language; CloudFormation uses
 | When is a resource replaced? | When a property that cannot be edited in place changes |
 | What is a module? | A reusable group of resources with inputs |
 | What is immutable infrastructure? | Replacing servers with new images instead of patching them |
+
+## Sources
+
+- [Terraform tutorial: apply configuration](https://developer.hashicorp.com/terraform/tutorials/cli/apply): the -/+ symbol means destroy then create
+- [Terraform: resource block](https://developer.hashicorp.com/terraform/language/block/resource): create_before_destroy
+- [Terraform: apply behaviour](https://developer.hashicorp.com/terraform/language/resources): create, destroy, update in place or re-create
+- [Terraform: plan command](https://developer.hashicorp.com/terraform/cli/commands/plan): previewing and saved plans
+- [Terraform: purpose of state](https://developer.hashicorp.com/terraform/language/state/purpose): state maps configuration to real objects
+- [Terraform: state locking](https://developer.hashicorp.com/terraform/language/state/locking): locking
+- [Terraform: sensitive data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data): secrets in state
+- [Terraform tutorial: resource drift](https://developer.hashicorp.com/terraform/tutorials/state/resource-drift): drift and refresh
+- [Terraform: moved block](https://developer.hashicorp.com/terraform/language/block/moved): renaming without destroy
+- [Terraform: modules](https://developer.hashicorp.com/terraform/language/modules): modules and versions
+- [OpenTofu](https://opentofu.org/): replacement for Terraform with the same workflow
+- [AWS CloudFormation: how it works](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-overview.html): YAML or JSON templates
+- [Pulumi concepts](https://www.pulumi.com/docs/iac/concepts/): general programming languages
+- [Martin Fowler: ImmutableServer](https://martinfowler.com/bliki/ImmutableServer.html): immutable servers
+- [Python: graphlib](https://docs.python.org/3/library/graphlib.html): topological sorting and cycles
 
 Back to the [part overview](../README.md).

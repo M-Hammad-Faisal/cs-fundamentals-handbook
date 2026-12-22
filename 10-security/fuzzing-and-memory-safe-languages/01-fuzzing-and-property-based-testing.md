@@ -474,6 +474,8 @@ The fuzzer found `rate=0` in 4 executions with seed 1, and in at most 91 across 
 
 ## 11. Two real-world examples
 
+Both are illustrative scenarios, not reports of specific incidents.
+
 **Example 1: A file-format library.** A team maintains a C library that parses an image format. They add a 30-line fuzz harness that passes bytes to the decoder, build it with AddressSanitizer, and seed it with a dozen sample files. Within minutes the fuzzer reports a heap out-of-bounds read from a header field; after fixing it, the minimised crashing file is added to the test suite. Over the following weeks a nightly run finds two more bugs in rarely used code paths. None of the bugs would have appeared in the examples the team wrote by hand.
 
 **Example 2: A serialiser in a safe language.** A team writes a compact binary encoder in Python and tests it with a handful of example values. A property test generates random nested structures and checks `decode(encode(x)) == x`. After a few hundred cases it finds that strings longer than 255 bytes are mis-encoded because the length is stored in a single byte, the same family of bug as the run-length example. The shrunk counterexample is a 256-character string. No memory is corrupted, because Python is memory-safe, but the data is silently wrong, which is why property-based testing matters even where fuzzing for memory errors does not apply.

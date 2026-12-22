@@ -204,7 +204,7 @@ for message in messages:
 print(len(revealed), coverage(b"forged one"))                                # 512 256
 ```
 
-With two signatures a random forgery has about 200 of 256 bits covered, which is not enough (it needs all 256); with ten signatures every bit is covered. **A Lamport key pair signs exactly one message.** Real hash-based schemes (XMSS, LMS and the stateless SPHINCS+ family, which have been standardised or are being standardised, details to be checked in current sources) combine many one-time keys under a tree of hashes (a **Merkle tree**) so a single public key can sign many messages, and they must track which one-time key has been used. The same warning appears elsewhere: **never reuse a one-time value** (nonces in AEAD ciphers, the per-signature secret in some elliptic-curve signatures).
+With two signatures a random forgery has about 200 of 256 bits covered, which is not enough (it needs all 256); with ten signatures every bit is covered. **A Lamport key pair signs exactly one message.** Real hash-based schemes (the stateful XMSS and LMS, specified in NIST SP 800-208, and the stateless SLH-DSA of FIPS 205, which is based on SPHINCS+) combine many one-time keys under a tree of hashes (a **Merkle tree**) so a single public key can sign many messages, and the stateful ones (XMSS, LMS) must track which one-time key has been used. The same warning appears elsewhere: **never reuse a one-time value** (nonces in AEAD ciphers, the per-signature secret in some elliptic-curve signatures).
 
 ## 5. Certificates and chains of trust
 
@@ -328,7 +328,7 @@ print(ctx.minimum_version.name)                                                 
 ```
 
    Current guidance is TLS 1.2 as the minimum with TLS 1.3 preferred; SSL and TLS 1.0 and 1.1 are retired. The classic mistakes are `verify=False` in an HTTP client, `ssl._create_unverified_context()`, and turning off host name checks "just for the test" and shipping that.
-7. **Post-quantum:** a large enough quantum computer would break RSA and elliptic-curve key exchange and signatures, while symmetric ciphers and hashes are affected much less (larger key sizes suffice). Standards bodies have been standardising post-quantum algorithms, and some TLS deployments already combine a classical and a post-quantum key exchange; check current library support instead of building your own.
+7. **Post-quantum:** a large enough quantum computer would break RSA and elliptic-curve key exchange and signatures, while symmetric ciphers and hashes are affected much less (larger key sizes suffice). NIST published its first post-quantum standards (FIPS 203, 204 and 205) in 2024, and some TLS deployments already combine a classical and a post-quantum key exchange; check current library support instead of building your own.
 
 ## 8. Which tool for which job
 
@@ -357,6 +357,8 @@ print(ctx.minimum_version.name)                                                 
 - Rolling your own protocol, or composing primitives from blog posts.
 
 ## 10. Two real-world examples
+
+Both are illustrative scenarios, not reports of specific incidents.
 
 **Example 1: Signed software updates.** A project publishes releases to mirrors it does not control. Each release file has a published signature made with the project's offline release key; the updater ships with the matching public key built in. When a mirror is compromised and serves a modified package, the updater's signature check fails and the update is refused, even though the download came over a perfectly "secure" connection to the wrong party. The compromise of the *signing* key is the real risk, which is why it lives in an HSM or an offline machine, why releases are signed by a small automated process, and why there is a documented procedure to revoke and replace it.
 

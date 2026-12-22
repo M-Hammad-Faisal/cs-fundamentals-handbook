@@ -125,7 +125,7 @@ for name, colour in [("white", "#ffffff"), ("mid grey", "#808080"), ("red", "#ff
 # blue      0.0722
 ```
 
-Mid grey emits about 22 per cent of the light of white, not 50. (The WCAG text writes the threshold as 0.03928; for 8-bit colours both thresholds give the same results.)
+Mid grey emits about 22 per cent of the light of white, not 50. (WCAG used 0.03928 here until May 2021 and now says 0.04045. It has no practical effect on contrast calculations.)
 
 ## 6. Contrast ratio
 
@@ -238,7 +238,7 @@ The two "obviously different" colours differ very little in brightness, so in gr
 - **Text over images or gradients** has no single background colour; check the worst spot or put a solid panel behind it.
 - **Semi-transparent text** must be blended with its background before computing the ratio.
 - **User-generated content** needs an `alt` field in the upload form, or it will stay empty.
-- Perceptual models other than the WCAG 2 ratio are being discussed for future guidelines. Use the current standard your project requires.
+- WCAG 3 is still an incomplete draft that will change, so do not design to it yet. Use the current standard your project requires.
 
 ## 10. Common mistakes
 
@@ -249,7 +249,7 @@ The two "obviously different" colours differ very little in brightness, so in gr
 - Choosing heading levels for their size.
 - Using a table for page layout, which confuses the reading order.
 
-## 11. Two real-world examples
+## 11. Two real-world examples (illustrative)
 
 **Example 1: Grey placeholder text.** A sign-up form used pale grey hints inside empty boxes and had no labels. Users with low vision could not read them, and everyone lost the hint once typing began. Adding visible labels and darkening the hint fixed both.
 

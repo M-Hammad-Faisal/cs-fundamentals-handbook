@@ -34,7 +34,7 @@ The **Web Content Accessibility Guidelines (WCAG)** from the W3C group their req
 | **Understandable** | Is it clear what happens and what went wrong? | an error that says only "invalid" |
 | **Robust** | Can browsers and assistive technology interpret it? | a `div` styled as a button that exposes no role |
 
-Each requirement ("success criterion") has a level: **A** (the minimum), **AA** (the level most policies and laws ask for, though you should check which applies to you) and **AAA** (stricter, not expected for whole sites).
+Each requirement ("success criterion") has a level: **A** (the minimum), **AA** (the level policies often name, for example the 2024 United States ADA rule for state and local government, which asks for WCAG 2.1 AA; check which applies to you) and **AAA** (stricter, not expected for whole sites).
 
 ## 3. Semantic HTML comes first
 
@@ -151,5 +151,21 @@ Public sector websites, banking, education and workplace software are commonly c
 | Quickest manual test? | Unplug the mouse and complete the main task |
 | What does a screen reader use? | Roles, names and states in the accessibility tree |
 | Can a tool certify a page? | No. Automated checks find a subset; people must test |
+
+## Sources
+
+- [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/): principles, levels, success criteria, contrast and size thresholds, relative luminance
+- [Using ARIA](https://www.w3.org/TR/using-aria/): the rules of ARIA use
+- [ARIA Authoring Practices: Read Me First](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/): wrong ARIA can be worse than none
+- [Accessible Name and Description Computation 1.2](https://www.w3.org/TR/accname-1.2/): order of name sources and roles that cannot be named
+- [WAI tutorial: decorative images](https://www.w3.org/WAI/tutorials/images/decorative/): empty alt and file names being read
+- [WAI: selecting evaluation tools](https://www.w3.org/WAI/test-evaluate/tools/selecting/): automated tools cannot decide accessibility
+- [WebAIM screen reader user survey 11](https://webaim.org/projects/screenreadersurvey11/): navigating by headings
+- [MDN: accessibility tree](https://developer.mozilla.org/en-US/docs/Glossary/Accessibility_tree): roles, names and states
+- [MDN: tabindex](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/tabindex): tabindex values and why to avoid positive ones
+- [MDN: dialog element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog): showModal and Escape
+- [MDN: ARIA live regions](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions): create the region before updating it
+- [W3C: WCAG 3 introduction](https://www.w3.org/WAI/standards-guidelines/wcag/wcag3-intro/): WCAG 3 is an incomplete draft
+- [ADA.gov: 2024 web rule fact sheet](https://www.ada.gov/resources/2024-03-08-web-rule/): an example of a law naming WCAG 2.1 AA
 
 Back to the [part overview](../README.md).

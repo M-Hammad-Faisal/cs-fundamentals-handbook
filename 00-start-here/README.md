@@ -21,6 +21,11 @@ The [index](../INDEX.md) lists every topic and lesson in reading order. In short
 | [09 Interview playbook](../09-interview-playbook/README.md) | Patterns, worked problems, system design, behavioral | Turning knowledge into offers |
 | [10 Security](../10-security/README.md) | Threat modeling, authentication, web vulnerabilities, supply chain | Software that holds up against attackers |
 | [11 Distributed systems](../11-distributed-systems/README.md) | Failures, replication, consensus, sagas, storage, observability | How many machines stay correct |
+| [12 AI and machine learning](../12-ai-ml/README.md) | Machine learning, neural networks, language models and retrieval | How modern AI features work |
+| [13 Languages and compilers](../13-languages-compilers/README.md) | Paradigms, type systems, parsing, code generation, garbage collection | How your code becomes running code |
+| [14 Cloud and DevOps](../14-cloud-devops/README.md) | Cloud basics, infrastructure as code, delivery, scaling, cost | Running software in the cloud |
+| [15 Graphics, parallel computing and HCI](../15-graphics-parallel-hci/README.md) | Rendering, GPU and parallel algorithms, usability, accessibility | Pictures, many cores and people |
+| [16 Software architecture](../16-software-architecture/README.md) | Quality attributes, decision records, styles, data, migration, teams | Making decisions that are costly to change |
 
 Also: the [glossary](../GLOSSARY.md) (every term in plain words), the [revision schedule](../revision/schedule.md) and the [progress tracker](../revision/PROGRESS.md).
 
@@ -43,7 +48,7 @@ Each topic file follows the same pattern so you always know where to look:
 2. **Predict before you run.** Write down what you think will print; mismatches are where learning happens.
 3. **Do the practice before the solutions.** Struggle for 10-15 minutes; look at hints only after.
 4. **Explain it out loud** (to a friend, a rubber duck or an empty room). If you cannot explain it simply, you do not understand it yet.
-5. **Space your revision.** Revisit a topic after 1 day, 3 days, 1 week, 3 weeks ([schedule](../revision/schedule.md)). Short and repeated beats long and once.
+5. **Space your revision** (spacing study sessions out is well supported by [research on verbal recall](https://augmentingcognition.com/assets/Cepeda2006.pdf); the exact intervals here are a rule of thumb). Revisit a topic after 1 day, 3 days, 1 week, 3 weeks ([schedule](../revision/schedule.md)). Short and repeated beats long and once.
 6. **Build something.** After each part, make a small project that uses it (a to-do app with a database, a tiny HTTP client, a text-adventure with classes).
 7. **Keep an error log.** Write down each mistake and its fix in the [progress tracker](../revision/PROGRESS.md).
 8. **Use version control from day one** ([Git lessons](../00-foundations/command-line-and-git/README.md)).
@@ -75,6 +80,8 @@ Answer these without looking anything up. Where you hesitate, read the linked le
 </details>
 
 ## 5. Choose your path
+
+The durations below, and the study times in section 3, are rough rules of thumb, not measurements. Your pace may differ widely.
 
 ### Path A: "I am new to programming" (about 4-5 months at 8 hours/week)
 
@@ -116,3 +123,7 @@ Use the [glossary](../GLOSSARY.md) and the [index](../INDEX.md) to jump to the o
 You can **explain each concept in your own words**, **write the code from memory**, **recognize when to use it**, and **say its trade-offs**. When that is true for a topic, tick it in the [progress tracker](../revision/PROGRESS.md).
 
 Start with the [foundations](../00-foundations/README.md), or jump straight to a topic through the [index](../INDEX.md).
+
+## Sources
+
+- [Distributed practice in verbal recall tasks (Cepeda and others, 2006)](https://augmentingcognition.com/assets/Cepeda2006.pdf): spaced study improves retention

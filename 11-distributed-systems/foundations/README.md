@@ -154,4 +154,18 @@ Where this appears: any client calling a service, database replicas, message que
 | What is the two generals result? | Over a lossy link, no protocol gives both sides certainty of agreement. |
 | What is a hybrid logical clock? | The largest physical time seen plus a counter, giving causal order close to real time. |
 
+## Sources
+
+- [Time, Clocks, and the Ordering of Events (Lamport)](https://lamport.azurewebsites.net/pubs/time-clocks.pdf): happened-before and logical clocks
+- [Logical Physical Clocks (Kulkarni et al.)](https://cse.buffalo.edu/tech-reports/2014-04.pdf): hybrid logical clocks
+- [Perspectives on the CAP Theorem (Gilbert and Lynch)](https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf): what CAP states
+- [Consistency Tradeoffs in Modern Distributed Database System Design (Abadi)](https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf): PACELC
+- [Jepsen: consistency models](https://jepsen.io/consistency/models): how the consistency models relate
+- [Impossibility of Distributed Consensus with One Faulty Process (FLP)](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf): the FLP result
+- [Dynamo: Amazon's Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf): vector clocks and merging shopping carts
+- [Riak: causal context](https://docs.riak.com/riak/kv/latest/learn/concepts/causal-context/index.html): vector clocks and siblings in Riak
+- [Spanner: Google's Globally-Distributed Database](https://research.google.com/archive/spanner-osdi2012.pdf): TrueTime and waiting out clock uncertainty
+- [CockroachDB: transaction layer](https://docs.cockroachlabs.com/docs/stable/architecture/transaction-layer): a database using hybrid logical clocks
+- [Google Public NTP: leap smear](https://developers.google.com/time/smear): smearing leap seconds
+
 Back to the [part overview](../README.md).

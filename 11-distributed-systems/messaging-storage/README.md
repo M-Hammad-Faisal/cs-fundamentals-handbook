@@ -137,7 +137,8 @@ For B-trees see [indexes and query plans](../../05-databases/indexes-query-plans
 | RabbitMQ, Amazon SQS | work queues with acknowledgements and dead-lettering |
 | Database write-ahead log and replication | append-only log |
 | Cassandra, RocksDB | LSM trees |
-| Apache Flink, Kafka Streams | windows, watermarks, checkpoints |
+| Apache Flink | windows, watermarks, checkpoints |
+| Kafka Streams | windows with a grace period, local state |
 
 ## 8. Common mistakes
 
@@ -167,5 +168,23 @@ For B-trees see [indexes and query plans](../../05-databases/indexes-query-plans
 | What is a watermark? | An estimate that events older than a given time are no longer expected, so windows ending before it can be emitted. |
 | What is backpressure? | A slow consumer limiting the producer, so that backlog does not grow without bound in memory. |
 | What is a dead-letter queue for? | Setting aside messages that keep failing, with the reason, so they can be inspected and redriven without blocking others. |
+
+## Sources
+
+- [Apache Kafka design](https://kafka.apache.org/43/design/design/): logs, consumer groups, delivery guarantees and pull
+- [RabbitMQ: dead letter exchanges](https://www.rabbitmq.com/docs/dlx): dead-lettering
+- [Amazon SQS: dead-letter queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html): maximum receive count and redrive
+- [RocksDB overview](https://github.com/facebook/rocksdb/wiki/RocksDB-Overview): LSM structure, compaction and Bloom filters
+- [LevelDB implementation notes](https://github.com/google/leveldb/blob/main/doc/impl.md?plain=1): memtable, sorted tables and compaction
+- [Cassandra storage engine](https://cassandra.apache.org/doc/latest/cassandra/architecture/storage-engine.html): LSM trees
+- [PostgreSQL: B-tree indexes](https://www.postgresql.org/docs/current/btree.html): B-trees
+- [MySQL: InnoDB index structure](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html): B-trees
+- [SQLite file format](https://sqlite.org/fileformat2.html): B-trees
+- [Flink: generating watermarks](https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/): idle sources
+- [Flink: stateful stream processing](https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/stateful-stream-processing/): state and checkpoints
+- [Spark Structured Streaming](https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html): windows, watermarks and checkpoints
+- [Apache Beam programming guide](https://beam.apache.org/documentation/programming-guide/): windowing
+- [Kafka Streams core concepts](https://kafka.apache.org/43/streams/core-concepts/): stream time, grace period and state
+- [Apache Pulsar: messaging concepts](https://pulsar.apache.org/docs/next/concepts-messaging/): retention of acknowledged messages depends on policy
 
 Back to the [part overview](../README.md).

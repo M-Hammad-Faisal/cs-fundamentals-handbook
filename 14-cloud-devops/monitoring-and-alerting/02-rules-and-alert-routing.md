@@ -165,7 +165,7 @@ The list of what you **expect** must come from somewhere other than the metrics,
 
 ## 6. Routing: who gets told
 
-An alert carries labels. A **router** (Alertmanager in the Prometheus world) walks a tree of rules to choose a **receiver**. A child route narrows its parent; the first matching child wins.
+An alert carries labels. A **router** (Alertmanager in the Prometheus world) walks a tree of rules to choose a **receiver**. A child route narrows its parent. In this model the first matching child wins; Alertmanager does the same by default, but a route with `continue: true` lets later siblings match too.
 
 ```python
 ROUTES = {
