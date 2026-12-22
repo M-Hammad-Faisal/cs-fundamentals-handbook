@@ -111,7 +111,7 @@ if __name__ == "__main__":
 
 Threads: **no speed-up** (about 1.0x; the GIL lets one run at a time). Processes: a real speed-up, but well below 8x because **starting processes and sending arguments and results through pickling costs time**. That overhead means processes pay off only when each task is **substantial** (tens of milliseconds or more) and the data passed is small; use `chunksize` in `map` to batch many small tasks. On a **free-threaded** Python build (no GIL) threads can also speed up CPU work; check with `sys._is_gil_enabled()`.
 
-Process-pool rules: functions and arguments must be **picklable** (module-level functions, not lambdas or nested functions); guard the entry point with `if __name__ == "__main__":` (on macOS and Windows, workers re-import your module); do not share mutable state (each worker has its own copy); for big arrays use `multiprocessing.shared_memory` or a library such as NumPy that releases the GIL.
+Process-pool rules: functions and arguments must be **picklable** (module-level functions, not lambdas or nested functions); guard the entry point with `if __name__ == "__main__":` (with the `spawn` and `forkserver` start methods, the defaults on macOS, Windows and, since Python 3.14, Linux, workers re-import your module); do not share mutable state (each worker has its own copy); for big arrays use `multiprocessing.shared_memory` or a library such as NumPy that releases the GIL.
 
 ## 4. Race conditions: shared memory needs locks
 
@@ -235,7 +235,7 @@ Always **measure** (see [profiling](../performance-profiling/README.md)): add co
 ## 8. Common mistakes
 
 - Using threads for CPU-bound pure-Python work and expecting speed-ups.
-- Forgetting `if __name__ == "__main__":` with processes, causing recursive spawning on macOS and Windows.
+- Forgetting `if __name__ == "__main__":` with processes, so workers that re-import the module run the start-up code again (the default start methods on every platform since Python 3.14).
 - Passing lambdas, open files or database connections to a process pool (not picklable).
 - Never calling `.result()`, silently losing worker exceptions.
 - Unbounded thread creation (use a pool with `max_workers`) or unbounded queues.

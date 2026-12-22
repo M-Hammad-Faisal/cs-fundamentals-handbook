@@ -18,6 +18,9 @@
 - Deep paging with `OFFSET`; `SELECT *` in application code.
 - Connections left "idle in transaction", which block vacuum and hold locks.
 - Skipping `ANALYZE` after a bulk load, so the planner works from stale statistics.
+- Turning autovacuum off because it "uses I/O".
+- Leaving a transaction open while waiting for a user or a remote call.
+- Expecting `VACUUM` to shrink the files.
 
 ## Self-check
 
@@ -27,8 +30,14 @@
 - **What is MVCC, and what problem does it create that `VACUUM` solves?** Multi-version concurrency control keeps old row versions so readers and writers do not block each other; the old versions become dead space that `VACUUM` reclaims.
 - **What does `FOR UPDATE SKIP LOCKED` do?** It locks the chosen rows and makes other transactions skip rows that are already locked, so workers can claim distinct jobs without waiting.
 - **What is the difference between `EXPLAIN` and `EXPLAIN ANALYZE`?** `EXPLAIN` shows the planned strategy and cost estimates without running the query; `EXPLAIN ANALYZE` runs it and reports actual timings and row counts.
+- **What do `xmin` and `xmax` record?** The transaction that created the row version and the one that expired it.
+- **Why do readers not block writers?** A writer makes a new version, and readers keep seeing the version their snapshot allows.
+- **What stops vacuum removing a dead version?** Some open snapshot might still need it.
+- **What does "write-ahead" mean?** The change is recorded durably in the log before the data page is written.
+- **When is BRIN a good choice?** A very large table whose column values follow the physical row order.
+- **Why might the planner ignore an index?** When many rows match, or statistics say so, a sequential scan is cheaper.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [PostgreSQL-Specific Features](01-postgresql-specific-features.md)
+**Go deeper (detailed step-by-step lessons):** [PostgreSQL-Specific Features](01-postgresql-specific-features.md) · [Inside PostgreSQL](02-inside-postgresql-mvcc-wal-and-plans.md)

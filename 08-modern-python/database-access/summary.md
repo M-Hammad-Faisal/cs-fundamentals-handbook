@@ -18,6 +18,9 @@
 - Sharing one session across threads or requests.
 - Forgetting `commit`, or touching lazy attributes after the session closed (`DetachedInstanceError`).
 - `Base.metadata.create_all` standing in for migrations in production.
+- Reading ORM objects after the session closed.
+- Read-modify-write in Python for counters and balances.
+- Catching `IntegrityError` and carrying on without rolling back.
 
 ## Self-check
 
@@ -27,8 +30,14 @@
 - **What is the N+1 problem and how do you detect and fix it?** One query for the parents plus one per parent for a lazy-loaded relationship; detect by counting or logging queries; fix with eager loading (`selectinload`, `joinedload`), joins or aggregation in SQL.
 - **When would you use a set-based `UPDATE` instead of changing objects?** When changing many rows by a rule: one statement in the database is far faster than loading each object into Python.
 - **Why use migrations instead of `create_all`?** `create_all` cannot alter existing tables; migrations are versioned, reviewable, reversible schema changes applied in order.
+- **Name the four main object states.** Transient, pending, persistent and detached (deleted is a further short-lived one).
+- **How do `flush` and `commit` differ?** `flush` sends SQL inside the open transaction; `commit` flushes and makes it permanent.
+- **What is the identity map?** The session's record that one primary key corresponds to one object.
+- **What does a savepoint let you do?** Roll back part of a transaction while keeping the rest.
+- **How does a version column detect a conflicting write?** The update includes the old version in its `WHERE`; if no row matches, someone else changed it.
+- **When is `selectinload` preferable to `joinedload`?** For collections, especially large ones, because it does not multiply parent rows.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Database Access from Python](01-sqlalchemy-and-database-access.md)
+**Go deeper (detailed step-by-step lessons):** [Database Access from Python](01-sqlalchemy-and-database-access.md) · [Sessions in Depth](02-object-states-concurrency-and-migrations.md)

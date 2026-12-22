@@ -22,7 +22,7 @@ Each stage hands control to the next and trusts it, which is why booting is a se
 
 ## 2. Stage 1: firmware
 
-When the CPU is reset it starts executing at a **fixed address** (on x86 the *reset vector* near the top of the first megabyte, today mapped to the firmware chip). The firmware does:
+When the CPU is reset it starts executing at a **fixed address**, the *reset vector*, which is mapped to the firmware chip (on the original 8086 it was 16 bytes below 1 MiB; on 32-bit and 64-bit x86 it is 16 bytes below 4 GiB). The firmware does:
 
 1. **POST (power-on self-test):** checks CPU, RAM and essential hardware; a failure gives **beep codes** or LEDs (the screen is not even initialized yet).
 2. **Initializes hardware:** memory controller, PCI buses, keyboard, display, storage controllers.
@@ -181,7 +181,7 @@ import os, platform
 if os.path.exists("/proc/cmdline"):
     print(open("/proc/cmdline").read().strip())             # e.g. BOOT_IMAGE=/vmlinuz root=UUID=... ro quiet splash
 else:
-    print(platform.system(), platform.release()[:20])        # Darwin 27.2.0   (macOS: `sysctl kern.bootargs`, `log show --boot`)
+    print(platform.system(), platform.release()[:20])        # e.g. Darwin 27.2.0   (macOS: `sysctl kern.bootargs`, `log show --boot`)
 ```
 
 On Linux: `dmesg | less` (kernel ring buffer), `journalctl -b` (everything from this boot), `systemd-analyze blame` (which services slowed startup), `systemd-analyze critical-chain`.

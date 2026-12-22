@@ -419,7 +419,7 @@ jobs:
 
 ## 11. Two real-world examples
 
-**Example 1: The Friday deploy.** A team ran tests by hand before each release and occasionally forgot. After adding CI with a Python-version matrix, a bug that only appeared on Python 3.10 (a removed library function) was caught on the pull request instead of by customers, and merging was blocked until the build was green.
+**Example 1: The Friday deploy.** A team ran tests by hand before each release and occasionally forgot. After adding CI with a Python-version matrix, a bug that only appeared on Python 3.10 (a library function that did not exist yet in that version) was caught on the pull request instead of by customers, and merging was blocked until the build was green.
 
 **Example 2: The surprise upgrade.** An unpinned dependency released a breaking change on a Tuesday night; the next morning's deploy failed. The team moved to a lock file with hashes and automated dependency-update pull requests, so upgrades became deliberate, tested changes that arrived during working hours.
 

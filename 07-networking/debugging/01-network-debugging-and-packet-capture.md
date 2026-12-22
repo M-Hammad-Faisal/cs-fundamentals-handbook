@@ -287,7 +287,7 @@ What to read from a capture:
 | many duplicate ACKs (`ack` not advancing) | a gap: later segments arrived but one is missing (triggers **fast retransmit**) |
 | `win 0` (zero window) | the receiver's buffer is full: the **application is not reading** fast enough |
 | `[R]` in the middle of a conversation | an abort by one side or a **middlebox** (firewall, load balancer) |
-| the server's `[F.]` first, then data from the client | normal close ordering; many `FIN_WAIT` leftovers hint at an app not closing sockets |
+| the server's `[F.]` first, then data from the client | normal close ordering; many sockets stuck in `CLOSE_WAIT` hint at an app not closing them |
 
 ### Measuring from a capture
 

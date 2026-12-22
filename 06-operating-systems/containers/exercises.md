@@ -90,7 +90,201 @@ Source code changes constantly and dependencies rarely. Copying only `requiremen
 
 </details>
 
+### Images, Networking and Orchestration
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+import hashlib
+
+def build(steps, cache):
+    """steps: list of (instruction, content_of_copied_files). Returns what happened to each step."""
+    parent, report = "", []
+    for instruction, content in steps:
+        key = hashlib.sha256(f"{parent}|{instruction}|{content}".encode()).hexdigest()
+        report.append((instruction, "cached" if key in cache else "built"))
+        cache.add(key)
+        parent = key
+    return report
+
+def show(report):
+    for instruction, result in report:
+        print(f"{result:6} {instruction}")
+
+def careless(code, deps):
+    return [("FROM python", ""), ("COPY . .", code + deps), ("RUN pip install", "")]
+
+def careful(code, deps):
+    return [("FROM python", ""), ("COPY requirements.txt .", deps), ("RUN pip install", ""), ("COPY . .", code + deps)]
+
+for recipe in (careless, careful):
+    cache = set()
+    build(recipe("v1", "flask"), cache)
+    print(f"--- {recipe.__name__}: only the code changed")
+    show(build(recipe("v2", "flask"), cache))
+# --- careless: only the code changed
+# cached FROM python
+# built  COPY . .
+# built  RUN pip install
+# --- careful: only the code changed
+# cached FROM python
+# cached COPY requirements.txt .
+# cached RUN pip install
+# built  COPY . .
+
+DELETED = None
+
+def image_size(layers):
+    return sum(size for layer in layers for size in layer.values() if size is not DELETED)
+
+def visible_size(layers):
+    files = {}
+    for layer in layers:
+        files.update(layer)
+    return sum(size for size in files.values() if size is not DELETED)
+
+base = {"os": 80}
+one_stage = [base, {"compiler": 300}, {"app": 20}, {"compiler": DELETED}]
+
+builder = [base, {"compiler": 300}, {"app": 20}]
+final = [base, {"app": builder[-1]["app"]}]
+
+registry, tags = {}, {}
+
+def push(tag, content):
+    digest = "sha256:" + hashlib.sha256(content.encode()).hexdigest()[:12]
+    registry[digest] = content
+    tags[tag] = digest
+    return digest
+
+first = push("myapp:latest", "version one")
+second = push("myapp:latest", "version two")
+
+class Network:
+    def __init__(self):
+        self.addresses, self.listening, self.published = {}, set(), {}
+
+    def run(self, name, port, publish=None):
+        self.addresses[name] = f"172.18.0.{len(self.addresses) + 2}"
+        self.listening.add((name, port))
+        if publish:
+            if publish in self.published:
+                raise ValueError(f"host port {publish} is already allocated")
+            self.published[publish] = (name, port)
+
+    def from_inside(self, source, host, port):
+        target = source if host == "localhost" else host
+        return f"reached {target}" if (target, port) in self.listening else "connection refused"
+
+    def from_outside(self, host_port):
+        if host_port not in self.published:
+            return "connection refused"
+        return f"reached {self.published[host_port][0]}"
+
+net = Network()
+net.run("web", 8000, publish=8080)
+net.run("db", 5432)
+
+def schedule(pods, nodes, strategy="spread"):
+    free = dict(nodes)                       # node -> free memory in GB
+    placement = {}
+    for pod, need in pods:
+        fits = [n for n in sorted(free) if free[n] >= need]          # filter
+        if not fits:
+            placement[pod] = "pending"
+            continue
+        pick = max if strategy == "spread" else min                  # score
+        node = pick(fits, key=lambda n: free[n])
+        free[node] -= need
+        placement[pod] = node
+    return placement
+
+nodes = {"n1": 8, "n2": 8}
+pods = [("a", 3), ("b", 3), ("c", 6)]
+
+def reconcile(desired, running):
+    """desired: (replicas, version). running: {name: version}. Makes ONE corrective action."""
+    replicas, version = desired
+    current = sorted(n for n, v in running.items() if v == version)
+    old = sorted(n for n, v in running.items() if v != version)
+    if len(current) < replicas and len(running) <= replicas:       # room for one surge container
+        number = 1
+        while f"web-{number}" in running:
+            number += 1
+        running[f"web-{number}"] = version
+        return f"start web-{number} {version}"
+    if old:
+        del running[old[0]]
+        return f"stop {old[0]}"
+    if len(current) > replicas:
+        del running[current[-1]]
+        return f"stop {current[-1]}"
+    return None
+
+def converge(desired, running):
+    actions = []
+    while (action := reconcile(desired, running)):
+        actions.append(action)
+    return actions
+
+running = {}
+converge((3, "v1"), running)
+del running["web-2"]                      # a container crashes
+converge((3, "v1"), running)
+converge((2, "v1"), running)              # scale down
+
+for action in converge((2, "v2"), running):
+    print(action)
+# start web-3 v2
+# stop web-1
+# start web-1 v2
+# stop web-2
+```
+
+</details>
+
+1. In the careful recipe, change the dependencies. Which steps are rebuilt?
+2. A layer adds a 50 MB file and the next layer deletes it. What are `image_size` and `visible_size` with a 80 MB base?
+3. Publish two containers on host port 8080 with `Network`. What happens?
+4. Schedule pods of 5, 5 and 5 GB on two 8 GB nodes. What is left pending?
+5. Set the desired replicas to 0. What does `converge` do to `running`?
+6. Why deploy by digest rather than by tag?
+
+<details>
+<summary>Solutions</summary>
+
+1. ```python
+   cache = set(); build(careful("v1", "flask"), cache)
+   show(build(careful("v1", "django"), cache))
+   # cached FROM python
+   # built  COPY requirements.txt .
+   # built  RUN pip install
+   # built  COPY . .
+   ```
+2. ```python
+   layers = [base, {"data": 50}, {"data": DELETED}]
+   print(image_size(layers), visible_size(layers))   # 130 80
+   ```
+3. ```python
+   net2 = Network(); net2.run("a", 80, publish=8080)
+   try:
+       net2.run("b", 80, publish=8080)
+   except ValueError as error:
+       print(error)   # host port 8080 is already allocated
+   ```
+4. ```python
+   print(schedule([("a", 5), ("b", 5), ("c", 5)], nodes))   # {'a': 'n1', 'b': 'n2', 'c': 'pending'}
+   ```
+   There is 6 GB free in total, but no single node has 5.
+5. ```python
+   print(converge((0, "v2"), running), running)   # ['stop web-3', 'stop web-1'] {}
+   ```
+6. A tag can be moved to different content; a digest always names the same bytes, so all machines match and a rollback is exact.
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Containers, Namespaces and cgroups](01-containers-and-namespaces.md)
+**Go deeper (detailed step-by-step lessons):** [Containers, Namespaces and cgroups](01-containers-and-namespaces.md) · [Images, Networking and Orchestration](02-images-networking-and-orchestration.md)

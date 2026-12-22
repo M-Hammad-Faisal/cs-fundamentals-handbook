@@ -255,7 +255,7 @@ print(df["product"].value_counts().to_string())
 ## 7. pandas habits that keep code fast and correct
 
 - **Vectorize.** Operate on whole columns (`df["a"] * df["b"]`), not row by row. `df.apply(f, axis=1)` and `iterrows()` are Python loops in disguise and can be 100x slower.
-- **Chain, don't mutate in place:** `df.assign(revenue=...).query("revenue > 10").sort_values("revenue")` reads like a recipe and avoids the infamous `SettingWithCopyWarning`; use `.loc` for assignment (`df.loc[mask, "col"] = value`).
+- **Chain, don't mutate in place:** `df.assign(revenue=...).query("revenue > 10").sort_values("revenue")` reads like a recipe and avoids writing to a filtered copy (the `SettingWithCopyWarning` of older pandas; pandas 3 uses copy-on-write); use `.loc` for assignment (`df.loc[mask, "col"] = value`).
 - **Check shapes and uniqueness after joins and filters** (`len(df)` before and after).
 - **Use proper dtypes:** dates as `datetime64`, repeated strings as `category`, integers as ints, not strings. Smaller dtypes mean less memory.
 - **Mind memory:** `pd.read_csv(..., usecols=[...], dtype={...}, chunksize=100_000)` for big files; for data larger than memory consider Polars, DuckDB (SQL over files) or a database.

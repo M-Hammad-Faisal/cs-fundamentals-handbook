@@ -173,7 +173,7 @@ A cgroup applies the same enforcement idea (exceed memory: killed; exceed CPU qu
 
 **Practical consequences you will meet:**
 
-- A container killed with **exit code 137** ran out of memory (128 + signal 9, the OOM killer).
+- A container that ends with **exit code 137** was killed by `SIGKILL` (128 + signal 9). Often the OOM killer did it, but `docker stop` also sends `SIGKILL` when `SIGTERM` is ignored, so check the `OOMKilled` field in `docker inspect`.
 - A container that is slow but not failing may be **CPU-throttled** by its quota.
 - Memory limits must be set **below** what the host has, and runtimes inside (the JVM, Python workers) must **read the cgroup limit**, not the host's RAM, or they size themselves too large.
 

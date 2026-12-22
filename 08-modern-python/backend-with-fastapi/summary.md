@@ -18,6 +18,9 @@
 - Checking that a user is logged in but not that the record is theirs (IDOR).
 - Global mutable state shared by all requests; catching an error and returning `200`.
 - Running with `--reload` or debug settings in production.
+- Creating a database engine or HTTP client inside every request.
+- Declaring `/{item_id}` before a fixed path such as `/count`.
+- Testing without `with TestClient(app)` when the app relies on lifespan.
 
 ## Self-check
 
@@ -27,8 +30,14 @@
 - **What is a dependency, and how does it help testing?** A function FastAPI calls and injects into handlers (a repository, the current user); tests can replace it with `app.dependency_overrides`.
 - **When do you use `def` and when `async def`?** `def` (run in a thread pool) for blocking code; `async def` only when everything awaited inside is non-blocking.
 - **How do you make a `POST` safe to retry?** Require an idempotency key from the client and return the stored result for repeated keys (stored durably, in the same transaction as the work).
+- **Why can the order of route declarations matter?** The first matching route wins, so a path parameter declared first can capture a fixed path.
+- **What runs before and after the `yield` in a lifespan?** Before: start-up (open resources). After: shutdown (close them).
+- **Within one request, how many times is a shared dependency called?** Once; the result is cached for that request.
+- **Which of two `http` middlewares runs first?** The one added last, as it is the outermost.
+- **When does a model-level validator run?** After all fields have validated successfully.
+- **What happens to a background task if the process stops?** It is lost.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Building a Web API with FastAPI](01-building-a-web-api-with-fastapi.md)
+**Go deeper (detailed step-by-step lessons):** [Building a Web API with FastAPI](01-building-a-web-api-with-fastapi.md) · [Structuring and Running a FastAPI Service](02-structuring-and-running-a-production-api.md)

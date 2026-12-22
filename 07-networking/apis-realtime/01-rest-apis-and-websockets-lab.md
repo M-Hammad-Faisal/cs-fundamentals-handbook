@@ -470,7 +470,7 @@ for text in ("hello", "second message", "x" * 300):
     print(opcode, payload[:30], len(payload))
 # 1 b'echo: hello' 11
 # 1 b'echo: second message' 20
-# 1 b'echo: xxxxxxxxxxxxxxxxxxxxxxxxx' 306
+# 1 b'echo: xxxxxxxxxxxxxxxxxxxxxxxx' 306
 
 sock.sendall(encode_frame(b"ping!", opcode=0x9, mask=True))
 print(read_frame(sock))                                         # (10, b'ping!')       opcode 0xA = pong

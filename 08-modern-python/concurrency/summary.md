@@ -16,6 +16,9 @@
 - Worker exceptions that nobody reads because `.result()` was never called.
 - Starting processes without an `if __name__ == "__main__":` guard (the spawn start method re-imports your module).
 - Creating thousands of threads instead of a bounded pool.
+- Using `Lock` where a method calls another method that takes the same lock (use `RLock`, or split out an unlocked helper).
+- Calling `Condition.wait()` without a loop or `wait_for`, so a wake-up with a false predicate is treated as true.
+- Taking two locks in different orders in different places.
 
 ## Self-check
 
@@ -25,8 +28,14 @@
 - **How does a lock fix `counter += 1`?** It makes the read-modify-write sequence atomic: only one thread can be inside the critical section at a time.
 - **What does a bounded queue give you?** Backpressure: producers block when consumers fall behind, bounding memory and latency.
 - **How do you stop a thread cleanly?** Set an `Event` that the thread checks between units of work, then `join()` it.
+- **Why does a plain `Lock` deadlock when its holder acquires it again?** It does not record an owner, so the second acquire waits for a release that can only come from the same, now blocked, thread.
+- **What does `Semaphore(3)` guarantee?** At most three holders of a permit at any moment.
+- **What does `Condition.wait_for` do with the lock while it waits?** It releases the lock while sleeping and reacquires it before returning.
+- **What is `threading.local` for, and what is the trap with pools?** Separate data per thread (for example one connection each); pool threads are reused, so old values remain for the next task.
+- **Name two ways to prevent or escape a deadlock.** Take locks in one global order; use acquire timeouts and back off.
+- **Why must a function sent to a process pool be defined at module level?** It is pickled by its module and name, and the child imports it; lambdas and local functions have no importable name.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Threads, Processes and Futures in Practice](01-threads-processes-and-futures.md)
+**Go deeper (detailed step-by-step lessons):** [Threads, Processes and Futures in Practice](01-threads-processes-and-futures.md) · [Synchronisation, Process Pools and Sub-interpreters](02-synchronisation-processes-and-interpreters.md)

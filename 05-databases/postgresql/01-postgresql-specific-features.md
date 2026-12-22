@@ -253,7 +253,7 @@ The workflow from the [indexes lesson](../indexes-query-plans/README.md) applies
 
 **Example 1: A queue without a queue server.** A small SaaS needed background emails and reports. Rather than run a broker, it stored jobs in a table and let workers claim them with `FOR UPDATE SKIP LOCKED`. Jobs, their results and the business data changed in **one transaction**, so there was never a state where an email was sent but the order was not saved. At a few hundred jobs per second this was plenty, and a broker could be added later.
 
-**Example 2: A mysteriously growing table.** A table updated millions of times a day kept growing and slowing down. `pg_stat_user_tables` showed millions of dead tuples; `pg_stat_activity` showed a forgotten transaction, open for days, holding an old snapshot so autovacuum could not remove anything. Closing it and adding an idle-transaction timeout let vacuum catch up and the table shrank back to normal speed.
+**Example 2: A mysteriously growing table.** A table updated millions of times a day kept growing and slowing down. `pg_stat_user_tables` showed millions of dead tuples; `pg_stat_activity` showed a forgotten transaction, open for days, holding an old snapshot so autovacuum could not remove anything. Closing it and adding an idle-transaction timeout let vacuum catch up: the table stopped growing and queries recovered. (Plain `VACUUM` makes dead space reusable but usually does not shrink the file.)
 
 ## 12. Common mistakes
 

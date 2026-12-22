@@ -17,7 +17,7 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 | Transactions, ACID and Isolation | [overview](transactions-acid/README.md)<br>[Transactions Lab](transactions-acid/01-transactions-lab.md) | [ex](transactions-acid/exercises.md) | [sum](transactions-acid/summary.md) |
 | Normalization and Schema Design | [overview](normalization-schema-design/README.md)<br>[Normalization Lab](normalization-schema-design/01-normalization-lab.md) | [ex](normalization-schema-design/exercises.md) | [sum](normalization-schema-design/summary.md) |
 | NoSQL and Choosing a Database | [overview](nosql/README.md)<br>[NoSQL Lab](nosql/01-nosql-lab.md) | [ex](nosql/exercises.md) | [sum](nosql/summary.md) |
-| PostgreSQL | [overview](postgresql/README.md)<br>[PostgreSQL-Specific Features](postgresql/01-postgresql-specific-features.md) | [ex](postgresql/exercises.md) | [sum](postgresql/summary.md) |
+| PostgreSQL | [overview](postgresql/README.md)<br>[PostgreSQL-Specific Features](postgresql/01-postgresql-specific-features.md)<br>[Inside PostgreSQL](postgresql/02-inside-postgresql-mvcc-wal-and-plans.md) | [ex](postgresql/exercises.md) | [sum](postgresql/summary.md) |
 | Database Internals | [overview](database-internals/README.md)<br>[How a Database Runs Your Query](database-internals/01-query-execution-joins-and-the-optimizer.md)<br>[Storage Layouts, Column Stores and Analytics](database-internals/02-storage-layouts-columnar-stores-and-olap.md) | [ex](database-internals/exercises.md) | [sum](database-internals/summary.md) |
 <!-- topics:end -->
 

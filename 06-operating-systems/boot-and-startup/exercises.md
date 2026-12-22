@@ -96,7 +96,173 @@ def startup_waves(units):
 
 </details>
 
+### Init Systems and Service Supervision
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+from graphlib import TopologicalSorter, CycleError
+import signal, subprocess, sys
+import signal, sys, time
+import signal, time
+import time
+
+UNITS = {                      # name: (requires, wants, after)
+    "network": ([], [], []),
+    "database": (["network"], [], ["network"]),
+    "metrics": ([], [], []),
+    "webapp": (["database"], ["metrics"], ["database", "metrics"]),
+}
+
+def boot(units, broken=()):
+    """Start every unit in waves. A unit is skipped if something it Requires (and is ordered after) is not running."""
+    sorter = TopologicalSorter({name: set(u[2]) for name, u in units.items()})
+    sorter.prepare()
+    state, waves = {}, []
+    while sorter.is_active():
+        ready = sorted(sorter.get_ready())
+        waves.append(ready)
+        for name in ready:
+            requires, _, after = units[name]
+            missing = [r for r in requires if r in after and state.get(r) != "running"]
+            if missing:
+                state[name] = "skipped"
+            else:
+                state[name] = "failed" if name in broken else "running"
+            sorter.done(name)
+    return waves, state
+
+waves, state = boot(UNITS)
+# [['metrics', 'network'], ['database'], ['webapp']]
+# {'metrics': 'running', 'network': 'running', 'database': 'running', 'webapp': 'running'}
+
+for broken in ("metrics", "network"):
+    _, state = boot(UNITS, broken={broken})
+    print(broken, "->", dict(sorted(state.items())))
+# metrics -> {'database': 'running', 'metrics': 'failed', 'network': 'running', 'webapp': 'running'}
+# network -> {'database': 'skipped', 'metrics': 'running', 'network': 'failed', 'webapp': 'skipped'}
+
+try:
+    boot({"a": ([], [], ["b"]), "b": ([], [], ["a"])})
+except CycleError as error:
+    print("cycle among:", sorted(set(error.args[1])))
+# cycle among: ['a', 'b']
+
+POLITE = '''
+def finish(signum, frame):
+    print("flushing and closing", flush=True)
+    sys.exit(0)
+signal.signal(signal.SIGTERM, finish)
+while True:
+    time.sleep(0.05)
+'''
+STUBBORN = '''
+signal.signal(signal.SIGTERM, signal.SIG_IGN)
+while True:
+    time.sleep(0.05)
+'''
+DEFAULT = '''
+while True:
+    time.sleep(0.05)
+'''
+
+def stop(code, grace=1.0):
+    child = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True)
+    child.stdout.readline()                        # wait until the child says "ready"
+    child.send_signal(signal.SIGTERM)
+    try:
+        rest, _ = child.communicate(timeout=grace)
+        killed = False
+    except subprocess.TimeoutExpired:
+        child.kill()                               # SIGKILL
+        rest, _ = child.communicate()
+        killed = True
+    return child.returncode, killed, rest.strip()
+
+# (0, False, 'flushing and closing')
+# (-15, False, '')
+# (-9, True, '')
+
+stopping = False
+
+def request_stop(signum, frame):
+    global stopping
+    stopping = True                                # do almost nothing inside a handler
+
+def work(jobs, stop_after):
+    global stopping
+    stopping, done = False, []
+    for job in jobs:
+        if stopping:
+            break
+        if job == stop_after:
+            request_stop(signal.SIGTERM, None)     # stands in for a signal arriving mid-job
+        done.append(job)                           # the current job still completes
+    return done
+
+# [1, 2, 3]
+
+def supervise(exit_codes, policy="on-failure", base_delay=1, max_delay=8, limit=5):
+    """exit_codes: how each successive run ends. Returns a log of (start_time, exit_code)."""
+    clock, delay, log = 0, base_delay, []
+    for starts, code in enumerate(exit_codes, 1):
+        log.append((clock, code))
+        if policy == "no" or (policy == "on-failure" and code == 0):
+            return log, "stopped"
+        if starts == limit:
+            return log, "gave up"
+        clock += delay
+        delay = min(delay * 2, max_delay)
+    return log, "running"
+
+# ([(0, 1), (1, 1), (3, 0)], 'stopped')
+# ([(0, 1), (1, 1), (3, 1), (7, 1), (15, 1)], 'gave up')
+# running stopped
+
+def first_request(app_waits_for, launched_at=0, ready_after=5):
+    db_ready = launched_at + ready_after
+    app_start = launched_at if app_waits_for == "launched" else db_ready
+    return "ok" if app_start >= db_ready else "connection refused"
+
+order = [name for wave in boot(UNITS)[0] for name in wave]
+# start: ['metrics', 'network', 'database', 'webapp']
+# stop:  ['webapp', 'database', 'network', 'metrics']
+```
+
+</details>
+
+1. Add a `proxy` unit that requires and is ordered after `webapp`. Print the waves.
+2. With `proxy` added, break `database`. Which units are skipped?
+3. A unit has `Requires=db` but no `After=db`. In the `boot` model, what happens if `db` is broken, and why?
+4. How would the shell report a process killed by `SIGKILL`? And by `SIGTERM`?
+5. Use `supervise` with `base_delay=2`, `max_delay=5`, `limit=4` on a service that always fails. When does each start happen?
+6. A service exits with code 0 when its work is finished. Which restart policy would you choose, and what goes wrong with `always`?
+
+<details>
+<summary>Solutions</summary>
+
+1. ```python
+   more = dict(UNITS, proxy=(["webapp"], [], ["webapp"]))
+   print(boot(more)[0])   # [['metrics', 'network'], ['database'], ['webapp'], ['proxy']]
+   ```
+2. ```python
+   print(sorted(n for n, s in boot(more, broken={"database"})[1].items() if s == "skipped"))   # ['proxy', 'webapp']
+   ```
+3. ```python
+   loose = {"db": ([], [], []), "app": (["db"], [], [])}
+   print(boot(loose, broken={"db"}))   # ([['app', 'db']], {'app': 'running', 'db': 'failed'})
+   ```
+   They start together, so the model cannot know `db` will fail when it starts `app`. Ordering is what makes the requirement check possible.
+4. `137` (128 + 9) and `143` (128 + 15).
+5. ```python
+   print(supervise([1] * 9, base_delay=2, max_delay=5, limit=4))   # ([(0, 1), (2, 1), (6, 1), (11, 1)], 'gave up')
+   ```
+6. `on-failure` (or `no`). With `always` the finished job is started again, repeating its work.
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [The Boot Process and Bootloaders](01-boot-process-and-bootloaders.md)
+**Go deeper (detailed step-by-step lessons):** [The Boot Process and Bootloaders](01-boot-process-and-bootloaders.md) · [Init Systems and Service Supervision](02-init-systems-and-service-supervision.md)

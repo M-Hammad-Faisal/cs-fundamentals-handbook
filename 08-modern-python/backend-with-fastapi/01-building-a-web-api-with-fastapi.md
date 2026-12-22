@@ -172,7 +172,7 @@ API_KEYS = {"key-ada": {"user": "ada", "role": "admin"}, "key-bob": {"user": "bo
 
 def current_user(x_api_key: str = Header(default="")):       # reads the X-API-Key header
     for key, user in API_KEYS.items():
-        if hmac.compare_digest(key, x_api_key):               # constant-time comparison
+        if hmac.compare_digest(key.encode(), x_api_key.encode()):   # constant-time; bytes, so non-ASCII input cannot crash it
             return user
     raise HTTPException(status_code=401, detail="missing or invalid API key")
 

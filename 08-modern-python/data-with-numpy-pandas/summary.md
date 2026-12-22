@@ -18,6 +18,9 @@
 - A single missing value turning an integer column into floats.
 - Averaging averages: the mean of group means differs from the overall mean when groups have different sizes.
 - Loading a huge CSV whole instead of using `usecols`, `dtype` or `chunksize`.
+- Using `errors="coerce"` and never counting the new missing values.
+- Letting `read_csv` guess: an id such as `007` becomes `7`, and the text `NA` (perhaps a country code) becomes missing.
+- Calling `drop_duplicates()` when two identical rows are two real events.
 
 ## Self-check
 
@@ -27,8 +30,14 @@
 - **What is the difference between a view and a copy, and which operations give which?** A view shares memory with the original (basic slicing); a copy is independent (`.copy()`, fancy indexing, boolean masks).
 - **What does `groupby` do conceptually?** Split rows into groups by key, apply an aggregate to each group, and combine the results.
 - **How do you filter rows by two conditions in pandas?** `df[(cond1) & (cond2)]`, with parentheses around each condition (use `|` for or).
+- **Why load a messy file as text first?** So that nothing is converted by guesswork; you choose each conversion and can show the original text of failures.
+- **What is the risk of `errors="coerce"`, and how do you manage it?** Bad values silently become missing; count them and inspect or set aside those rows.
+- **When is the `category` type worth using?** For columns with few distinct values repeated many times, or with a meaningful order.
+- **What is the difference between wide and long data?** Wide has a column per variable value such as a month; long has one row per observation.
+- **How does `transform` differ from `agg`?** `agg` returns one row per group; `transform` returns a value for every original row.
+- **What do `validate` and `indicator` do in `merge`?** `validate` raises if keys are not unique as claimed; `indicator` adds a column saying which side each row came from.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [NumPy and pandas Essentials](01-numpy-and-pandas-essentials.md)
+**Go deeper (detailed step-by-step lessons):** [NumPy and pandas Essentials](01-numpy-and-pandas-essentials.md) · [Cleaning, Reshaping and Combining Data](02-cleaning-reshaping-and-combining-data.md)

@@ -94,7 +94,221 @@ def build_parser():
 
 </details>
 
+### Files, Data Formats and Handy Containers
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+import tempfile
+from pathlib import Path, PurePosixPath
+import json
+from datetime import date
+import csv
+import tomllib
+import os
+import shutil
+import zipfile
+from collections import Counter, defaultdict, deque
+import bisect
+import heapq
+from itertools import accumulate, batched, chain, combinations, pairwise, product
+from decimal import Decimal, ROUND_HALF_UP
+import hashlib
+import random
+import secrets
+
+p = PurePosixPath("/srv/data/reports/sales.2026.csv")   # "Pure" paths only manipulate text
+# sales.2026.csv sales.2026 .csv ['.2026', '.csv']
+# /srv/data/reports | sales.2026.json
+# reports/sales.2026.csv
+
+tmp = tempfile.TemporaryDirectory()                     # removed by tmp.cleanup() at the end
+root = Path(tmp.name)
+(root / "logs" / "2026").mkdir(parents=True, exist_ok=True)
+for name in ("logs/app.log", "logs/2026/jan.log", "logs/notes.txt"):
+    (root / name).write_text("x\n", encoding="utf-8")
+
+# ['app.log']
+# ['logs/2026/jan.log', 'logs/app.log']
+# True True False
+
+note = root / "note.txt"
+note.write_text("café\n", encoding="utf-8")
+# b'caf\xc3\xa9\n'
+# 4 characters, 6 bytes
+# cafÃ© <- the wrong encoding gives garbage, not an error
+
+with note.open("a", encoding="utf-8") as handle:         # "a" appends; "w" would erase first
+    handle.write("second line\n")
+with note.open(encoding="utf-8") as handle:
+    for number, line in enumerate(handle, start=1):      # one line at a time: fine for huge files
+        print(number, line.rstrip("\n"))
+# 1 café
+# 2 second line
+
+data = {"id": 7, "tags": ("a", "b"), 1: None, "ok": True, "city": "Zürich"}
+text = json.dumps(data)
+# {"id": 7, "tags": ["a", "b"], "1": null, "ok": true, "city": "Z\u00fcrich"}
+# {'id': 7, 'tags': ['a', 'b'], '1': None, 'ok': True, 'city': 'Zürich'}
+try:
+    json.dumps({"when": date(2026, 3, 14)})
+except TypeError as error:
+    print(error)
+# Object of type date is not JSON serializable
+# {"when": "2026-03-14"}
+# {"a": "é", "b": 1}
+
+table = root / "people.csv"
+rows = [{"name": "Lovelace, Ada", "note": 'said "hi"'}, {"name": "Bo", "note": "two\nlines"}]
+with table.open("w", newline="", encoding="utf-8") as handle:      # newline="" lets csv control line endings
+    writer = csv.DictWriter(handle, fieldnames=["name", "note"])
+    writer.writeheader()
+    writer.writerows(rows)
+
+# "Lovelace, Ada","said ""hi"""
+with table.open(newline="", encoding="utf-8") as handle:
+    back = list(csv.DictReader(handle))
+# True 2
+# 3 pieces from split, but the line has 2 fields
+
+config = tomllib.loads("""
+title = "demo"
+[server]
+port = 8080
+debug = false
+hosts = ["a.example", "b.example"]
+""")
+# {'title': 'demo', 'server': {'port': 8080, 'debug': False, 'hosts': ['a.example', 'b.example']}}
+
+def write_atomically(path, text):
+    fd, temp_name = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())        # ask the OS to put the bytes on disk
+        os.replace(temp_name, path)          # readers see the old file or the new one
+    except BaseException:
+        Path(temp_name).unlink(missing_ok=True)
+        raise
+
+settings = root / "settings.json"
+write_atomically(settings, '{"version": 1}')
+try:
+    write_atomically(settings, 12345)        # not a str: fails part way through
+except TypeError:
+    print("write failed; file still says", settings.read_text(encoding="utf-8"))
+# write failed; file still says {"version": 1}
+# []
+
+backup = root / "backup"
+shutil.copytree(root / "logs", backup)
+# ['app.log', 'jan.log', 'notes.txt']
+
+archive = shutil.make_archive(str(root / "logs-archive"), "zip", root_dir=root / "logs")
+with zipfile.ZipFile(archive) as bundle:
+    print(sorted(n for n in bundle.namelist() if not n.endswith("/")))
+# ['2026/jan.log', 'app.log', 'notes.txt']
+shutil.rmtree(backup)                        # deletes the whole tree, no undo
+# False
+
+votes = Counter("abacabad")
+# [('a', 4), ('b', 2)]
+# [('a', 2), ('b', 1), ('c', 1), ('d', 1)] 0
+
+graph = defaultdict(list)                    # a missing key starts as an empty list
+for a, b in [("x", "y"), ("x", "z"), ("y", "z")]:
+    graph[a].append(b)
+# {'x': ['y', 'z'], 'y': ['z']}
+
+recent = deque(maxlen=3)                     # old items fall off the other end
+for n in range(6):
+    recent.append(n)
+# [3, 4, 5]
+
+jobs = []
+for priority, name in [(3, "backup"), (1, "alert"), (2, "email")]:
+    heapq.heappush(jobs, (priority, name))
+# ['alert', 'email', 'backup']
+# [9, 5] [1, 3]
+
+limits, grades = [40, 50, 60, 70], "FDCBA"
+# ['F', 'D', 'B', 'A', 'A']
+
+# [1, 2, 3] [1, 3, 6, 10]
+# [('a', 'b', 'c'), ('d', 'e', 'f'), ('g',)]
+# [(10, 13), (13, 11)]
+# ['ab', 'ac', 'bc'] 6
+
+# 0.30000000000000004 0.3
+# 2.67 2.68
+
+# 2cf24dba5fb0a30e
+with note.open("rb") as handle:
+    print(hashlib.file_digest(handle, "sha256").hexdigest() == hashlib.sha256(note.read_bytes()).hexdigest())
+# True
+rng = random.Random(1)
+# True
+token = secrets.token_urlsafe(16)
+# 22 True
+tmp.cleanup()
+# False
+```
+
+</details>
+
+1. For `PurePosixPath("/a/b/report.tar.gz")`, print the name, the suffixes and the name without any suffix.
+2. Write `[{"n": 1}, {"n": 2}]` as **JSON Lines** (one object per line) into a `StringIO`, read it back and sum `n`.
+3. Given the CSV text `item,qty\n"nuts, mixed",2\nrice,5\n`, total the quantities.
+4. Keep the three highest of the scores `[12, 80, 45, 99, 3, 67]` without sorting the whole list yourself.
+5. Group `["eat", "tea", "tan", "ate", "nat"]` into anagrams.
+6. Find which of these byte strings have equal content using hashes: `{"a": b"cat", "b": b"dog", "c": b"cat"}`.
+
+<details>
+<summary>Solutions</summary>
+
+1. ```python
+   q = PurePosixPath("/a/b/report.tar.gz")
+   print(q.name, q.suffixes, q.name.removesuffix("".join(q.suffixes)))
+   # report.tar.gz ['.tar', '.gz'] report
+   ```
+2. ```python
+   import io
+   buffer = io.StringIO()
+   for record in [{"n": 1}, {"n": 2}]:
+       buffer.write(json.dumps(record) + "\n")
+   buffer.seek(0)
+   print(sum(json.loads(line)["n"] for line in buffer))
+   # 3
+   ```
+3. ```python
+   source = io.StringIO('item,qty\n"nuts, mixed",2\nrice,5\n')
+   print(sum(int(row["qty"]) for row in csv.DictReader(source)))
+   # 7
+   ```
+4. ```python
+   print(heapq.nlargest(3, [12, 80, 45, 99, 3, 67]))
+   # [99, 80, 67]
+   ```
+5. ```python
+   groups = defaultdict(list)
+   for word in ["eat", "tea", "tan", "ate", "nat"]:
+       groups["".join(sorted(word))].append(word)
+   print(list(groups.values()))
+   # [['eat', 'tea', 'ate'], ['tan', 'nat']]
+   ```
+6. ```python
+   same = defaultdict(list)
+   for key, content in {"a": b"cat", "b": b"dog", "c": b"cat"}.items():
+       same[hashlib.sha256(content).hexdigest()].append(key)
+   print([keys for keys in same.values() if len(keys) > 1])
+   # [['a', 'c']]
+   ```
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [The Standard Library Toolbox](01-regex-datetime-subprocess-argparse.md)
+**Go deeper (detailed step-by-step lessons):** [The Standard Library Toolbox](01-regex-datetime-subprocess-argparse.md) · [Files, Data Formats and Handy Containers](02-files-data-formats-and-containers.md)

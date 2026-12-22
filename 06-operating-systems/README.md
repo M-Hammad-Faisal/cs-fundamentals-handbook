@@ -17,8 +17,8 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 | Memory Management and Virtual Memory | [overview](memory-virtual-memory/README.md)<br>[Virtual Memory](memory-virtual-memory/01-paging-and-address-translation.md)<br>[Page Replacement Algorithms](memory-virtual-memory/02-page-replacement-algorithms.md)<br>[Segmentation](memory-virtual-memory/03-segmentation.md) | [ex](memory-virtual-memory/exercises.md) | [sum](memory-virtual-memory/summary.md) |
 | Concurrency, Synchronization and Deadlocks | [overview](concurrency-deadlocks/README.md)<br>[Race Conditions and Synchronization](concurrency-deadlocks/01-race-conditions-and-synchronization.md)<br>[Deadlock](concurrency-deadlocks/02-deadlock.md) | [ex](concurrency-deadlocks/exercises.md) | [sum](concurrency-deadlocks/summary.md) |
 | File Systems and I/O | [overview](file-systems-io/README.md)<br>[File Systems in Depth](file-systems-io/01-file-systems-in-depth.md) | [ex](file-systems-io/exercises.md) | [sum](file-systems-io/summary.md) |
-| Boot and Startup | [overview](boot-and-startup/README.md)<br>[The Boot Process and Bootloaders](boot-and-startup/01-boot-process-and-bootloaders.md) | [ex](boot-and-startup/exercises.md) | [sum](boot-and-startup/summary.md) |
-| Containers | [overview](containers/README.md)<br>[Containers, Namespaces and cgroups](containers/01-containers-and-namespaces.md) | [ex](containers/exercises.md) | [sum](containers/summary.md) |
+| Boot and Startup | [overview](boot-and-startup/README.md)<br>[The Boot Process and Bootloaders](boot-and-startup/01-boot-process-and-bootloaders.md)<br>[Init Systems and Service Supervision](boot-and-startup/02-init-systems-and-service-supervision.md) | [ex](boot-and-startup/exercises.md) | [sum](boot-and-startup/summary.md) |
+| Containers | [overview](containers/README.md)<br>[Containers, Namespaces and cgroups](containers/01-containers-and-namespaces.md)<br>[Images, Networking and Orchestration](containers/02-images-networking-and-orchestration.md) | [ex](containers/exercises.md) | [sum](containers/summary.md) |
 <!-- topics:end -->
 
 Back to the [handbook home](../README.md) · [index](../INDEX.md).

@@ -17,6 +17,9 @@
 - Tests that pass only on your machine because CI uses a different Python or clean environment.
 - Never testing the built package, only the source tree.
 - Keeping the version number in several places.
+- Comparing version strings with `<` or `>`.
+- Pinning `==` in a **library**, which makes it impossible to combine with other packages.
+- No lock file in an **application**, so each deploy can install something different.
 
 ## Self-check
 
@@ -26,8 +29,14 @@
 - **What does pre-commit do, and how is it different from CI?** It runs checks locally at commit time so bad changes never reach the repository; CI runs on a clean server for every push and pull request, so it is the shared, authoritative gate.
 - **What is a CI matrix?** A set of values (such as Python versions) for which the same job runs in parallel.
 - **Why a multi-stage Dockerfile and a non-root user?** The multi-stage build leaves build tools out of the final image (smaller, fewer vulnerabilities); a non-root user limits what a compromised process can do.
+- **Why is `"1.10" < "1.9"` as text, and what should you compare?** Text is compared character by character, and `1` sorts before `9`. Parse into numbers (with `packaging.version.Version` in real code).
+- **What does each part of `MAJOR.MINOR.PATCH` promise?** MAJOR: breaking change. MINOR: new, compatible features. PATCH: compatible bug fixes. Below 1.0 nothing is promised.
+- **What does `~=2.4.1` accept?** Versions that are at least 2.4.1 and still in the 2.4 series.
+- **What does a resolver do when two rules on one package cannot both hold?** It backtracks and tries other versions; if none works, it reports a conflict.
+- **What can a lock file with hashes protect against, and what can it not?** It stops an unreviewed new version or altered file being installed. It cannot detect code that was already malicious or vulnerable when it was locked.
+- **Why should a library avoid exact pins and needless upper bounds?** Every project that uses the library inherits those rules, so tight rules cause conflicts.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Engineering Workflow](01-ci-docker-pre-commit-and-publishing.md)
+**Go deeper (detailed step-by-step lessons):** [Engineering Workflow](01-ci-docker-pre-commit-and-publishing.md) · [Versions, Dependencies and Releases](02-versions-dependencies-and-releases.md)

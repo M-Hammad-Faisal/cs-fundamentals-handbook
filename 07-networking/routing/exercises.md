@@ -131,7 +131,215 @@ net = Internet(customer_of=[(3, 1), (7, 1), (4, 2), (5, 3), (5, 4)], peers=[(1, 
 
 </details>
 
+### Inside the Router
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+import ipaddress
+import random
+import hashlib
+
+class Node:
+    __slots__ = ("children", "hop")
+    def __init__(self):
+        self.children = [None, None]
+        self.hop = None
+
+def bits(address, length):
+    value = int(address)
+    return [(value >> (31 - i)) & 1 for i in range(length)]
+
+class Trie:
+    def __init__(self):
+        self.root, self.nodes = Node(), 1
+
+    def insert(self, prefix, hop):
+        net = ipaddress.ip_network(prefix)
+        node = self.root
+        for bit in bits(net.network_address, net.prefixlen):
+            if node.children[bit] is None:
+                node.children[bit] = Node()
+                self.nodes += 1
+            node = node.children[bit]
+        node.hop = hop
+
+    def lookup(self, address):
+        node, best, steps = self.root, self.root.hop, 0
+        for bit in bits(ipaddress.ip_address(address), 32):
+            node = node.children[bit]
+            if node is None:
+                break
+            steps += 1
+            if node.hop is not None:
+                best = node.hop
+        return best, steps
+
+ROUTES = [("0.0.0.0/0", "isp"), ("10.0.0.0/8", "corp"), ("10.20.0.0/16", "dc-a"),
+          ("10.20.5.0/24", "rack-5"), ("10.20.5.128/25", "rack-5b")]
+fib = Trie()
+for prefix, hop in ROUTES:
+    fib.insert(prefix, hop)
+
+for address in ("10.20.5.200", "10.20.5.77", "10.20.9.1", "10.99.0.1", "8.8.8.8"):
+    print(address, fib.lookup(address))
+# 10.20.5.200 ('rack-5b', 25)
+# 10.20.5.77 ('rack-5', 24)
+# 10.20.9.1 ('dc-a', 20)
+# 10.99.0.1 ('corp', 9)
+# 8.8.8.8 ('isp', 6)
+
+def linear_lookup(routes, address):
+    ip = ipaddress.ip_address(address)
+    matches = [(ipaddress.ip_network(p).prefixlen, hop) for p, hop in routes if ip in ipaddress.ip_network(p)]
+    return max(matches)[1] if matches else None
+
+rng = random.Random(7)
+table = {"0.0.0.0/0": "default"}
+while len(table) < 300:
+    length = rng.randint(8, 28)
+    base = (10 << 24) | rng.getrandbits(24)
+    net = ipaddress.ip_network((base >> (32 - length) << (32 - length), length))
+    table[str(net)] = f"hop{rng.randint(1, 4)}"
+big = Trie()
+for prefix, hop in table.items():
+    big.insert(prefix, hop)
+probes = [str(ipaddress.ip_address((10 << 24) | rng.getrandbits(24))) for _ in range(500)]
+routes = list(table.items())
+
+DISTANCE = {"connected": 0, "static": 1, "ebgp": 20, "ospf": 110, "rip": 120, "ibgp": 200}
+
+offers = [
+    ("192.0.2.0/24", "rip",    2, "via R1"),
+    ("192.0.2.0/24", "ospf",  20, "via R2"),
+    ("192.0.2.0/24", "ospf",  20, "via R3"),
+    ("192.0.2.0/24", "ospf",  30, "via R4"),
+    ("198.51.100.0/24", "rip", 5, "via R1"),
+    ("198.51.100.0/24", "static", 0, "via R9"),
+]
+
+def build_fib(offers):
+    best = {}
+    for prefix, source, metric, hop in offers:
+        rank = (DISTANCE[source], metric)
+        if prefix not in best or rank < best[prefix][0]:
+            best[prefix] = (rank, [hop])
+        elif rank == best[prefix][0]:
+            best[prefix][1].append(hop)
+    return {prefix: hops for prefix, (_, hops) in sorted(best.items())}
+
+# {'192.0.2.0/24': ['via R2', 'via R3'], '198.51.100.0/24': ['via R9']}
+
+def flow_hash(flow):
+    return int.from_bytes(hashlib.sha256(repr(flow).encode()).digest()[:4], "big")
+
+def pick(flow, hops):
+    return hops[flow_hash(flow) % len(hops)]
+
+flows = [("10.0.0.%d" % (i % 20), "203.0.113.9", "tcp", 40000 + i, 443) for i in range(2000)]
+hops = ["A", "B", "C", "D"]
+load = {h: 0 for h in hops}
+for flow in flows:
+    load[pick(flow, hops)] += 1
+moved = sum(pick(f, hops) != pick(f, hops[:3]) for f in flows)
+
+def rendezvous(flow, hops):
+    return max(hops, key=lambda h: hashlib.sha256(f"{h}|{flow}".encode()).digest())
+
+on_removed = sum(rendezvous(f, hops) == "D" for f in flows)
+moved = sum(rendezvous(f, hops) != rendezvous(f, hops[:3]) for f in flows)
+
+class Nat:
+    def __init__(self, public_ip, first_port=40000, idle_timeout=60):
+        self.public_ip, self.next_port, self.idle = public_ip, first_port, idle_timeout
+        self.out = {}          # (private_ip, private_port, remote) -> public_port
+        self.back = {}         # (public_port, remote) -> (private_ip, private_port)
+        self.seen = {}         # public_port -> time last used
+        self.forwards = {}     # public_port -> (private_ip, private_port)
+
+    def outbound(self, now, src, sport, remote):
+        self.expire(now)
+        key = (src, sport, remote)
+        if key not in self.out:
+            self.out[key] = self.next_port
+            self.back[(self.next_port, remote)] = (src, sport)
+            self.next_port += 1
+        port = self.out[key]
+        self.seen[port] = now
+        return (self.public_ip, port)
+
+    def inbound(self, now, remote, public_port):
+        self.expire(now)
+        if (public_port, remote) in self.back:
+            self.seen[public_port] = now
+            return self.back[(public_port, remote)]
+        return self.forwards.get(public_port)          # None means: drop
+
+    def expire(self, now):
+        for key, port in list(self.out.items()):
+            if now - self.seen[port] > self.idle:
+                del self.out[key], self.back[(port, key[2])], self.seen[port]
+
+nat = Nat("203.0.113.5")
+server = ("198.51.100.7", 443)
+
+nat.forwards[8080] = ("192.168.1.20", 80)
+
+def best_route(routes, local_pref):
+    def key(r):
+        return (-local_pref.get(r["from"], 100), len(r["path"]), r["from"])
+    return min(routes, key=key)
+
+# AS 65000 hears the same prefix (originated by AS 64500) from two providers
+via_one = {"from": "ISP1", "path": [64601, 64500]}
+via_two = {"from": "ISP2", "path": [64602, 64603, 64500]}
+
+prepended = {"from": "ISP1", "path": [64601, 64500, 64500, 64500]}
+
+def export(route, neighbour):
+    if f"no-export-to:{neighbour}" in route["communities"]:
+        return None
+    return {**route, "path": [64700] + route["path"]}
+
+route = {"path": [65000], "communities": {"no-export-to:PeerB"}}
+```
+
+</details>
+
+1. Using `ROUTES`, what are the next hops for `10.20.5.127` and `10.20.5.128`? Explain the difference.
+2. Add a route `10.20.5.200/32` with hop `test-host`. Which lookups change, and how many steps does that lookup take?
+3. Write `aggregate(prefixes)` that merges prefixes sharing a next hop, using `ipaddress.collapse_addresses`, and apply it to four adjacent `/26` blocks.
+4. Offers for one prefix are: iBGP, OSPF cost 10, eBGP. Which wins? What if the eBGP session drops?
+5. A NAT has one public address and one remote server address and port. Using ports 1024 to 65535, how many simultaneous connections to that server can it map, and why can it map more if the remotes differ?
+6. You want most inbound traffic on provider A. Name two ways to encourage it, and say which is stronger and what it costs.
+
+<details>
+<summary>Solutions</summary>
+
+1. ```python
+   print(fib.lookup("10.20.5.127")[0], fib.lookup("10.20.5.128")[0])   # rack-5 rack-5b
+   ```
+   `10.20.5.128/25` covers `.128` to `.255`; `.127` falls back to the `/24`.
+2. ```python
+   fib.insert("10.20.5.200/32", "test-host")
+   print(fib.lookup("10.20.5.200"))        # ('test-host', 32)
+   print(fib.lookup("10.20.5.201")[0])     # rack-5b
+   ```
+   Only that one address changes; it needs all 32 steps.
+3. ```python
+   def aggregate(prefixes):
+       return [str(n) for n in ipaddress.collapse_addresses(ipaddress.ip_network(p) for p in prefixes)]
+
+   print(aggregate(["10.1.0.0/26", "10.1.0.64/26", "10.1.0.128/26", "10.1.0.192/26"]))   # ['10.1.0.0/24']
+   ```
+4. eBGP (distance 20) beats OSPF (110) and iBGP (200). If the eBGP session drops, OSPF cost 10 takes over.
+5. 64,512 ports (65535 minus 1024 plus 1). A mapping is identified by public port **and** remote, so a NAT may reuse a public port for a different remote address or port. Many do; the simple class above hands out a fresh port each time.
+6. Prepend your AS on the announcement to provider B (a hint that others can override), or announce more specific prefixes only via A (stronger, because longest prefix match beats preference, but it enlarges the global table and A's failure needs the covering prefix to still be announced through B).
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Routing Protocols](01-routing-protocols.md)
+**Go deeper (detailed step-by-step lessons):** [Routing Protocols](01-routing-protocols.md) · [Inside the Router](02-forwarding-nat-and-policy.md)

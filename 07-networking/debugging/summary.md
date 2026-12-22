@@ -19,8 +19,20 @@
 - Capturing on one side only; confusing capture filters (BPF) with Wireshark display filters.
 - Trusting `ping`: ICMP is often blocked even when the service works.
 - Sharing a capture or key-log file that contains secrets.
+- Buying bandwidth to fix a latency problem.
+- Averaging percentiles from several servers: the result is not the percentile of the whole.
+- Timing only the second request, when users pay for the cold one.
+
+## Self-check
+
+- **Which round trips does a new HTTPS request pay before the first byte?** DNS (if uncached), TCP, TLS and then the request itself.
+- **What limits the throughput of a TCP connection even on a fast link?** The window divided by the RTT, and loss (which shrinks the congestion window).
+- **What is the bandwidth-delay product?** Bandwidth times RTT: the data that must be in flight to keep the link full.
+- **Why can p95 look healthy while users complain?** A fault affecting fewer than 5 percent of requests sits above p95, yet a page with many requests meets it often.
+- **What do three duplicate ACKs suggest?** A segment was lost or badly reordered while later data is still arriving.
+- **What does a zero window tell you about where the problem is?** At the receiving application or host, which is not draining its buffer.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Network Debugging and Packet Capture](01-network-debugging-and-packet-capture.md)
+**Go deeper (detailed step-by-step lessons):** [Network Debugging and Packet Capture](01-network-debugging-and-packet-capture.md) · [Why Is It Slow](02-performance-diagnosis-and-case-studies.md)

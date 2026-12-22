@@ -109,7 +109,153 @@ The segment starting at sequence 1100 was sent again 290 ms later, probably afte
 
 </details>
 
+### Why Is It Slow
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+import math
+import random
+import struct
+import socket
+
+def time_to_first_byte(rtt, think, dns=0, tls="1.3", reused=False):
+    handshakes = 0 if reused else 1 + {"1.3": 1, "1.2": 2, None: 0}[tls]
+    return dns + handshakes * rtt + rtt + think
+
+for name, rtt in (("same city", 5), ("cross ocean", 150)):
+    print(name,
+          time_to_first_byte(rtt, think=20, dns=30, tls="1.2"),
+          time_to_first_byte(rtt, think=20, tls="1.3"),
+          time_to_first_byte(rtt, think=20, reused=True))
+# same city 70 35 25
+# cross ocean 650 470 170
+
+def max_mbit(window_bytes, rtt_ms):
+    return window_bytes * 8 / (rtt_ms / 1000) / 1e6
+
+def bdp_bytes(mbit, rtt_ms):
+    return int(mbit * 1e6 / 8 * rtt_ms / 1000)
+
+def mathis_mbit(loss, rtt_ms, mss=1460):
+    return mss * 8 / (rtt_ms / 1000) * math.sqrt(1.5) / math.sqrt(loss) / 1e6
+
+for loss in (0.0001, 0.001, 0.01):
+    print(loss, round(mathis_mbit(loss, 20), 1), round(mathis_mbit(loss, 150), 1))
+# 0.0001 71.5 9.5
+# 0.001 22.6 3.0
+# 0.01 7.2 1.0
+
+def round_trips(total_bytes, mss=1460, initial=10, cap=None):
+    segments, window, trips = math.ceil(total_bytes / mss), initial, 0
+    while segments > 0:
+        segments -= window
+        window = window * 2 if cap is None else min(window * 2, cap)
+        trips += 1
+    return trips
+
+for size in (10_000, 100_000, 1_000_000):
+    print(size, round_trips(size))
+# 10000 1
+# 100000 3
+# 1000000 7
+
+rng = random.Random(42)
+samples = []
+for _ in range(10_000):
+    ms = rng.uniform(20, 40)
+    if rng.random() < 0.02:
+        ms += 1000                      # waited for a retransmission timer
+    samples.append(ms)
+
+def percentile(values, p):
+    ordered = sorted(values)
+    return ordered[max(0, math.ceil(p / 100 * len(ordered)) - 1)]
+
+for calls in (1, 10, 50):
+    print(calls, round(100 * (1 - 0.98 ** calls)))    # chance (percent) that at least one call is slow
+# 1 2
+# 10 18
+# 50 64
+
+ACK_FLAG = 0x10
+
+def header(seq, ack, window, flags=ACK_FLAG):
+    return struct.pack("!HHIIBBHHH", 80, 51000, seq, ack, 5 << 4, flags, window, 0, 0)
+
+def parse(raw):
+    _, _, seq, ack, offset, flags, window, _, _ = struct.unpack("!HHIIBBHHH", raw[:20])
+    return {"seq": seq, "ack": ack, "flags": flags, "window": window, "payload": len(raw) - (offset >> 4) * 4}
+
+def diagnose(headers_from_receiver):
+    findings, last_ack, duplicates = [], None, 0
+    for number, raw in enumerate(headers_from_receiver, 1):
+        p = parse(raw)
+        if p["window"] == 0:
+            findings.append((number, "zero window"))
+        if p["payload"] == 0 and p["ack"] == last_ack and p["window"] != 0:
+            duplicates += 1
+            if duplicates == 3:
+                findings.append((number, f"3 duplicate ACKs: segment at {p['ack']} missing"))
+        else:
+            duplicates = 0
+        last_ack = p["ack"]
+    return findings
+
+lossy = [header(1, ack, 500) for ack in (1000, 2000, 2000, 2000, 2000, 6000)]
+slow_reader = [header(1, 1000, 500), header(1, 2000, 100), header(1, 2500, 0), header(1, 2500, 400)]
+
+def largest_working(probe, low=576, high=1500):
+    tried = 0
+    while low < high:
+        middle = (low + high + 1) // 2
+        tried += 1
+        if probe(middle):
+            low = middle
+        else:
+            high = middle - 1
+    return low, tried
+
+tunnel_mtu = 1420
+size, tried = largest_working(lambda packet: packet <= tunnel_mtu)
+
+s = socket.socket()
+s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+s.close()
+```
+
+</details>
+
+1. What is the time to first byte for RTT 100 ms, think 50 ms, DNS 20 ms and TLS 1.3 on a new connection?
+2. What window is needed to reach 100 Mbit/s at 80 ms RTT?
+3. Using `round_trips`, how many round trips does a 100 000 byte response need if the window is capped at 10 segments?
+4. Using `mathis_mbit`, by what factor does throughput fall when loss rises from 0.01 percent to 1 percent?
+5. What does `diagnose` report for ACKs `1000, 1000, 1000`, and why?
+6. `ping` succeeds with a payload of 1372 bytes and fails with 1373. What are the path MTU and the TCP MSS?
+
+<details>
+<summary>Solutions</summary>
+
+1. ```python
+   print(time_to_first_byte(100, 50, dns=20))       # 370
+   ```
+   DNS 20, two handshakes 200, request and reply 100, think 50.
+2. ```python
+   print(bdp_bytes(100, 80))                        # 1000000
+   ```
+   About 1 MB, far above 64 KiB, so window scaling is required.
+3. ```python
+   print(round_trips(100_000, cap=10))              # 7
+   ```
+   69 segments at 10 per round trip.
+4. Throughput varies as `1 / sqrt(loss)`, so 100 times more loss gives 10 times less.
+5. Nothing: that is only **two** duplicates after the first ACK; fast retransmit needs three.
+6. The MTU is 1372 + 28 = 1400 bytes and the MSS is 1400 - 40 = 1360.
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Network Debugging and Packet Capture](01-network-debugging-and-packet-capture.md)
+**Go deeper (detailed step-by-step lessons):** [Network Debugging and Packet Capture](01-network-debugging-and-packet-capture.md) · [Why Is It Slow](02-performance-diagnosis-and-case-studies.md)

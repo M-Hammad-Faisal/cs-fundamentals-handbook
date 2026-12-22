@@ -19,8 +19,20 @@
 - No memory limit (the host can run out), or ignoring exit code 137 (killed for memory).
 - Keeping data in the writable layer: it disappears with the container, use a volume.
 - Using the `latest` tag.
+- `COPY . .` before installing dependencies, so every code change reinstalls them.
+- Expecting `RUN rm` to shrink an image or remove a secret.
+- Deploying `latest`.
+
+## Self-check
+
+- **When is a build step taken from the cache?** When the instruction, the files it uses and all earlier steps are unchanged.
+- **Why does deleting a file in a later layer not shrink the image?** Earlier layers are immutable; the deletion is only a marker that hides the file.
+- **What does a multi-stage build achieve?** Build tools stay in the builder image; only the results are copied into a small final image.
+- **What does `localhost` mean inside a container?** The container itself, not the host or a neighbour.
+- **What two steps does a scheduler perform?** Filter machines that can fit the container, then score them and pick one.
+- **What is a reconciliation loop?** A controller that repeatedly compares desired with actual state and acts to close the gap.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Containers, Namespaces and cgroups](01-containers-and-namespaces.md)
+**Go deeper (detailed step-by-step lessons):** [Containers, Namespaces and cgroups](01-containers-and-namespaces.md) · [Images, Networking and Orchestration](02-images-networking-and-orchestration.md)

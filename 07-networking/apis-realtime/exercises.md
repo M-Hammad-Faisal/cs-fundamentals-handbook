@@ -182,7 +182,208 @@ A captured request carries a valid signature forever unless the signature covers
 
 </details>
 
+### API Contracts That Survive Real Use
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+import sqlite3
+import base64, hashlib, hmac, json
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE posts (id INTEGER PRIMARY KEY, created INTEGER, title TEXT)")
+db.executemany("INSERT INTO posts VALUES (?, ?, ?)",
+               [(1, 100, "a"), (2, 200, "b"), (3, 200, "c"), (4, 300, "d"), (5, 400, "e")])
+
+def offset_page(page, size=2):
+    rows = db.execute("SELECT title FROM posts ORDER BY created DESC, id DESC LIMIT ? OFFSET ?",
+                      (size, (page - 1) * size))
+    return [r[0] for r in rows]
+
+first = offset_page(1)
+db.execute("INSERT INTO posts VALUES (6, 500, 'f')")      # someone posts
+second = offset_page(2)
+
+SECRET = b"server-side-secret-from-config"
+
+def encode_cursor(created, post_id):
+    body = base64.urlsafe_b64encode(json.dumps([created, post_id]).encode()).decode()
+    tag = hmac.new(SECRET, body.encode(), hashlib.sha256).hexdigest()[:16]
+    return body + "." + tag
+
+def decode_cursor(cursor):
+    body, _, tag = cursor.partition(".")
+    good = hmac.new(SECRET, body.encode(), hashlib.sha256).hexdigest()[:16]
+    if not hmac.compare_digest(tag, good):
+        raise ValueError("bad cursor")
+    return json.loads(base64.urlsafe_b64decode(body))
+
+FIRST_PAGE = "SELECT created, id, title FROM posts ORDER BY created DESC, id DESC LIMIT ?"
+NEXT_PAGE = ("SELECT created, id, title FROM posts WHERE (created, id) < (?, ?) "
+             "ORDER BY created DESC, id DESC LIMIT ?")
+
+def cursor_page(cursor=None, size=2):
+    if cursor:
+        rows = db.execute(NEXT_PAGE, (*decode_cursor(cursor), size + 1)).fetchall()
+    else:
+        rows = db.execute(FIRST_PAGE, (size + 1,)).fetchall()
+    page, more = rows[:size], len(rows) > size          # fetch one extra to know whether more exist
+    next_cursor = encode_cursor(page[-1][0], page[-1][1]) if more else None
+    return [r[2] for r in page], next_cursor
+
+titles, cursor = cursor_page()
+db.execute("INSERT INTO posts VALUES (7, 600, 'g')")       # someone posts mid-scroll
+while cursor:
+    titles, cursor = cursor_page(cursor)
+    print(titles)
+# ['d', 'c']
+# ['b', 'a']
+
+_, cursor = cursor_page()
+try:
+    decode_cursor("x" + cursor)
+except ValueError as problem:
+    print(problem)                                        # bad cursor
+
+class IdempotencyStore:
+    def __init__(self, ttl=86400):
+        self.ttl, self.records = ttl, {}
+
+    def run(self, now, client, key, body, action):
+        fingerprint = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
+        record = self.records.get((client, key))
+        if record and now - record["at"] > self.ttl:
+            record = None
+        if record:
+            if record["fingerprint"] != fingerprint:
+                return 422, "key reused with a different request"
+            if record["response"] is None:
+                return 409, "still processing"
+            return record["response"]
+        self.records[(client, key)] = {"at": now, "fingerprint": fingerprint, "response": None}
+        try:
+            response = action(body)
+        except Exception:
+            del self.records[(client, key)]
+            raise
+        self.records[(client, key)]["response"] = response
+        return response
+
+charges = []
+def charge(body):
+    charges.append(body["amount"])
+    return 201, "charge-" + str(len(charges))
+
+store = IdempotencyStore()
+
+def slow_charge(body):
+    print(store.run(10, "shop", "k2", body, charge))           # (409, 'still processing')
+    return charge(body)
+
+def breaking_changes(old, new):
+    problems = []
+    for name, kind in old["response"].items():
+        if name not in new["response"]:
+            problems.append("removed response field " + name)
+        elif new["response"][name] != kind:
+            problems.append("changed type of " + name)
+    for name in sorted(set(new["required"]) - set(old["required"])):
+        problems.append("newly required request field " + name)
+    return problems
+
+v1 = {"response": {"id": "int", "name": "str", "price": "str"}, "required": ["name"]}
+v1_1 = {"response": {"id": "int", "name": "str", "price": "str", "currency": "str"}, "required": ["name"]}
+v2 = {"response": {"id": "int", "title": "str", "price": "int"}, "required": ["name", "currency"]}
+# ['removed response field name', 'changed type of price', 'newly required request field currency']
+
+class FixedWindow:
+    def __init__(self, limit, window):
+        self.limit, self.window, self.counts = limit, window, {}
+
+    def allow(self, now):
+        slot = int(now // self.window)
+        if self.counts.get(slot, 0) >= self.limit:
+            return False
+        self.counts[slot] = self.counts.get(slot, 0) + 1
+        return True
+
+class SlidingCounter(FixedWindow):
+    def allow(self, now):
+        slot = int(now // self.window)
+        overlap = 1 - (now % self.window) / self.window       # share of the previous window still in view
+        estimate = self.counts.get(slot - 1, 0) * overlap + self.counts.get(slot, 0)
+        if estimate + 1 > self.limit:
+            return False
+        self.counts[slot] = self.counts.get(slot, 0) + 1
+        return True
+
+def burst(limiter):
+    return sum(limiter.allow(59.9) for _ in range(100)) + sum(limiter.allow(60.1) for _ in range(100))
+
+def call_with_limit(send, max_attempts=4):
+    clock = 0
+    for attempt in range(1, max_attempts + 1):
+        status, headers = send(clock)
+        if status != 429:
+            return status, attempt, clock
+        clock += int(headers.get("Retry-After", 2 ** attempt))   # sleep here in real code
+    return status, max_attempts, clock
+
+def server(clock):
+    return (200, {}) if clock >= 30 else (429, {"Retry-After": "30"})
+
+def sign(secret, timestamp, body):
+    return hmac.new(secret, str(timestamp).encode() + b"." + body, hashlib.sha256).hexdigest()
+
+class Receiver:
+    def __init__(self, secret, tolerance=300):
+        self.secret, self.tolerance, self.seen = secret, tolerance, set()
+
+    def handle(self, now, timestamp, signature, body):
+        if not hmac.compare_digest(signature, sign(self.secret, timestamp, body)):
+            return 401
+        if abs(now - timestamp) > self.tolerance:
+            return 400
+        event_id = json.loads(body)["id"]
+        if event_id in self.seen:
+            return 200                       # already processed: acknowledge, do nothing
+        self.seen.add(event_id)
+        return 202
+
+receiver = Receiver(b"whsec-demo")
+body = b'{"id": "evt_1", "type": "payment.succeeded"}'
+good = sign(b"whsec-demo", 1000, body)
+```
+
+</details>
+
+1. With the five original posts and two per page, a post on page 1 is deleted before page 2 is fetched by offset. What happens?
+2. Why does `cursor_page` ask for `size + 1` rows?
+3. A client retries with the same key after `action` raised an exception. What does `IdempotencyStore` do, and when would that behaviour be wrong?
+4. Is adding the enum value `"refunded"` to a response a safe change?
+5. With `SlidingCounter(100, 60)`, 100 requests arrive at time 30. How many of another 100 are allowed at time 90?
+6. A webhook receiver verifies the signature but not the timestamp or event id. What can an attacker who captured one request do?
+
+<details>
+<summary>Solutions</summary>
+
+1. Every later row moves up one place, so the first row that should have been on page 2 is now on page 1 and is **never shown**.
+2. The extra row only answers "is there another page?", so the last page returns no cursor without a separate count query.
+3. It removes the record, so the retry runs the action again. That is wrong if the action had **partly** succeeded (for example, the money moved and then the code raised); then you need the downstream call to be idempotent too.
+4. Not necessarily: a client that handles a fixed list and fails on unknown values will break. Document from the start that new values may appear.
+5. ```python
+   limiter = SlidingCounter(100, 60)
+   for _ in range(100):
+       limiter.allow(30)
+   print(sum(limiter.allow(90) for _ in range(100)))    # 50
+   ```
+   At time 90 half of the previous window is still in view, so it counts as 50.
+6. Replay it as often as they like, so the event is processed repeatedly (for example, goods shipped again).
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [REST APIs, Server-Sent Events and WebSockets](01-rest-apis-and-websockets-lab.md)
+**Go deeper (detailed step-by-step lessons):** [REST APIs, Server-Sent Events and WebSockets](01-rest-apis-and-websockets-lab.md) · [API Contracts That Survive Real Use](02-api-design-in-depth.md)

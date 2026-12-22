@@ -19,8 +19,20 @@
 - Webhooks without signature checks and a timestamp window (replay).
 - WebSockets without authentication, heartbeats or back-pressure; polling too often.
 - Retried `POST`s without an idempotency key.
+- Cursor pagination on a non-unique sort key, so rows are skipped at page edges.
+- Letting clients build or parse cursors, which freezes your internal format.
+- Checking the idempotency key and then writing it in two separate steps.
+
+## Self-check
+
+- **How can offset pagination show the same item twice?** An insert before your position shifts rows down, so the next offset includes one you have seen.
+- **What two properties should a cursor have?** Opaque to the client and tamper-evident (and built from a unique sort key).
+- **What should happen if an idempotency key is reused with a different body?** Reject it: it is a different request wearing the same label.
+- **Why must the check-and-record step be atomic?** Otherwise two concurrent requests can both see "not present" and both run.
+- **Name one safe change and one breaking change to a response.** Safe: adding an optional field. Breaking: removing, renaming or retyping one.
+- **What is the weakness of a fixed window limiter?** It allows up to twice the limit across a window boundary.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [REST APIs, Server-Sent Events and WebSockets](01-rest-apis-and-websockets-lab.md)
+**Go deeper (detailed step-by-step lessons):** [REST APIs, Server-Sent Events and WebSockets](01-rest-apis-and-websockets-lab.md) · [API Contracts That Survive Real Use](02-api-design-in-depth.md)
