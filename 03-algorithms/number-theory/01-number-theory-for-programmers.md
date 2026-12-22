@@ -203,7 +203,7 @@ print(len(sieve(1_000_000)), len(sieve(10_000_000)))             # 78498 664579
 assert sieve(5000) == [n for n in range(5001) if is_prime_trial(n)]
 ```
 
-Time `O(N log log N)`, nearly linear; 10 million in about a second. The **prime number theorem** says there are about `N / ln N` primes up to `N` (1 in 7 near ten million).
+Time `O(N log log N)`, nearly linear; 10 million in about a second. The **prime number theorem** says there are about `N / ln N` primes up to `N` (near ten million, roughly 1 number in 15 is prime).
 
 ### Primality testing for huge numbers: Miller-Rabin
 

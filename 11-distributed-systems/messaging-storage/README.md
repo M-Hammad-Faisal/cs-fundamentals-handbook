@@ -127,7 +127,7 @@ A **B-tree** updates pages in place. A **log-structured merge (LSM) tree** buffe
 | Reads | may check several files | one path down the tree |
 | Background work | compaction | little by comparison |
 
-For B-trees see [indexes and query plans](../../05-databases/indexes-query-plans/README.md); for row and column layouts see [database internals](../../05-databases/database-internals/README.md).
+For B-trees see [indexes and query plans](../../05-databases/indexes-query-plans/README.md); for row and column layouts see [database internals](../../05-databases/storage-layouts-and-olap/README.md).
 
 ## 7. Where it appears in real systems
 

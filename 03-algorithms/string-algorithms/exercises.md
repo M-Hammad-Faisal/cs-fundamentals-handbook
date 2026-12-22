@@ -136,7 +136,195 @@ def distinct_substrings(s):
 
 </details>
 
+### Many Patterns and Big Indexes
+
+<details>
+<summary>Setup code for these problems (copied from the lesson)</summary>
+
+```python
+from collections import deque
+import random
+
+class AhoCorasick:
+    def __init__(self, patterns):
+        self.children = [{}]                          # node 0 is the root
+        self.fail = [0]
+        self.output = [[]]                            # patterns that end at this node
+        for pattern in patterns:
+            node = 0
+            for ch in pattern:
+                if ch not in self.children[node]:
+                    self.children[node][ch] = len(self.children)
+                    self.children.append({})
+                    self.fail.append(0)
+                    self.output.append([])
+                node = self.children[node][ch]
+            self.output[node].append(pattern)
+        queue = deque(self.children[0].values())      # depth 1 fails to the root
+        while queue:                                  # breadth first: shallower links are ready first
+            node = queue.popleft()
+            for ch, child in self.children[node].items():
+                self.fail[child] = self.step(self.fail[node], ch)
+                self.output[child] += self.output[self.fail[child]]
+                queue.append(child)
+
+    def step(self, node, ch):
+        while node and ch not in self.children[node]:
+            node = self.fail[node]
+        return self.children[node].get(ch, 0)
+
+    def search(self, text):
+        node, found = 0, []
+        for i, ch in enumerate(text):
+            node = self.step(node, ch)
+            for pattern in self.output[node]:
+                found.append((i - len(pattern) + 1, pattern))
+        return found
+
+machine = AhoCorasick(["he", "she", "his", "hers"])
+
+def naive_many(text, patterns):
+    return sorted((i, p) for p in set(patterns) for i in range(len(text) - len(p) + 1) if text.startswith(p, i))
+
+random.seed(4)
+for _ in range(500):
+    patterns = sorted({"".join(random.choice("ab") for _ in range(random.randint(1, 4))) for _ in range(5)})
+    text = "".join(random.choice("ab") for _ in range(random.randint(0, 30)))
+    assert sorted(AhoCorasick(patterns).search(text)) == naive_many(text, patterns)
+
+def suffix_array_doubling(s):
+    n = len(s)
+    if n < 2:
+        return list(range(n))
+    rank = [ord(c) for c in s]
+    order = list(range(n))
+    k = 1
+    while True:
+        key = lambda i: (rank[i], rank[i + k] if i + k < n else -1)
+        order.sort(key=key)
+        new_rank = [0] * n
+        for previous, current in zip(order, order[1:]):
+            new_rank[current] = new_rank[previous] + (key(current) != key(previous))
+        rank = new_rank
+        if rank[order[-1]] == n - 1:                  # every suffix has its own rank: finished
+            return order
+        k *= 2
+
+for _ in range(500):
+    s = "".join(random.choice("abc") for _ in range(random.randint(0, 40)))
+    assert suffix_array_doubling(s) == sorted(range(len(s)), key=lambda i: s[i:])
+
+def longest_common_substring(a, b):
+    s = a + "\x00" + b
+    order = suffix_array_doubling(s)
+    best = ""
+    for i, j in zip(order, order[1:]):
+        if (i < len(a)) == (j < len(a)):              # both from the same string
+            continue
+        length = 0
+        while (i + length < len(s) and j + length < len(s)
+               and s[i + length] == s[j + length] != "\x00"):
+            length += 1
+        if length > len(best):
+            best = s[i:i + length]
+    return best
+
+def bwt(text):
+    s = text + "$"                                    # text must not contain $ or anything smaller
+    return "".join(s[i - 1] for i in suffix_array_doubling(s))
+
+def inverse_bwt(last):
+    order = sorted(range(len(last)), key=lambda i: last[i])   # stable sort: gives the first column
+    row, out = order[0], []                           # order[0] is the row that starts with $
+    for _ in range(len(last) - 1):
+        row = order[row]
+        out.append(last[row])
+    return "".join(out)
+
+class FMIndex:
+    def __init__(self, text):
+        self.last = bwt(text)
+        alphabet = sorted(set(self.last))
+        self.first, total = {}, 0
+        for c in alphabet:
+            self.first[c] = total
+            total += self.last.count(c)
+        self.occ = {c: [0] for c in alphabet}
+        for ch in self.last:
+            for c in alphabet:
+                self.occ[c].append(self.occ[c][-1] + (ch == c))
+
+    def count(self, pattern):
+        lo, hi = 0, len(self.last)                    # all rows of the sorted rotations
+        for c in reversed(pattern):
+            if c not in self.first:
+                return 0
+            lo = self.first[c] + self.occ[c][lo]
+            hi = self.first[c] + self.occ[c][hi]
+            if lo >= hi:
+                return 0
+        return hi - lo
+
+index = FMIndex("mississippi")
+
+def poly_hash(s, base, mod):
+    h = 0
+    for c in s:
+        h = (h * base + ord(c)) % mod
+    return h
+
+def find_collision(base, mod):
+    seen = {}
+    for i in range(mod + 2):
+        word = format(i, "06d")
+        h = poly_hash(word, base, mod)
+        if h in seen:
+            return seen[h], word
+        seen[h] = word
+
+a, b = find_collision(31, 1009)
+big = (1 << 61) - 1
+```
+
+</details>
+
+1. Which matches does `AhoCorasick(["a", "ab", "bab", "bc"])` report in `"ababc"`?
+2. Extend the search to report only **how many times** each pattern occurs in `"she sells seashells"` for `["se", "she", "ell"]`.
+3. Use `suffix_array_doubling` on `"mississippi"`.
+4. Find the longest common substring of `"interview"` and `"preview"`.
+5. What is `bwt("abababab")`, and why is it so compressible?
+6. Use an `FMIndex` to count `"ana"` and `"nab"` in `"bananabandana"`.
+
+<details>
+<summary>Solutions</summary>
+
+1. ```python
+   print(AhoCorasick(["a", "ab", "bab", "bc"]).search("ababc"))      # [(0, 'a'), (0, 'ab'), (2, 'a'), (1, 'bab'), (2, 'ab'), (3, 'bc')]
+   ```
+2. ```python
+   from collections import Counter
+
+   counts = Counter(p for _, p in AhoCorasick(["se", "she", "ell"]).search("she sells seashells"))
+   print(sorted(counts.items()))                      # [('ell', 2), ('se', 2), ('she', 2)]
+   ```
+3. ```python
+   print(suffix_array_doubling("mississippi"))        # [10, 7, 4, 1, 0, 9, 8, 6, 3, 5, 2]
+   ```
+4. ```python
+   print(longest_common_substring("interview", "preview"))      # view
+   ```
+5. ```python
+   print(bwt("abababab"))                             # bbbb$aaaa
+   ```
+   Every `a` is preceded by `b` and every `b` by `a` (or the marker), so the transform is a few long runs.
+6. ```python
+   idx = FMIndex("bananabandana")
+   print(idx.count("ana"), idx.count("nab"))          # 3 1
+   ```
+
+</details>
+
 [Lesson](README.md) · [Summary](summary.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [String Algorithms](01-string-matching-and-suffix-structures.md)
+**Go deeper (detailed step-by-step lessons):** [String Algorithms](01-string-matching-and-suffix-structures.md) · [Many Patterns and Big Indexes](02-aho-corasick-and-burrows-wheeler.md)

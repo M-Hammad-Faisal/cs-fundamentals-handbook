@@ -18,7 +18,9 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Setting Up Your Computer for This Handbook](../00-foundations/setup/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Computer Basics](../00-foundations/computer-basics/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Computer Architecture](../00-foundations/computer-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Data Representation](../00-foundations/data-representation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Information Theory and Compression](../00-foundations/information-theory-and-compression/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Error Detection and Correction](../00-foundations/error-detection-and-correction/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Serialization Formats](../00-foundations/serialization-formats/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Math for Computer Science](../00-foundations/math-for-cs/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Python Fundamentals](../00-foundations/python-fundamentals/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Command Line and Git](../00-foundations/command-line-and-git/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
@@ -50,7 +52,9 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Heaps and Priority Queues](../02-data-structures/heaps/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Tries](../02-data-structures/tries/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Graphs](../02-data-structures/graphs/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Advanced Data Structures](../02-data-structures/advanced-structures/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Skip Lists and Treaps](../02-data-structures/skip-lists-and-treaps/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Range Query Structures](../02-data-structures/range-query-structures/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Spatial Data Structures](../02-data-structures/spatial-structures/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 03 Algorithms
 
@@ -65,7 +69,9 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Number Theory](../03-algorithms/number-theory/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [String Algorithms](../03-algorithms/string-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Advanced Graph Algorithms](../03-algorithms/graph-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Advanced Algorithms](../03-algorithms/advanced-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Randomised Algorithms](../03-algorithms/randomized-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Approximation and Clever Exact Algorithms](../03-algorithms/approximation-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Computational Geometry](../03-algorithms/computational-geometry/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 04 Object-oriented design
 
@@ -96,7 +102,8 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Normalization and Schema Design](../05-databases/normalization-schema-design/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [NoSQL and Choosing a Database](../05-databases/nosql/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [PostgreSQL](../05-databases/postgresql/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Database Internals](../05-databases/database-internals/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Query Execution and Optimisation](../05-databases/query-execution-and-optimization/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Storage Layouts and Analytics](../05-databases/storage-layouts-and-olap/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 06 Operating systems
 

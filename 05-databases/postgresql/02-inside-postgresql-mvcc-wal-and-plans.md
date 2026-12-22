@@ -215,7 +215,7 @@ for matching in (10, 500, 1_000, 10_000):
 # 10000 40150 seq
 ```
 
-So an index is not automatically used: fetching many scattered rows one by one costs more than reading everything in order. PostgreSQL's real formulas also account for caching, ordering and bitmap scans. Join strategies are covered in [the optimiser lesson](../database-internals/01-query-execution-joins-and-the-optimizer.md).
+So an index is not automatically used: fetching many scattered rows one by one costs more than reading everything in order. PostgreSQL's real formulas also account for caching, ordering and bitmap scans. Join strategies are covered in [the optimiser lesson](../query-execution-and-optimization/README.md).
 
 A plan is a tree, read from the **innermost** nodes outwards. An illustrative example:
 
