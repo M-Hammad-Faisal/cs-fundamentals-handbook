@@ -544,9 +544,10 @@ Every important term in the handbook in plain words, with a link to the lesson t
 
 ## Z
 
-[Back to the index](INDEX.md) · [Start here](00-start-here/README.md)
 - **Z-function**: z[i] is the length of the longest common prefix of a string and its suffix starting at i; computed in O(n). [Learn more](03-algorithms/string-algorithms/01-string-matching-and-suffix-structures.md)
 - **Zero trust**: A security model that authenticates and authorises every request instead of trusting network location. [Learn more](10-security/memory-safety-and-side-channels/01-memory-safety-and-side-channels.md)
 - **Zip-slip**: A path traversal bug in archive extraction where an entry name such as ../evil writes outside the target folder. [Learn more](10-security/web-vulnerabilities/01-owasp-top-ten-in-python.md)
 - **Zombie process**: A child that has exited but whose parent has not yet collected its exit status. [Learn more](06-operating-systems/processes-threads/01-processes-in-practice.md)
 - **Zone map**: Minimum and maximum values kept per block so a scan can skip blocks that cannot match. [Learn more](05-databases/database-internals/02-storage-layouts-columnar-stores-and-olap.md)
+
+[Back to the index](INDEX.md) · [Start here](00-start-here/README.md)
