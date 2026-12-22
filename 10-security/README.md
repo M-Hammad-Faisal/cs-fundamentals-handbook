@@ -13,7 +13,9 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 |-------|---------|-----------|---------|
 | Threat Modeling and Secure Python | [overview](threat-modeling/README.md)<br>[Threat Modeling and Secure Python](threat-modeling/01-threat-modeling-and-secure-python.md) | [ex](threat-modeling/exercises.md) | [sum](threat-modeling/summary.md) |
 | Authentication and Authorization | [overview](authentication/README.md)<br>[Authentication and Authorization](authentication/01-authn-authz-sessions-jwt.md) | [ex](authentication/exercises.md) | [sum](authentication/summary.md) |
+| Applied Cryptography | [overview](applied-cryptography/README.md)<br>[Applied Cryptography](applied-cryptography/01-aead-key-derivation-and-nonces.md) | [ex](applied-cryptography/exercises.md) | [sum](applied-cryptography/summary.md) |
 | Web Vulnerabilities | [overview](web-vulnerabilities/README.md)<br>[Common Web Vulnerabilities in Python](web-vulnerabilities/01-owasp-top-ten-in-python.md) | [ex](web-vulnerabilities/exercises.md) | [sum](web-vulnerabilities/summary.md) |
+| Memory Safety, Side Channels and Zero Trust | [overview](memory-safety-and-side-channels/README.md)<br>[Memory Safety, Side Channels and Zero Trust](memory-safety-and-side-channels/01-memory-safety-and-side-channels.md) | [ex](memory-safety-and-side-channels/exercises.md) | [sum](memory-safety-and-side-channels/summary.md) |
 | Secrets and Supply Chain | [overview](secrets-and-supply-chain/README.md)<br>[Secrets, Dependencies and Hardening](secrets-and-supply-chain/01-secrets-dependencies-and-hardening.md) | [ex](secrets-and-supply-chain/exercises.md) | [sum](secrets-and-supply-chain/summary.md) |
 <!-- topics:end -->
 

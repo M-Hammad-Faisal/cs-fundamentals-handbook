@@ -26,10 +26,7 @@ A keyword scan of every lesson against the standard computer science curriculum 
 
 | Priority | Area | Missing or thin |
 |----------|------|-----------------|
-| 3 | Software engineering process | agile and Scrum, requirements and UML, domain-driven design, clean and hexagonal architecture, technical debt, monorepos and trunk-based development |
 | 3 | Cloud and DevOps | infrastructure as code (Terraform), serverless, cloud networking (VPC), service mesh, deployment strategies (blue-green, canary), Prometheus-style monitoring |
-| 3 | Distributed systems | gossip protocols, Paxos, leader election and distributed locks in practice, service discovery, stream processing |
-| 3 | Security | memory safety and buffer overflows, side channels, AEAD and key derivation, zero trust |
 | 3 | Graphics, parallel computing and HCI | rasterization and ray tracing, GPUs and CUDA, game loops, human-computer interaction and accessibility |
 | 4 | Optional | blockchain, quantum computing basics |
 

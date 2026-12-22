@@ -80,6 +80,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Composition, Delegation, Coupling and Object Design](../04-oop/composition-design/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [SOLID Principles and Other Design Principles](../04-oop/solid/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Design Patterns](../04-oop/design-patterns/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Software Architecture and Delivery](../04-oop/software-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 05 Databases
 
@@ -157,7 +158,9 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 |-------|------|----|----|----|----|----|----|
 | [Threat Modeling and Secure Python](../10-security/threat-modeling/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Authentication and Authorization](../10-security/authentication/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Applied Cryptography](../10-security/applied-cryptography/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Web Vulnerabilities](../10-security/web-vulnerabilities/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Memory Safety, Side Channels and Zero Trust](../10-security/memory-safety-and-side-channels/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Secrets and Supply Chain](../10-security/secrets-and-supply-chain/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 11 Distributed systems
@@ -167,6 +170,7 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Foundations of Distributed Systems](../11-distributed-systems/foundations/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Replication and Sharding](../11-distributed-systems/replication-sharding/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Consensus](../11-distributed-systems/consensus/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Coordination](../11-distributed-systems/coordination/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Distributed Transactions and Reliability Patterns](../11-distributed-systems/transactions/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Messaging and Storage](../11-distributed-systems/messaging-storage/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Observability](../11-distributed-systems/observability/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |

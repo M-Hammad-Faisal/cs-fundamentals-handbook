@@ -20,6 +20,7 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 | Composition, Delegation, Coupling and Object Design | [lesson](composition-design/README.md) | [ex](composition-design/exercises.md) | [sum](composition-design/summary.md) |
 | SOLID Principles and Other Design Principles | [lesson](solid/README.md) | [ex](solid/exercises.md) | [sum](solid/summary.md) |
 | Design Patterns | [lesson](design-patterns/README.md) | [ex](design-patterns/exercises.md) | [sum](design-patterns/summary.md) |
+| Software Architecture and Delivery | [overview](software-architecture/README.md)<br>[Software Architecture](software-architecture/01-clean-architecture-and-domain-driven-design.md)<br>[Requirements, Agile Delivery, Estimation and Technical Debt](software-architecture/02-requirements-agile-estimation-and-technical-debt.md) | [ex](software-architecture/exercises.md) | [sum](software-architecture/summary.md) |
 <!-- topics:end -->
 
 Back to the [handbook home](../README.md) · [index](../INDEX.md).
