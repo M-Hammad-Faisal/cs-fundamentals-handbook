@@ -57,6 +57,8 @@ Titles and years vary by company and by period; what moves you up is **scope and
 
 ## 5. Three ways to use this handbook
 
+For every course on one page, placed by level with a worked example for each, see [learning levels](learning-levels.md). On ethics, licences, maintenance and economics, see [professional practice](professional-practice.md).
+
 ### A. You are a second-year student (or earlier): a four-semester map
 
 | When | Focus | Handbook | Build |

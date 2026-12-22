@@ -9,7 +9,7 @@ It serves three readers at once:
 - **An experienced engineer revising**: every topic has a one-page summary and runnable exercises, so you can skim, test yourself and fill gaps fast.
 
 <!-- stats:start -->
-**774 pages, about 213,000 lines, 5,932 Python code blocks and 550 glossary terms.**
+**776 pages, about 213,000 lines, 5,939 Python code blocks and 550 glossary terms.**
 <!-- stats:end -->
 The code in the lessons was run and the output comments were compared with real output when each lesson was written; `tools/check_code_blocks.py` re-runs the code in CI (see [ROADMAP.md](ROADMAP.md) for open items and what is not verified).
 
@@ -19,6 +19,7 @@ The code in the lessons was run and the output comments were compared with real 
 |------------|------------|
 | New to programming or CS | [Start here](00-start-here/README.md), then [Foundations](00-foundations/README.md) |
 | A student following a course | The parts in order: [complexity](01-complexity/README.md), [data structures](02-data-structures/README.md), [algorithms](03-algorithms/README.md), [OOP](04-oop/README.md), then [databases](05-databases/README.md), [OS](06-operating-systems/README.md), [networking](07-networking/README.md) |
+| Unsure what your level needs | [Learning levels](00-career-path/learning-levels.md): every course on one page, for beginner, second year, engineer and senior |
 | Choosing a career direction | The [career path](00-career-path/README.md): roles that look strong, what AI changes, and a learning map for each stage |
 | An engineer revising | The one-page `summary.md` in each topic folder (find them in the [index](INDEX.md)), then the exercises |
 | Preparing for interviews | The [interview playbook](09-interview-playbook/README.md), the [glossary](GLOSSARY.md) and the 12-week plan inside the playbook |
@@ -35,7 +36,7 @@ The [index](INDEX.md) is the full map: every topic, every lesson, with its exerc
 <!-- contents:start -->
 | Part | Topics |
 |------|--------|
-| [Career path](00-career-path/README.md) | [Career Path](00-career-path/README.md), [Engineering Practice](00-career-path/engineering-practice.md) |
+| [Career path](00-career-path/README.md) | [Career Path](00-career-path/README.md), [Engineering Practice](00-career-path/engineering-practice.md), [Learning Levels](00-career-path/learning-levels.md), [Professional Practice](00-career-path/professional-practice.md) |
 | [00 Foundations](00-foundations/README.md) | [Setting Up Your Computer for This Handbook](00-foundations/setup/README.md), [Computer Basics](00-foundations/computer-basics/README.md), [Computer Architecture](00-foundations/computer-architecture/README.md), [Information Theory and Compression](00-foundations/information-theory-and-compression/README.md), [Error Detection and Correction](00-foundations/error-detection-and-correction/README.md), [Serialization Formats](00-foundations/serialization-formats/README.md), [Math for Computer Science](00-foundations/math-for-cs/README.md), [Python Fundamentals](00-foundations/python-fundamentals/README.md), [Command Line and Git](00-foundations/command-line-and-git/README.md) |
 | [01 Complexity](01-complexity/README.md) | [What Is an Algorithm?](01-complexity/01-what-is-an-algorithm.md), [Counting Steps and Understanding Growth](01-complexity/02-counting-steps-and-growth.md), [Big-O, Omega and Theta](01-complexity/03-big-o-omega-theta.md), [Analyzing Loops and Recursion Step by Step](01-complexity/04-analyzing-loops-and-recursion.md), [Space Complexity](01-complexity/05-space-complexity.md), [Best, Average, Worst Case and Amortized Analysis](01-complexity/06-cases-and-amortized-analysis.md), [Complexity of Python's Built-in Operations](01-complexity/07-python-operations-cheat-sheet.md), [Beyond Big-O](01-complexity/08-beyond-big-o.md), [Big-O and Complexity Analysis](01-complexity/big-o/README.md), [Theory of Computation](01-complexity/theory-of-computation/README.md) |
 | [02 Data structures](02-data-structures/README.md) | [Arrays and Strings](02-data-structures/arrays-strings/README.md), [Linked Lists](02-data-structures/linked-lists/README.md), [Stacks and Queues](02-data-structures/stacks-queues/README.md), [Hash Tables](02-data-structures/hash-tables/README.md), [Trees](02-data-structures/trees/README.md), [Heaps and Priority Queues](02-data-structures/heaps/README.md), [Tries](02-data-structures/tries/README.md), [Graphs](02-data-structures/graphs/README.md), [Skip Lists and Treaps](02-data-structures/skip-lists-and-treaps/README.md), [Range Query Structures](02-data-structures/range-query-structures/README.md), [Spatial Data Structures](02-data-structures/spatial-structures/README.md) |

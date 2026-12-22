@@ -16,6 +16,8 @@ Where the profession is heading, which roles are growing, and the working habits
 |-------|---------|-----------|---------|--------|
 | Career Path | [lesson](00-career-path/README.md) | – | – | done |
 | Engineering Practice | [lesson](00-career-path/engineering-practice.md) | – | – | done |
+| Learning Levels | [lesson](00-career-path/learning-levels.md) | – | – | done |
+| Professional Practice | [lesson](00-career-path/professional-practice.md) | – | – | done |
 
 ## 00 Foundations
 

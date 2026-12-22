@@ -10,6 +10,8 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 |-------|------|----|----|----|----|----|----|
 | [Career Path](../00-career-path/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Engineering Practice](../00-career-path/engineering-practice.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Learning Levels](../00-career-path/learning-levels.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Professional Practice](../00-career-path/professional-practice.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 00 Foundations
 
