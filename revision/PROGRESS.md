@@ -80,7 +80,10 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Composition, Delegation, Coupling and Object Design](../04-oop/composition-design/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [SOLID Principles and Other Design Principles](../04-oop/solid/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Design Patterns](../04-oop/design-patterns/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Software Architecture and Delivery](../04-oop/software-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Clean Architecture](../04-oop/clean-architecture/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Domain-Driven Design](../04-oop/domain-driven-design/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Requirements, Agile Delivery and Flow](../04-oop/agile-delivery-and-flow/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Estimation, Prioritisation and Technical Debt](../04-oop/estimation-and-technical-debt/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 05 Databases
 
@@ -158,9 +161,14 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 |-------|------|----|----|----|----|----|----|
 | [Threat Modeling and Secure Python](../10-security/threat-modeling/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Authentication and Authorization](../10-security/authentication/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Applied Cryptography](../10-security/applied-cryptography/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Authenticated Encryption](../10-security/authenticated-encryption/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Key Derivation, Randomness and Key Management](../10-security/key-derivation-and-management/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Key Exchange, Signatures and Using Crypto Safely](../10-security/key-exchange-and-signatures/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Web Vulnerabilities](../10-security/web-vulnerabilities/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Memory Safety, Side Channels and Zero Trust](../10-security/memory-safety-and-side-channels/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Memory Safety](../10-security/memory-safety/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Fuzzing, Sanitisers and Memory-Safe Languages](../10-security/fuzzing-and-memory-safe-languages/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Side Channels and Constant-Time Code](../10-security/side-channels/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Zero Trust and Defence in Depth](../10-security/zero-trust/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Secrets and Supply Chain](../10-security/secrets-and-supply-chain/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## 11 Distributed systems
@@ -170,7 +178,12 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Foundations of Distributed Systems](../11-distributed-systems/foundations/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Replication and Sharding](../11-distributed-systems/replication-sharding/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Consensus](../11-distributed-systems/consensus/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Coordination](../11-distributed-systems/coordination/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Paxos](../11-distributed-systems/paxos/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Multi-Paxos and Paxos Variants](../11-distributed-systems/multi-paxos/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Gossip Protocols and Membership](../11-distributed-systems/gossip-and-membership/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Failure Detection](../11-distributed-systems/failure-detection/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Leader Election, Leases and Fencing](../11-distributed-systems/leader-election-and-leases/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Service Discovery](../11-distributed-systems/service-discovery/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Distributed Transactions and Reliability Patterns](../11-distributed-systems/transactions/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Messaging and Storage](../11-distributed-systems/messaging-storage/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Observability](../11-distributed-systems/observability/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
