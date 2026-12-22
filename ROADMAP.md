@@ -26,7 +26,6 @@ A keyword scan of every lesson against the standard computer science curriculum 
 
 | Priority | Area | Missing or thin |
 |----------|------|-----------------|
-| 3 | Graphics, parallel computing and HCI | rasterization and ray tracing, GPUs and CUDA, game loops, human-computer interaction and accessibility |
 | 4 | Optional | blockchain, quantum computing basics |
 
 ## Ideas for later

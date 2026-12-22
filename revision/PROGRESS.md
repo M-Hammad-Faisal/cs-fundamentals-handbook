@@ -232,6 +232,21 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Autoscaling And Disaster Recovery](../14-cloud-devops/autoscaling-and-disaster-recovery/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Cloud Cost Management](../14-cloud-devops/cloud-cost-management/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+## 15 Graphics, parallel computing and HCI
+
+| Topic | Read | Ex | R1 | R2 | R3 | R4 | R5 |
+|-------|------|----|----|----|----|----|----|
+| [Transforms And Cameras](../15-graphics-parallel-hci/transforms-and-cameras/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Rasterisation](../15-graphics-parallel-hci/rasterization/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Shading And Colour](../15-graphics-parallel-hci/shading-and-colour/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Ray Tracing](../15-graphics-parallel-hci/ray-tracing/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Game Loops](../15-graphics-parallel-hci/game-loops/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [GPU Computing](../15-graphics-parallel-hci/gpu-computing/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Parallel Algorithms](../15-graphics-parallel-hci/parallel-algorithms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Human-Computer Interaction](../15-graphics-parallel-hci/human-computer-interaction/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Accessibility](../15-graphics-parallel-hci/accessibility/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Usability Evaluation](../15-graphics-parallel-hci/usability-evaluation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
 ## Mistake log
 Write down anything you got wrong and the fix. Review weekly.
 
