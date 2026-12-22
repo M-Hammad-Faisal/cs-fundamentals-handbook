@@ -200,9 +200,15 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 
 | Topic | Read | Ex | R1 | R2 | R3 | R4 | R5 |
 |-------|------|----|----|----|----|----|----|
-| [Paradigms and Types](../13-languages-compilers/paradigms-and-types/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Compilers](../13-languages-compilers/compilers/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| [Runtime and Memory](../13-languages-compilers/runtime-and-memory/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Programming Paradigms](../13-languages-compilers/programming-paradigms/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Type Systems](../13-languages-compilers/type-systems/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Lexing and Parsing](../13-languages-compilers/lexing-and-parsing/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Semantic Analysis and Interpreters](../13-languages-compilers/semantic-analysis-and-interpreters/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Intermediate Representation and Optimisation](../13-languages-compilers/ir-and-optimisation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Code Generation](../13-languages-compilers/code-generation/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [The Call Stack and Closures](../13-languages-compilers/call-stack-and-closures/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Garbage Collection](../13-languages-compilers/garbage-collection/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Bytecode and JIT Compilation](../13-languages-compilers/bytecode-and-jit/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
 ## Mistake log
 Write down anything you got wrong and the fix. Review weekly.

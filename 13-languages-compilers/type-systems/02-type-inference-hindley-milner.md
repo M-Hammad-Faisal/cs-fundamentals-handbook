@@ -1,290 +1,32 @@
-# Paradigms and Types: Exercises
+# Type Inference: Building Hindley-Milner
 
-These problems go with the [Paradigms and Types lesson](README.md). Try each one before opening its solution.
+**Prerequisites:** [Type system fundamentals](01-type-system-fundamentals.md) and [lambda calculus and evaluation strategies](../programming-paradigms/02-lambda-calculus-and-evaluation.md) (lambdas, currying, `let`). No compiler background is needed.
 
-<details>
-<summary>Setup code the solutions use (copied from the lessons)</summary>
+## 1. In plain words
+
+It is detective work. Every unknown gets a placeholder (a **type variable**, "some type, not yet known"). Every operation gives clues: "the thing you call must be a function", "an `if` condition must be a bool", "both branches must agree". **Unification** is the step that merges two clues into one fact, or declares them contradictory. If all the clues fit together, the program is well typed and the leftover placeholders are the program's *most general type*.
+
+## 2. Building the inference engine
+
+So far we wrote the types. Languages such as OCaml, Haskell and (with extensions) Rust *work them out* for you:
+
+```text
+let compose f g x = f (g x)        (* you write no types at all *)
+val compose : ('a -> 'b) -> ('c -> 'a) -> 'c -> 'b     (* the compiler tells you *)
+```
+
+The algorithm behind this is **Hindley-Milner** (HM, also called Algorithm W in its classic form), developed in the 1960s to 1980s by Hindley, Milner and Damas. Our plan: build a tiny language and its inference engine in about 150 lines.
+
+### 2.1 Types
+
+Three kinds of type: a variable, a constructor (`int`, `bool`, or `list a`), and a function type `arg -> res`. A `TVar` starts empty (`ref` is `None`) and, when unification learns what it is, points at the answer.
 
 ```python
-import sqlite3
-from functools import reduce, lru_cache
-from dataclasses import dataclass
-from typing import Protocol
 import itertools
-
-numbers = [1, 2, 3, 4, 5, 6]
-
-def imperative(nums):                                                # steps and a changing variable
-    total = 0
-    for n in nums:
-        if n % 2 == 0:
-            total += n * n
-    return total
-
-def functional(nums):                                                # one expression, nothing is changed
-    return sum(n * n for n in nums if n % 2 == 0)
-
-class SquareSummer:                                                  # an object owns its state and exposes behaviour
-    def __init__(self):
-        self.total = 0
-    def add(self, n):
-        if n % 2 == 0:
-            self.total += n * n
-        return self
-
-def object_oriented(nums):
-    summer = SquareSummer()
-    for n in nums:
-        summer.add(n)
-    return summer.total
-
-def declarative(nums):                                               # say what you want; the database decides how
-    db = sqlite3.connect(":memory:")
-    db.execute("CREATE TABLE n (v INTEGER)")
-    db.executemany("INSERT INTO n VALUES (?)", [(n,) for n in nums])
-    return db.execute("SELECT COALESCE(SUM(v * v), 0) FROM n WHERE v % 2 = 0").fetchone()[0]
-
-# [56, 56, 56, 56]
-
-calls = []
-def impure_double(x):
-    calls.append(x)                                                  # a side effect
-    return x * 2
-
-cached = lru_cache(maxsize=None)(impure_double)
-# 4 4 [2]
-counter = {"n": 0}
-def next_id():
-    counter["n"] += 1                                                # the result depends on hidden state
-    return counter["n"]
-
-cached_id = lru_cache(maxsize=None)(next_id)
-# 1 2 3 3
-
-orders = [10, 20]
-
-def add_tax_in_place(values):                                        # changes the caller's list
-    for i in range(len(values)):
-        values[i] = round(values[i] * 1.2, 2)
-    return values
-
-def add_tax(values):                                                 # builds a new value, leaves the input alone
-    return tuple(round(v * 1.2, 2) for v in values)
-
-# (12.0, 24.0) [10, 20]
-add_tax_in_place(orders)
-# [12.0, 24.0]
-
-ZERO = lambda f: lambda x: x
-SUCC = lambda n: lambda f: lambda x: f(n(f)(x))                      # one more application of f
-ADD = lambda a: lambda b: lambda f: lambda x: a(f)(b(f)(x))
-MUL = lambda a: lambda b: lambda f: a(b(f))
-to_int = lambda n: n(lambda k: k + 1)(0)                             # convert back: count the applications
-
-three = SUCC(SUCC(SUCC(ZERO)))
-four = SUCC(three)
-# 0 3 7 12
-
-TRUE = lambda a: lambda b: a
-FALSE = lambda a: lambda b: b
-IF = lambda c: lambda a: lambda b: c(a)(b)
-NOT = lambda c: c(FALSE)(TRUE)
-# yes no
-PAIR = lambda a: lambda b: lambda sel: sel(a)(b)                     # a pair is a function waiting to be asked
-FIRST = lambda p: p(TRUE)
-SECOND = lambda p: p(FALSE)
-p = PAIR(1)(2)
-# 1 2
-
-Z = lambda f: (lambda x: f(lambda v: x(x)(v)))(lambda x: f(lambda v: x(x)(v)))
-factorial = Z(lambda rec: lambda n: 1 if n == 0 else n * rec(n - 1))
-# 120 3628800
-
-def fold(f, acc, items):
-    for item in items:
-        acc = f(acc, item)
-    return acc
-
-def compose(*fs):                                                    # compose(f, g)(x) means f(g(x))
-    return lambda x: reduce(lambda acc, f: f(acc), reversed(fs), x)
-
-inc = lambda x: x + 1
-dbl = lambda x: x * 2
-# 10 11 12
-def curry_add(a):
-    return lambda b: lambda c: a + b + c
-
-add5 = curry_add(2)(3)                                               # fix the first two arguments early
-# 15 6
-
-def make_counter():
-    count = 0
-    def tick():
-        nonlocal count                                               # tick keeps its own private `count`
-        count += 1
-        return count
-    return tick
-
-c1, c2 = make_counter(), make_counter()
-# 1 2 1
-late = [lambda: i for i in range(3)]                                 # all three share one variable i
-fixed = [lambda i=i: i for i in range(3)]                            # each captures its own value of i
-# [2, 2, 2] [0, 1, 2]
-
-def my_if(cond, then_value, else_value):
-    return then_value if cond else else_value
-
-def fact_eager(n):
-    return my_if(n == 0, 1, n * fact_eager(n - 1))                   # both branches are computed first
-
-try:
-    fact_eager(3)
-except RecursionError:
-    print("eager my_if never stops")
-# eager my_if never stops
-def lazy_if(cond, then_thunk, else_thunk):
-    return then_thunk() if cond else else_thunk()                    # only the chosen branch is ever run
-
-def fact_lazy(n):
-    return lazy_if(n == 0, lambda: 1, lambda: n * fact_lazy(n - 1))
-
-# 120
-
-def trace(label, value):
-    print("evaluating", label)
-    return value
-
-# evaluating a
-# evaluating c
-# False True
-
-def naturals():
-    n = 0
-    while True:
-        yield n
-        n += 1
-
-def take(n, it):
-    return [x for _, x in zip(range(n), it)]
-
-squares = (x * x for x in naturals())                                # infinite, but nothing is computed yet
-# [1, 9, 25, 49, 81]
-
-@dataclass(frozen=True)
-class Num:
-    value: float
-
-@dataclass(frozen=True)
-class Add:
-    left: object
-    right: object
-
-@dataclass(frozen=True)
-class Mul:
-    left: object
-    right: object
-
-def evaluate(e):
-    match e:
-        case Num(v):
-            return v
-        case Add(l, r):
-            return evaluate(l) + evaluate(r)
-        case Mul(l, r):
-            return evaluate(l) * evaluate(r)
-
-def simplify(e):
-    match e:
-        case Add(l, r):
-            l, r = simplify(l), simplify(r)                          # simplify the children first, then the node
-            match (l, r):
-                case (Num(0), x) | (x, Num(0)):                      # 0 + x = x
-                    return x
-                case _:
-                    return Add(l, r)
-        case Mul(l, r):
-            l, r = simplify(l), simplify(r)
-            match (l, r):
-                case (Num(1), x) | (x, Num(1)):                      # 1 * x = x
-                    return x
-                case (Num(0), _) | (_, Num(0)):                      # 0 * x = 0
-                    return Num(0)
-                case _:
-                    return Mul(l, r)
-        case _:
-            return e
-
-expr = Add(Mul(Num(1), Num(7)), Mul(Num(0), Num(99)))
-# 7 Num(value=7)
-
-
-def add(a: int, b: int) -> int:
-    return a + b
-
-# abcd
-
-def shout(x):
-    return x.upper()
-
-try:
-    print(shout(42))                   # dynamic checking: fails only when this line runs
-except AttributeError as e:
-    print(e)
-# 'int' object has no attribute 'upper'
-
-try:
-    print(1 + "1")
-except TypeError as e:
-    print(e)
-# unsupported operand type(s) for +: 'int' and 'str'
-
-class Speaker(Protocol):
-    def speak(self) -> str: ...
-
-class Dog:
-    def speak(self) -> str: return "woof"
-
-class Robot:
-    def speak(self) -> str: return "beep"
-
-def announce(s: Speaker) -> str:
-    return s.speak().upper()
-
-# ['WOOF', 'BEEP']
-
-def first[T](items: list[T]) -> T:
-    return items[0]
-
-# 1 a
-
-class Animal: ...
-class Cat(Animal): ...
-# True
-
-def find_user(uid: int) -> str | None:
-    return {1: "ada"}.get(uid)
-
-try:
-    print(find_user(2).upper())        # a checker rejects this line: the result might be None
-except AttributeError as e:
-    print(e)
-# 'NoneType' object has no attribute 'upper'
-
-ints, strs = [1], ["a"]
-# True
-
-try:
-    isinstance(ints, list[int])
-except TypeError as e:
-    print(e)
-# isinstance() argument 2 cannot be a parameterized generic
-
-# {'a': <class 'int'>, 'b': <class 'int'>, 'return': <class 'int'>}
-
+from dataclasses import dataclass
 
 class TypeCheckError(Exception):
     pass
-
 
 class TVar:
     """A type variable: unknown until `ref` is filled in by unification."""
@@ -293,21 +35,17 @@ class TVar:
         self.id = next(TVar.counter)
         self.ref = None
 
-
 class TCon:
     """A type constructor: int, bool, or list a, pair a b (a name plus arguments)."""
     def __init__(self, name, args=()):
         self.name, self.args = name, tuple(args)
-
 
 class TFun:
     """A function type: arg -> res."""
     def __init__(self, arg, res):
         self.arg, self.res = arg, res
 
-
 INT, BOOL = TCon("int"), TCon("bool")
-
 
 def fn(*types):
     """fn(a, b, c) builds a -> (b -> c): functions are curried."""
@@ -316,13 +54,18 @@ def fn(*types):
         last = TFun(t, last)
     return last
 
-
 def prune(t):
     """Follow variable links to the current representative of t."""
     while isinstance(t, TVar) and t.ref is not None:
         t = t.ref
     return t
+```
 
+`prune` matters: once a variable is bound, every later look at it must see what it was bound to.
+
+A **pretty-printer** makes the results readable. It names unresolved variables `a`, `b`, `c` in order of first appearance and adds brackets only where needed (the left of an arrow, or an argument of a constructor):
+
+```python
 def pretty(*types):
     """Show types, naming unresolved variables a, b, c in order of appearance (shared across the arguments)."""
     names = {}
@@ -344,11 +87,26 @@ def pretty(*types):
         return f"({s})" if level >= 2 else s
     return [show(t) for t in types]
 
-
 x, y = TVar(), TVar()
+print(pretty(fn(fn(x, y), x, y))[0])
 # (a -> b) -> a -> b
+print(pretty(TFun(TCon("list", [TCon("list", [x])]), INT))[0])
 # list (list a) -> int
+```
 
+### 2.2 Unification and the occurs check
+
+`unify(a, b)` makes two types equal by filling in variables, or raises an error. The cases:
+
+1. Same thing already: nothing to do.
+2. One side is an unbound variable: bind it to the other side, **after the occurs check**.
+3. Both are functions: unify the arguments, then the results.
+4. Both are constructors with the same name and arity: unify their arguments pairwise.
+5. Anything else (`int` vs `bool`, `int` vs a function): a type error.
+
+The **occurs check** refuses to bind `a := a -> b`, because that would need a type that contains itself: `a = ((a -> b) -> b) -> b ...` forever. No finite type solves it, so the program is rejected.
+
+```python
 def occurs(v, t):
     t = prune(t)
     if t is v:
@@ -358,7 +116,6 @@ def occurs(v, t):
     if isinstance(t, TCon):
         return any(occurs(v, a) for a in t.args)
     return False
-
 
 def unify(a, b):
     a, b = prune(a), prune(b)
@@ -380,7 +137,13 @@ def unify(a, b):
     else:
         sa, sb = pretty(a, b)
         raise TypeCheckError(f"type mismatch: {sa} vs {sb}")
+```
 
+### 2.3 A tiny language
+
+Seven expression forms are enough: integer and boolean literals, variables, one-argument lambdas (`\x. body`), application (`f x`), `if`, and `let`. Multi-argument functions are curried: `\x y. e` means `\x. \y. e`, and `f a b` means `(f a) b`.
+
+```python
 @dataclass
 class Int:  value: int
 @dataclass
@@ -396,7 +159,6 @@ class If:   cond: object; then: object; other: object
 @dataclass
 class Let:  name: str; value: object; body: object
 
-
 def lam(params, body):
     """lam("x y", e) is \\x. \\y. e"""
     for p in reversed(params.split()):
@@ -408,12 +170,22 @@ def app(f, *args):
     for a in args:
         f = App(f, a)
     return f
+```
 
+### 2.4 Generalisation and instantiation (let-polymorphism)
+
+Compare two functions: `\x. x` can be used on an int *and* on a bool in the same program, but a *parameter* `f` of a function must be one fixed type inside that function. Everyday picture: a `let`-bound name is a **rubber stamp** (you may ink it onto any paper), while a lambda parameter is a **single sheet already inked** (one colour only).
+
+HM encodes this with a **type scheme**: a type plus a list of **quantified** variables, read "for all a, b: ...". Two operations:
+
+- **Generalisation** (at `let`): after inferring the type of the bound value, quantify every variable that does not also appear in the surrounding environment. Those variables are genuinely free to be anything.
+- **Instantiation** (at each use of a variable): replace the quantified variables with *fresh* ones, so each use gets its own private copy of the type.
+
+```python
 @dataclass
 class Scheme:
     vars: list      # the quantified variables ("for all a, b")
     type: object
-
 
 def free_vars(t, acc=None):
     acc = {} if acc is None else acc
@@ -427,7 +199,6 @@ def free_vars(t, acc=None):
             free_vars(a, acc)
     return acc
 
-
 def generalise(env, t):
     """Quantify the variables of t that no entry of env mentions."""
     in_env = {}
@@ -436,7 +207,6 @@ def generalise(env, t):
             if v not in s.vars:
                 in_env[k] = v
     return Scheme([v for k, v in free_vars(t).items() if k not in in_env], t)
-
 
 def instantiate(s):
     """Replace the quantified variables with fresh ones: every use gets its own copy."""
@@ -450,23 +220,30 @@ def instantiate(s):
         return TCon(t.name, [copy(a) for a in t.args])
     return copy(s.type)
 
-
 def mono(t):
     """A scheme with nothing quantified: used for lambda parameters."""
     return Scheme([], t)
 
-
 ident = TFun(TVar(), TVar())
 unify(ident.arg, ident.res)                     # pretend we inferred \x. x
 scheme = generalise({}, ident)
+print(len(scheme.vars), pretty(instantiate(scheme))[0])
 # 1 a -> a
+print(instantiate(scheme).arg is instantiate(scheme).arg)
 # False
+```
 
+`False` is the point: each instantiation has its own variable, so one use at `int` cannot disturb another use at `bool`.
+
+### 2.5 The inference function
+
+`infer(expr, env)` walks the expression and returns its type, calling `unify` whenever two things must agree. The environment `env` maps names to schemes. The built-ins `+` and `==` are curried: `int -> int -> int` and `int -> int -> bool`.
+
+```python
 BUILTINS = {
     "+":  mono(fn(INT, INT, INT)),
     "==": mono(fn(INT, INT, BOOL)),
 }
-
 
 def infer(e, env):
     match e:
@@ -508,32 +285,55 @@ def infer(e, env):
             return infer(body, {**env, name: generalise(env, tv)})   # generalise only at let
     raise TypeCheckError(f"unknown expression {e!r}")
 
-
 def type_of(e, env=BUILTINS):
     try:
         return pretty(infer(e, env))[0]
     except TypeCheckError as err:
         return f"error: {err}"
+```
 
+### 2.6 Trying it
+
+```python
 identity = lam("x", Var("x"))
+print(type_of(identity))
 # a -> a
 
 compose = lam("f g x", app(Var("f"), app(Var("g"), Var("x"))))
+print(type_of(compose))
 # (a -> b) -> (c -> a) -> c -> b
 
 twice = lam("f x", app(Var("f"), app(Var("f"), Var("x"))))
+print(type_of(twice))
 # (a -> a) -> a -> a
 
 inc = lam("x", app(Var("+"), Var("x"), Int(1)))
+print(type_of(inc))
 # int -> int
+```
 
+Nobody wrote a type, yet the answers are the most general ones. `twice` applies `f` to its own result, so `f`'s input and output must be the same type `a`. The `int` in `inc` came from `+`'s type alone.
+
+**Let-polymorphism**: a `let`-bound `id` is used at `bool` and at `int` in the same expression.
+
+```python
 id_at_two_types = Let("id", identity,
                       If(app(Var("id"), Bool(True)), app(Var("id"), Int(1)), Int(2)))
+print(type_of(id_at_two_types))
 # int
+```
 
+Contrast a lambda-bound `f`, which has only one type inside the body:
+
+```python
 bad = lam("f", If(app(Var("f"), Bool(True)), app(Var("f"), Int(1)), Int(2)))
+print(type_of(bad))
 # error: type mismatch: bool vs int
+```
 
+**Error messages.** Each of these is a mistake a runtime would find only when the line executes:
+
+```python
 errors = {
     "apply an int":      app(Int(1), Int(2)),
     "int condition":     If(Int(1), Int(2), Int(3)),
@@ -550,9 +350,22 @@ for label, expr in errors.items():
 # self-application  error: infinite type: a would have to equal a -> b
 # wrong argument    error: type mismatch: int vs bool
 # unbound name      error: unbound variable 'nope'
+```
 
+### 2.7 Unification, step by step
+
+Take `\f. f 1`. The program says: "a function that receives a function `f` and calls it on `1`".
+
+1. `f` is a lambda parameter, so it gets a fresh unknown type: `f : a`.
+2. The literal `1` has type `int`.
+3. The application `f 1` needs a result type, so make another unknown `b`, and demand that `f` is a function from `int` to `b`: **unify `a` with `int -> b`**.
+4. `a` is an unbound variable. Occurs check: does `a` appear inside `int -> b`? No. So bind `a := int -> b`.
+5. The lambda's type is `a -> b`. Prune `a` and it reads `(int -> b) -> b`. Renaming the leftover variable gives `(int -> a) -> a`.
+
+```python
 f_type, result = TVar(), TVar()
 unify(f_type, TFun(INT, result))                 # step 3 and 4
+print(pretty(f_type)[0], "|", pretty(TFun(f_type, result))[0])
 # int -> a | (int -> a) -> a
 
 try:
@@ -562,71 +375,44 @@ except TypeCheckError as e:
 # type mismatch: int vs bool
 ```
 
-</details>
+Now the failing case `\x. x x`: `x : a`, then `x x` needs `a` to be a function from `a` to `b`, so unify `a` with `a -> b`. The occurs check fires because `a` appears on the right-hand side. Reading it as a sentence: "x must be something you can call, and the thing you pass it is x itself, so x's type would contain itself". That is why the self-application example above reports an infinite type.
 
-## Problems
+### 2.8 What this has to do with real languages
 
-### Programming Paradigms, Lambda Calculus and Functional Ideas
+- **OCaml and Haskell** use HM (Haskell with many extensions on top). You may omit nearly every annotation, and the compiler still checks everything. Haskell programmers still write top-level signatures as documentation and to get better error messages.
+- **Rust** infers local variable types with an HM-style unification engine, but requires explicit types on function signatures. That keeps errors local and keeps APIs readable.
+- **TypeScript** infers from initial values and from return statements (`const n = 5` is a `number`). Its inference is mostly local and flow-based, not full HM, because it must cope with a huge dynamic language and subtyping. Subtyping makes complete inference much harder, which is why such languages ask for annotations at boundaries.
+- **Python** checkers infer local variable types from assignments but expect annotations on function parameters.
 
-1. Use `fold` to compute the product of `[1, 2, 3, 4, 5]`.
-2. Write the Church numeral operation `POW` so that `POW(two)(three)` is 8, and test it.
-3. Why is it dangerous to put `lru_cache` on a function that reads the current time or writes to a database?
-4. Explain why `fact_eager` never terminates but `fact_lazy` does.
-5. Extend `simplify` so that it also **folds constants**: `Add(Num(2), Mul(Num(3), Num(4)))` becomes `Num(14)`.
-6. Explain why `[lambda: i for i in range(3)]` gives three functions that all return 2, and give two ways to fix it.
+The common pattern: **inference inside, annotations at the boundaries**.
 
-<details>
-<summary>Solutions</summary>
+Our language is deliberately small. Real inference also handles recursion (`let rec`), data types, type classes or traits, records and effects, but the core loop of "placeholder, clue, unify, generalise at let" is the same.
 
-1. ```python
-   print(fold(lambda a, b: a * b, 1, [1, 2, 3, 4, 5]))
-   # 120
-   ```
-   Start with the identity of multiplication (1) and combine each item into the running result.
-2. ```python
-   two = SUCC(SUCC(ZERO))
-   POW = lambda a: lambda b: b(a)                                    # applying a "b times" gives a to the power b
-   print(to_int(POW(two)(three)))
-   # 8
-   ```
-   `three` means "repeat three times"; repeating "multiply by 2" starting from the number `1` gives `2 * 2 * 2`. Each Church numeral already *is* repetition, so exponentiation is just applying one numeral to another.
-3. A cache returns an earlier result instead of calling the function. If the answer depends on **when** it is called or has a **side effect** (a write), the cached version returns a stale value and skips the effect. Only pure functions are safe to cache.
-4. In `fact_eager`, Python evaluates all three arguments of `my_if` before calling it, including `n * fact_eager(n - 1)`, even when `n == 0`: the recursion never reaches a base case. In `fact_lazy` each branch is wrapped in a function and only the chosen one is called, so the recursion stops at `n == 0`.
-5. ```python
-   def simplify(e):
-       match e:
-           case Add(l, r):
-               l, r = simplify(l), simplify(r)
-               match (l, r):
-                   case (Num(a), Num(b)):
-                       return Num(a + b)                            # fold two constants
-                   case (Num(0), x) | (x, Num(0)):
-                       return x
-                   case _:
-                       return Add(l, r)
-           case Mul(l, r):
-               l, r = simplify(l), simplify(r)
-               match (l, r):
-                   case (Num(a), Num(b)):
-                       return Num(a * b)
-                   case (Num(1), x) | (x, Num(1)):
-                       return x
-                   case (Num(0), _) | (_, Num(0)):
-                       return Num(0)
-                   case _:
-                       return Mul(l, r)
-           case _:
-               return e
+## 3. What changes in real systems
 
-   print(simplify(Add(Num(2), Mul(Num(3), Num(4)))))
-   # Num(value=14)
-   ```
-   Folding is just one more rewrite rule, applied bottom-up so that `Mul(3, 4)` becomes `Num(12)` before the addition is examined.
-6. All three lambdas refer to the same variable `i`, which ends the loop with the value 2; they read it later, when called. Fix by capturing the current value in a default argument (`lambda i=i: i`) or by building each closure inside a helper function that takes `i` as a parameter.
+- **Error location.** Unification reports where two facts first clashed, which can be far from the real mistake. A signature on a function narrows where the error can be.
+- **Cost.** HM is fast on programs people actually write, although specially built nested `let`s can make the inferred types grow exponentially.
+- **Extensions.** Adding subtyping, overloading or higher-rank types makes complete inference much harder or impossible, so languages ask for more annotations.
 
-</details>
+## 4. Common mistakes
 
-### Type Systems and Type Inference
+- **Over-trusting inference and the checker.** Types prove the *kinds* of things you check, not that the logic is right. A passing checker means no type errors, not no bugs, and an unsound system (casts, `Any`) can still fail at run time.
+- **Confusing strong with static (and weak with dynamic).** Python is dynamic *and* strong; C is static *and* weak. They are separate axes.
+- **Assuming a more general type is "less typed".** `a -> a` is the *most informative* type for the identity function: it says the function can do nothing with the value except return it.
+
+- **Forgetting the occurs check**, which builds a cyclic type and sends the printer or the unifier into endless recursion.
+- **Generalising variables that the environment still mentions**, which lets one unknown be used at two incompatible types.
+- **Reusing a scheme without instantiating it**, so the first use fixes the type for every later use.
+
+## 5. Two real-world examples
+
+These are illustrative scenarios.
+
+**Example 1: The error far from the cause.** A developer in a language with inference passes arguments to a helper in the wrong order. The helper has no signature, so the compiler happily infers an odd type for it and reports a mismatch several calls away. Adding a signature to the helper moves the error to the wrong call.
+
+**Example 2: A config rule checker.** A team lets users write small filter expressions. Before saving a rule, the service infers its type and rejects anything that is not `bool`, such as adding a number to a flag. The user sees the message while editing, not at night when the rule first runs.
+
+## 6. Practice
 
 1. Infer by hand the types of `\x y. x`, `\f x. f x` and `\x. x + 1`, then confirm with `type_of`.
 2. Explain in your own words why `\x. x x` has no type in HM, and show what the checker reports.
@@ -705,7 +491,27 @@ except TypeCheckError as e:
 
 </details>
 
-[Lesson](README.md) · [Summary](summary.md)
+## 7. Check yourself
 
-<!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Programming Paradigms, Lambda Calculus and Functional Ideas](01-paradigms-lambda-calculus-and-functional-ideas.md) · [Type Systems and Type Inference](02-type-systems-and-type-inference.md)
+1. In HM inference, what is a type variable, and what does unification do?
+2. What does the occurs check prevent, and which term in this lesson triggers it?
+3. Why can `let id = \x. x in ...` use `id` at two types while a lambda parameter cannot?
+4. Where do real languages place type annotations even when they have inference, and why?
+5. What is the difference between generalisation and instantiation?
+6. What type does the lesson's `compose` get, and where did the `int` in `inc`'s type come from?
+7. Why does `prune` exist?
+
+<details>
+<summary>Answers</summary>
+
+1. A type variable is a placeholder for a not-yet-known type. Unification makes two types equal by binding variables, or reports a clash if they cannot be made equal.
+2. It prevents binding a variable to a type that contains that variable, which would be an infinite type. Self-application, `\x. x x`, triggers it.
+3. `let` generalises: the bound variable's type becomes a scheme with quantified variables, and each use instantiates a fresh copy. A lambda parameter has one monomorphic type shared by every use inside its body.
+4. At boundaries: function signatures (Rust), top-level definitions (Haskell, by convention) and module interfaces. Annotations there document intent, give clearer error messages and stop an inference mistake from spreading across a codebase.
+5. Generalisation, at `let`, quantifies the variables the environment does not mention; instantiation, at each use, replaces them with fresh ones.
+6. `(a -> b) -> (c -> a) -> c -> b`; the `int` came from the type of the built-in `+`.
+7. A bound variable points at its answer, so `prune` follows those links to see what the variable currently stands for.
+
+</details>
+
+[Back to Languages And Compilers](../README.md)

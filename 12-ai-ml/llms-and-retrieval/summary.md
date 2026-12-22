@@ -7,11 +7,13 @@
 | What is an LLM trained to do? | Predict the next token given the tokens before it, over a huge amount of text. |
 | What is a token? | A word or word fragment mapped to a number; cost and context limits are counted in tokens. |
 | What is an embedding? | A vector in which similar meanings are close together; compared with cosine similarity. |
-| What does attention do? | Each position takes a learned, weighted mix of earlier positions (queries match keys, weights mix values). |
+| What does attention do? | Each position takes a learned, weighted mix of itself and earlier positions (queries match keys, weights mix values). |
 | What does temperature do? | Divides the logits before softmax: low is predictable, high is varied. |
 | Why does RAG exist? | The model lacks your current private data and the context window is limited, so relevant passages are retrieved and put in the prompt. |
 | How do you judge retrieval? | A labelled question set with recall@k and MRR, re-run after every change. |
-| Biggest risks? | Hallucination, prompt injection through retrieved text, leaking data the user may not read. |
+| Who runs a tool call? | Your code, after checking the name, arguments and permission; loops need limits. |
+| How do you use model output in code? | Parse and validate it, retry a few times with the error, then fall back. |
+| Biggest risks? | Hallucination, prompt injection through untrusted text, leaking data the user may not read. |
 
 ## Pitfalls
 
@@ -22,6 +24,9 @@
 - Judging a prompt or retrieval change on two examples instead of a labelled evaluation set (recall@k, MRR).
 - Retrieval that ignores permissions, returns zero-score "matches" or is built from stale documents; switching embedding models without rebuilding the index.
 - Assuming the model remembers earlier calls: it only sees what is in the current prompt.
+- Running whatever the model asks for without checking the name, arguments and permission.
+- An agent loop with no step, time or cost limit.
+- Trusting JSON because it parsed. A well-formed reply can still be wrong.
 
 ## Self-check
 
@@ -41,4 +46,4 @@
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [How Large Language Models Work](01-how-large-language-models-work.md) · [Retrieval-Augmented Generation](02-retrieval-augmented-generation.md)
+**Go deeper (detailed step-by-step lessons):** [How Large Language Models Work](01-how-large-language-models-work.md) · [Retrieval-Augmented Generation](02-retrieval-augmented-generation.md) · [Building Applications with LLMs](03-building-applications-with-llms.md)

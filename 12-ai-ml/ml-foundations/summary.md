@@ -11,6 +11,9 @@
 | How do you detect overfitting? | Training error keeps falling while error on held-out data rises; always evaluate on data the model never trained on. |
 | Why not just use accuracy? | With rare classes a useless model can score 99 percent; look at precision, recall and a baseline. |
 | Supervised or unsupervised? | Supervised learns from labelled examples; unsupervised (k-means) finds structure without labels. |
+| What is cross-validation? | Train and test k times on different folds and average, so every row is tested once. |
+| What is data leakage? | Test or future information reaching training; fit every data-dependent step on the training part only. |
+| What does AUC measure? | How often a random positive is scored above a random negative: 0.5 is guessing, 1.0 is perfect. |
 
 ## Pitfalls
 
@@ -21,6 +24,9 @@
 - Tuning settings on the test set, which then stops being an honest estimate; use a separate validation set.
 - Randomly splitting time-ordered data: train on the past, test on the future.
 - Forgetting drift: the world changes and a deployed model's accuracy decays, so monitor it.
+- Choosing a hyperparameter on the test set and then reporting the test score.
+- Reporting one split's score as if it had no uncertainty.
+- Fitting a scaler or feature selector on all the data before cross-validation.
 
 ## Self-check
 
@@ -30,8 +36,14 @@
 - **What is overfitting, and how do you detect it?** The model fits the training data (including noise) so well that it does badly on new data; you detect it when training error keeps falling while validation or test error rises.
 - **Why do we keep a test set that is never used for training?** To get an honest estimate of how the model behaves on unseen data; if the test set influenced training or tuning, the score would be optimistic.
 - **Why can a 99 percent accurate classifier be useless?** If one class is rare, always predicting the common class gets high accuracy while finding none of the cases you care about (zero recall).
+- **Why is a single train/test split an unreliable estimate on small data?** The score depends heavily on which few rows happen to be hidden.
+- **Describe k-fold cross-validation.** Split the data into `k` folds; train `k` times, each time testing on a different fold, and average the scores.
+- **What are bias and variance?** Bias is error from the model being too rigid on average; variance is how much its predictions change between training sets.
+- **What does ridge regularisation add to the loss, and what happens as its strength grows?** A penalty on the squared size of the weights. Stronger values shrink the weights: variance falls, bias rises.
+- **What do the axes of a ROC curve show?** False positive rate across and true positive rate up, one point per threshold.
+- **What is data leakage? Give one example.** Information from the test set or the future entering training, such as selecting features using all the rows.
 
 [Lesson](README.md) · [Exercises](exercises.md)
 
 <!-- go-deeper -->
-**Go deeper (detailed step-by-step lessons):** [Machine Learning from Scratch](01-machine-learning-from-scratch.md)
+**Go deeper (detailed step-by-step lessons):** [Machine Learning from Scratch](01-machine-learning-from-scratch.md) · [Evaluating and Choosing Models](02-evaluating-and-choosing-models.md)

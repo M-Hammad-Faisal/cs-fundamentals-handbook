@@ -49,7 +49,7 @@ PARTS = [
     ("12", "12 AI and machine learning", "12-ai-ml", "How models learn from data and how language models work, built from scratch.",
      ["ml-foundations", "neural-networks", "llms-and-retrieval"]),
     ("13", "13 Languages and compilers", "13-languages-compilers", "How languages, type systems, compilers and runtimes work, built from scratch.",
-     ["paradigms-and-types", "compilers", "runtime-and-memory"]),
+     ["programming-paradigms", "type-systems", "lexing-and-parsing", "semantic-analysis-and-interpreters", "ir-and-optimisation", "code-generation", "call-stack-and-closures", "garbage-collection", "bytecode-and-jit"]),
 ]
 
 NOT_LESSONS = {"README.md", "exercises.md", "summary.md"}

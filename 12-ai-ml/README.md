@@ -11,9 +11,9 @@ Read the topics in this order. Each has an overview, detailed lessons, exercises
 <!-- topics:start -->
 | Topic | Lessons | Exercises | Summary |
 |-------|---------|-----------|---------|
-| Machine Learning Foundations | [overview](ml-foundations/README.md)<br>[Machine Learning from Scratch](ml-foundations/01-machine-learning-from-scratch.md) | [ex](ml-foundations/exercises.md) | [sum](ml-foundations/summary.md) |
-| Neural Networks | [overview](neural-networks/README.md)<br>[Neural Networks from Scratch](neural-networks/01-neural-networks-from-scratch.md) | [ex](neural-networks/exercises.md) | [sum](neural-networks/summary.md) |
-| Large Language Models and Retrieval | [overview](llms-and-retrieval/README.md)<br>[How Large Language Models Work](llms-and-retrieval/01-how-large-language-models-work.md)<br>[Retrieval-Augmented Generation](llms-and-retrieval/02-retrieval-augmented-generation.md) | [ex](llms-and-retrieval/exercises.md) | [sum](llms-and-retrieval/summary.md) |
+| Machine Learning Foundations | [overview](ml-foundations/README.md)<br>[Machine Learning from Scratch](ml-foundations/01-machine-learning-from-scratch.md)<br>[Evaluating and Choosing Models](ml-foundations/02-evaluating-and-choosing-models.md) | [ex](ml-foundations/exercises.md) | [sum](ml-foundations/summary.md) |
+| Neural Networks | [overview](neural-networks/README.md)<br>[Neural Networks from Scratch](neural-networks/01-neural-networks-from-scratch.md)<br>[Training Neural Networks in Practice](neural-networks/02-training-neural-networks-in-practice.md) | [ex](neural-networks/exercises.md) | [sum](neural-networks/summary.md) |
+| Large Language Models and Retrieval | [overview](llms-and-retrieval/README.md)<br>[How Large Language Models Work](llms-and-retrieval/01-how-large-language-models-work.md)<br>[Retrieval-Augmented Generation](llms-and-retrieval/02-retrieval-augmented-generation.md)<br>[Building Applications with LLMs](llms-and-retrieval/03-building-applications-with-llms.md) | [ex](llms-and-retrieval/exercises.md) | [sum](llms-and-retrieval/summary.md) |
 <!-- topics:end -->
 
 ## How the lessons connect

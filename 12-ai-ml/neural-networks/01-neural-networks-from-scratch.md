@@ -265,7 +265,7 @@ Each operation knows only its **local** derivative, and `backward` multiplies th
 
 ## 9. Two real-world examples
 
-**Example 1: Reading handwritten digits.** Postal services have sorted mail with neural networks since the 1990s. A convolutional network takes the pixel grid of a digit and passes it through layers that detect edges, then strokes, then whole shapes, ending in a softmax over the ten digits. The same training loop as this lesson, with convolution layers and millions of examples, reaches accuracy that beats humans on clean digits.
+**Example 1: Reading handwritten digits.** Postal services have sorted mail with neural networks since the 1990s. A convolutional network takes the pixel grid of a digit and passes it through layers that detect edges, then strokes, then whole shapes, ending in a softmax over the ten digits. The same training loop as this lesson, with convolution layers and millions of examples, reaches accuracy comparable to a careful human on clean digits.
 
 **Example 2: Learning the next song.** A streaming service trains a network to predict which track a listener will play next from their recent history. Each song becomes a learned vector (an **embedding**); the network's hidden layers combine the vectors of recent songs into a prediction. The engineering effort is mostly in data pipelines, evaluation on future (not shuffled) data and monitoring for drift, not in the network itself.
 

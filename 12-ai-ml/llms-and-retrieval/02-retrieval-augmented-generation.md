@@ -239,7 +239,7 @@ Searching the single nearest cluster looked at only 6.6 percent of the data and 
 
 ## 11. Two real-world examples
 
-**Example 1: Internal engineering search.** A company put thousands of design documents and runbooks into a vector index and built a chat assistant on top. The first version retrieved long, mixed documents and gave vague answers. Splitting by headings, adding the document title and date to each chunk, switching to hybrid search (error codes need exact matches) and measuring recall@5 on 150 real questions raised the share of questions with a correct source in the top five from about 60 to 90 percent. The answers got better without changing the language model.
+**Example 1: Internal engineering search.** A company put thousands of design documents and runbooks into a vector index and built a chat assistant on top. The first version retrieved long, mixed documents and gave vague answers. Splitting by headings, adding the document title and date to each chunk, switching to hybrid search (error codes need exact matches) and measuring recall@5 on a set of real questions showed that far more of them now had a correct source in the top five. The answers got better without changing the language model.
 
 **Example 2: A leak through retrieval.** A team indexed every file in a shared drive for a company-wide assistant. A junior employee asked about salary bands and the assistant quoted a confidential HR spreadsheet, because the index ignored the drive's permissions. The fix was to store the allowed readers with each chunk and filter the search by the asking user's groups **before** ranking. Access control belongs in the retrieval layer, not in the prompt.
 
