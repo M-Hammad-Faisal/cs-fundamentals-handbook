@@ -217,6 +217,21 @@ Legend: **Read** = topic read, **Ex** = exercises done, **R1** to **R5** = sched
 | [Garbage Collection](../13-languages-compilers/garbage-collection/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 | [Bytecode and JIT Compilation](../13-languages-compilers/bytecode-and-jit/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
 
+## 14 Cloud and DevOps
+
+| Topic | Read | Ex | R1 | R2 | R3 | R4 | R5 |
+|-------|------|----|----|----|----|----|----|
+| [Cloud Fundamentals](../14-cloud-devops/cloud-fundamentals/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Cloud Networking](../14-cloud-devops/cloud-networking/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Infrastructure As Code](../14-cloud-devops/infrastructure-as-code/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [CI/CD Pipelines](../14-cloud-devops/ci-cd-pipelines/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Deployment Strategies](../14-cloud-devops/deployment-strategies/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Container Orchestration](../14-cloud-devops/container-orchestration/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Serverless](../14-cloud-devops/serverless/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Monitoring And Alerting](../14-cloud-devops/monitoring-and-alerting/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Autoscaling And Disaster Recovery](../14-cloud-devops/autoscaling-and-disaster-recovery/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| [Cloud Cost Management](../14-cloud-devops/cloud-cost-management/README.md) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
 ## Mistake log
 Write down anything you got wrong and the fix. Review weekly.
 

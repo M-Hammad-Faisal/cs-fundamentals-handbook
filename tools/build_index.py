@@ -50,6 +50,8 @@ PARTS = [
      ["ml-foundations", "neural-networks", "llms-and-retrieval"]),
     ("13", "13 Languages and compilers", "13-languages-compilers", "How languages, type systems, compilers and runtimes work, built from scratch.",
      ["programming-paradigms", "type-systems", "lexing-and-parsing", "semantic-analysis-and-interpreters", "ir-and-optimisation", "code-generation", "call-stack-and-closures", "garbage-collection", "bytecode-and-jit"]),
+    ("14", "14 Cloud and DevOps", "14-cloud-devops", "How software is delivered to rented infrastructure and kept running.",
+     ["cloud-fundamentals", "cloud-networking", "infrastructure-as-code", "ci-cd-pipelines", "deployment-strategies", "container-orchestration", "serverless", "monitoring-and-alerting", "autoscaling-and-disaster-recovery", "cloud-cost-management"]),
 ]
 
 NOT_LESSONS = {"README.md", "exercises.md", "summary.md"}
@@ -188,7 +190,7 @@ def build_part_readme(key, heading, folder):
     path = ROOT / folder / "README.md"
     text = path.read_text()
     num = heading.split(" ", 1)[0]
-    title = heading.split(" ", 1)[1].title()
+    title = heading.split(" ", 1)[1].title().replace("Devops", "DevOps")
     text = re.sub(r"\A# .*", f"# Part {num}: {title}", text, count=1)
     # drop the older hand-written overview tables that the generated one replaces
     for name in ("Reading order", "Learning path", "Suggested order", "Start here", "Going deeper: the professional Python track", "Topics in this part"):
